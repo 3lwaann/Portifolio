@@ -1,0 +1,34 @@
+{
+  "name": "ali-ezbayel-portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "og": "node scripts/build-og.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "cv": "node scripts/build-cv.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@xyflow/react": "^13.1.0",
+    "lucide-react": "^1.89.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "typescript": "~5.7.0",
+    "typescript-eslint": "^8.18.0",
+    "vite": "^7.0.0"
+  }
+}

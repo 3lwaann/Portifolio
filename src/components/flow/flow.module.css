@@ -1,0 +1,136 @@
+/* Shared React Flow styling: links, controls, attribution. */
+
+.edgeGlow {
+  stroke: currentColor;
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.08;
+  transition: opacity 300ms var(--ease), stroke-width 300ms var(--ease);
+}
+
+.edgeLine {
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-dasharray: 2 7;
+  opacity: 0.75;
+  transition: opacity 300ms var(--ease), stroke-width 300ms var(--ease);
+}
+
+/* Only the active link flows. */
+.edge[data-active] .edgeLine {
+  animation: dashFlow 1.2s linear infinite;
+}
+
+/* The pause button freezes everything in the diagram. */
+.canvas[data-paused] .edgeLine {
+  animation-play-state: paused;
+}
+
+.canvas[data-paused] .edgeDot {
+  display: none;
+}
+
+.edgeDot {
+  fill: currentColor;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.edge[data-active] .edgeGlow {
+  opacity: 0.2;
+  stroke-width: 12;
+}
+
+.edge[data-active] .edgeLine {
+  opacity: 1;
+  stroke-width: 2.5;
+}
+
+.edge[data-dimmed] {
+  opacity: 0.3;
+}
+
+.edge {
+  transition: opacity 300ms var(--ease);
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+/* Always our light canvas: never React Flow's own (dark-mode) background. */
+.canvas,
+.canvas :global(.react-flow) {
+  color-scheme: light;
+}
+
+.canvas :global(.react-flow),
+.canvas :global(.react-flow__renderer),
+.canvas :global(.react-flow__pane) {
+  background: transparent !important;
+  --xy-background-color: transparent;
+  --xy-background-color-default: transparent;
+}
+
+/* The diagrams are fixed compositions: no grab cursor, no panning. */
+.canvas :global(.react-flow__pane),
+.canvas :global(.react-flow__node) {
+  cursor: default;
+}
+
+/* Small round control pinned in a diagram's corner (pause / play). */
+.control {
+  position: absolute;
+  z-index: 5;
+  right: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -14px rgba(15, 26, 42, 0.35);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.control :global(.icon) {
+  width: 15px;
+  height: 15px;
+}
+
+@media (hover: hover) {
+  .control:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.canvas :global(.react-flow__handle) {
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+  min-width: 0;
+  min-height: 0;
+  width: 1px;
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgeLine {
+    animation: none;
+  }
+
+  .edgeDot {
+    display: none;
+  }
+}

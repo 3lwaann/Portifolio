@@ -1,0 +1,186 @@
+
+/* ---------- Flow stage (desktop) ---------- */
+.stage {
+  position: relative;
+  height: 540px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 1px 1px, #dfe4ec 1px, transparent 1.6px) 0 0 / 22px 22px,
+    linear-gradient(180deg, #fbfcfe, #f6f8fb);
+  box-shadow: 0 1px 2px rgba(15, 26, 42, 0.04), 0 24px 48px -32px rgba(15, 26, 42, 0.25);
+}
+
+.flowLayer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Shown at 100% scale, so these are the real reading sizes. */
+.nodeWrap {
+  width: 320px;
+}
+
+/* ---------- Role card (flow node and phone list) ---------- */
+.card {
+  position: relative;
+  padding: 16px 18px 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--c) 4%, #fff);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, #fff);
+  box-shadow: 0 12px 26px -20px color-mix(in srgb, var(--c) 60%, transparent);
+  transition:
+    transform 350ms var(--ease),
+    box-shadow 350ms var(--ease),
+    border-color 350ms var(--ease);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: -1px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--c);
+}
+
+.card[data-active] {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--c) 45%, #fff);
+  box-shadow: 0 20px 36px -20px color-mix(in srgb, var(--c) 75%, transparent);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardWho {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.cardMeta {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.now {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cardLine {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.keys {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.keys li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 12%, #fff);
+  color: color-mix(in srgb, var(--c) 85%, #000);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.mark img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+.mark[data-dark] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.mark[data-mono] {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+/* ---------- Phone list: cards on a dotted rail ---------- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+  display: grid;
+  gap: var(--s-4);
+  position: relative;
+}
+
+.list::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 2px dotted var(--line-ui);
+}
+
+.listItem {
+  position: relative;
+}
+
+.listItem::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 22px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.list .card {
+  background: color-mix(in srgb, var(--c) 4%, #fff);
+}

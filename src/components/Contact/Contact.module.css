@@ -1,0 +1,236 @@
+.section {
+  background: var(--surface);
+}
+
+.section + :global(*) {
+  border-top: 0;
+}
+
+.row {
+  transition: padding-left var(--dur) var(--ease);
+}
+
+.row > :global(.icon) {
+  color: var(--accent);
+  transition: transform var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .row:hover > :global(.icon) {
+    transform: translateX(3px);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--s-8);
+  align-items: center;
+}
+
+.lede {
+  margin-top: var(--s-6);
+  margin-bottom: var(--s-6);
+  color: var(--muted);
+  font-size: var(--t-md);
+  max-width: 34ch;
+}
+
+.list {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 60px;
+  padding-block: var(--s-2);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .row a:hover {
+    color: var(--accent);
+  }
+}
+
+/* 44px hit area, visually compact. */
+.copy {
+  position: relative;
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 var(--s-3);
+  border-radius: 999px;
+  border: 1px solid var(--line-ui);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.copy::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.copy:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    border-color: var(--ink);
+  }
+}
+
+.status {
+  flex-basis: 100%;
+  font-size: var(--t-xs);
+  color: var(--ink);
+}
+
+.status:empty {
+  display: none;
+}
+
+/* ---------- The card (S3) ---------- */
+
+.cardWrap {
+  justify-self: center;
+  width: min(100%, 420px);
+  perspective: 900px;
+}
+
+.card {
+  --rx: 0deg;
+  --ry: 0deg;
+  aspect-ratio: 1.586 / 1;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  background: linear-gradient(150deg, var(--card-ink-2) 0%, var(--card-ink) 55%, #08101c 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(15, 26, 42, 0.12),
+    0 24px 48px -16px rgba(15, 26, 42, 0.35);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(-3deg);
+  transition: transform 500ms var(--ease);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardWrap:hover .card {
+    transition-duration: 120ms;
+  }
+}
+
+/* Pointing at the card lifts it slightly, as if picked up. Uses `translate`,
+   so it never fights the hover tilt (which uses `transform`). */
+.card {
+  transition:
+    transform 500ms var(--ease),
+    translate 500ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cardWrap:hover .card {
+    translate: 0 -8px;
+  }
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.chip {
+  width: 40px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #d8dee8, #8c97a8);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  padding: 5px;
+}
+
+.chip span {
+  border-right: 1px solid rgba(15, 26, 42, 0.3);
+  border-bottom: 1px solid rgba(15, 26, 42, 0.3);
+}
+
+.chip span:nth-child(2n) {
+  border-right: 0;
+}
+
+.chip span:nth-child(n + 3) {
+  border-bottom: 0;
+}
+
+.cardMark {
+  font-weight: 700;
+  font-size: var(--t-sm);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cardName {
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cardTitle {
+  margin-top: 2px;
+  font-size: var(--t-xs);
+  color: #b9c8e6;
+}
+
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: var(--t-xs);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cardFoot span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-7);
+  }
+
+  .cardWrap {
+    width: min(100%, 360px);
+  }
+}

@@ -1,0 +1,56 @@
+/* Direction: "Modern analyst". P2 graphite + analyst blue, T1 Inter, L2 grid.
+   Contrast (on #fff): ink 17.5, muted 5.9, accent 5.8; on --surface: muted 5.45, accent 5.38. */
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #f4f6f9;
+  --ink: #0f1a2a;
+  --muted: #5a6576;
+  --line: #e2e6ec;
+  --line-ui: #a7b0bd; /* control borders, 3:1+ on white */
+
+  /* Accent marks data (timeline dots, figures) and links. Nothing else. */
+  --accent: #1f5fd0;
+  --accent-hover: #184ca6;
+  --accent-soft: #e8effb;
+
+  --card-ink: #0f1a2a;
+  --card-ink-2: #1c2a40;
+
+  --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Type scale */
+  --t-xs: 0.8125rem; /* 13 */
+  --t-sm: 0.9375rem; /* 15 */
+  --t-base: 1.0625rem; /* 17 */
+  --t-md: 1.25rem; /* 20 */
+  --t-lg: 1.5rem; /* 24 */
+  --t-xl: clamp(1.75rem, 1.3rem + 1.4vw, 2rem); /* 28–32 */
+  --t-2xl: clamp(2.25rem, 1.6rem + 2.2vw, 2.75rem); /* 36–44 */
+  --t-display: clamp(2.5rem, 1.5rem + 3.4vw, 3.5rem); /* 40–56 */
+
+  /* Spacing: 4 8 12 16 24 32 48 64 96 128 */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section-y: clamp(4rem, 2.5rem + 5vw, 8rem);
+
+  --max: 1120px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 12px;
+  --radius-lg: 18px;
+
+  /* Motion (M2 calm) */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-enter: 450ms;
+}

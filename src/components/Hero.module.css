@@ -1,0 +1,397 @@
+.hero {
+  position: relative;
+  padding-block: clamp(2.5rem, 1rem + 4vw, 5rem) clamp(3rem, 2rem + 3vw, 5rem);
+  overflow: clip;
+}
+
+/* A soft blue field behind the portrait side, so the hero reads as one
+   composed scene rather than text on blank white. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 38%;
+  background: var(--surface);
+  border-bottom-left-radius: 48px;
+  z-index: -1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-8);
+  align-items: center;
+}
+
+.name {
+  font-size: var(--t-display);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+}
+
+.title {
+  margin-top: var(--s-3);
+  font-size: var(--t-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+
+.bio {
+  margin-top: var(--s-5);
+  max-width: 36em;
+  font-size: var(--t-md);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}
+
+.focus {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--t-sm);
+  font-weight: 500;
+}
+
+.focus li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.focus :global(.icon) {
+  color: var(--accent);
+}
+
+/* Portrait: a tall framed photo with two tags that overlap its edges. */
+.figure {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 400px);
+  margin: var(--s-5) 0;
+}
+
+.frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(15, 26, 42, 0.06),
+    0 30px 60px -24px rgba(15, 26, 42, 0.35);
+}
+
+/* Offset accent outline behind the photo. */
+.figure::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  opacity: 0.35;
+}
+
+.frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px -12px rgba(15, 26, 42, 0.28);
+  font-size: var(--t-xs);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.tag :global(.icon) {
+  flex: none;
+  color: var(--accent);
+}
+
+.tagTop {
+  top: 22px;
+  left: -36px;
+  max-width: 250px;
+  font-weight: 600;
+}
+
+.tagBottom {
+  bottom: 26px;
+  left: -48px;
+  right: 40px;
+}
+
+.tagText {
+  display: flex;
+  flex-direction: column;
+}
+
+.tagText span {
+  color: var(--muted);
+}
+
+/* ---------- Load-in: a short staggered rise, ending fully visible ---------- */
+.text > * {
+  animation: rise 700ms var(--ease) both;
+}
+
+.text > :nth-child(2) { animation-delay: 70ms; }
+.text > :nth-child(3) { animation-delay: 140ms; }
+.text > :nth-child(4) { animation-delay: 210ms; }
+.text > :nth-child(5) { animation-delay: 280ms; }
+
+.frame {
+  animation: settle 900ms var(--ease) 120ms both;
+}
+
+.figure::before {
+  animation: fadeIn 900ms var(--ease) 500ms both;
+}
+
+/* The two tags slide in once and then stay put, so nothing on the page moves
+   on its own except the Skill map core (which has a pause button). */
+.tagTop {
+  animation: slideIn 700ms var(--ease) 650ms both;
+}
+
+.tagBottom {
+  animation: slideIn 700ms var(--ease) 800ms both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text > *,
+  .frame,
+  .figure::before,
+  .tagTop,
+  .tagBottom {
+    animation: none;
+  }
+}
+
+/* Portrait drifts up slower than the page as the hero scrolls away, for a
+   sense of depth. Scroll-linked in the browser itself; skipped where
+   unsupported or with reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .figure {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero::before {
+      animation: driftSoft linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(-70px);
+  }
+}
+
+@keyframes driftSoft {
+  to {
+    transform: translateY(40px);
+  }
+}
+
+/* Highlight cards lift slightly on hover. */
+@media (hover: hover) {
+  .stat {
+    transition: transform 450ms var(--ease), background-color var(--dur) var(--ease);
+  }
+
+  .stat:hover {
+    transform: perspective(800px) rotateX(4deg) rotateY(-5deg) translateY(-4px);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ---------- Highlights band ---------- */
+
+.band {
+  background: var(--ink);
+  color: #fff;
+  padding-block: var(--s-7);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+  margin-block: 0;
+}
+
+.stat {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: var(--s-4);
+  padding: var(--s-5);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* A soft sheen that sweeps across the card on hover. */
+.stat::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.09) 50%, transparent 58%);
+  transform: translateX(-60%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover::after {
+    transform: translateX(60%);
+    transition: transform 900ms var(--ease);
+  }
+}
+
+.statIcon {
+  grid-row: span 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(127, 169, 255, 0.14);
+  color: #9ec0ff;
+}
+
+.value {
+  font-size: var(--t-xl);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.label {
+  margin-top: var(--s-1);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #dbe4f3;
+  text-wrap: balance;
+}
+
+.source {
+  margin-top: var(--s-2);
+  font-size: var(--t-xs);
+  color: #9aa7bb;
+}
+
+@media (max-width: 960px) {
+  .hero::before {
+    width: 100%;
+    top: auto;
+    height: 46%;
+    border-radius: 48px 48px 0 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-7);
+  }
+
+  .figure {
+    justify-self: center;
+    width: min(78%, 360px);
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: var(--s-3);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: var(--s-6);
+  }
+
+  .bio {
+    font-size: var(--t-base);
+    margin-top: var(--s-4);
+  }
+
+  .actions {
+    margin-top: var(--s-5);
+  }
+
+  .actions :global(.btn) {
+    flex: 1 1 0;
+    padding-inline: var(--s-4);
+  }
+
+  .focus {
+    flex-direction: column;
+    margin-top: var(--s-6);
+  }
+
+  .figure {
+    width: min(84%, 320px);
+  }
+
+  .tagTop {
+    left: -18px;
+    max-width: 210px;
+  }
+
+  .tagBottom {
+    left: -18px;
+    right: 18px;
+  }
+}

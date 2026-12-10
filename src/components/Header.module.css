@@ -1,0 +1,223 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.header[data-scrolled] {
+  border-bottom-color: var(--line);
+}
+
+/* Reading progress: a thin blue line along the header's bottom edge, driven
+   by page scroll in the browser itself. Hidden where unsupported. */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(31, 95, 208, 0.35), var(--accent));
+  transform-origin: left center;
+  transform: scaleX(0);
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    animation: readProgress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes readProgress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    display: none;
+  }
+}
+
+.header[data-open] {
+  background: var(--bg);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: var(--t-sm);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .name:hover {
+    color: var(--ink);
+  }
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.desktopNav a {
+  position: relative;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  text-decoration: none;
+  padding-block: var(--s-2);
+}
+
+.desktopNav a[aria-current="true"] {
+  color: var(--ink);
+}
+
+.desktopNav a[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+@media (hover: hover) {
+  .desktopNav a:hover {
+    color: var(--ink);
+  }
+}
+
+.desktopNav .cv {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.toggle span {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  top: 21px;
+  height: 1.5px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform var(--dur) var(--ease);
+}
+
+.toggle span:first-child {
+  transform: translateY(-4px);
+}
+
+.toggle span:last-child {
+  transform: translateY(4px);
+}
+
+.header[data-open] .toggle span:first-child {
+  transform: rotate(45deg);
+}
+
+.header[data-open] .toggle span:last-child {
+  transform: rotate(-45deg);
+}
+
+.scrim,
+.sheet {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .desktopNav {
+    display: none;
+  }
+
+  .toggle {
+    display: block;
+  }
+
+  .scrim:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: 64px 0 0;
+    z-index: 90;
+    background: rgba(15, 26, 42, 0.28);
+    animation: fade var(--dur) var(--ease);
+  }
+
+  .sheet:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 64px;
+    z-index: 95;
+    padding: var(--s-2) var(--gutter) var(--s-5);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    animation: drop var(--dur-enter) var(--ease);
+  }
+
+  .sheet a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: var(--t-md);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sheet .sheetCv {
+    border-bottom: 0;
+    color: var(--accent);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
