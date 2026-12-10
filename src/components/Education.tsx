@@ -5,7 +5,7 @@ import { Words } from "./Words";
 import styles from "./Education.module.css";
 
 const logos: Record<string, { src: string; width: number; height: number }> = {
-  "General Assembly, Bahrain": { src: "/images/logos/ga.png", width: 158, height: 160 },
+  "General Assembly, Bahrain": { src: "/images/logos/general-assembly.png", width: 158, height: 160 },
   "Bahrain Polytechnic University": { src: "/images/logos/poly.png", width: 1080, height: 1080 },
   "APG School, Bahrain": { src: "/images/logos/apg.png", width: 158, height: 192 },
 };

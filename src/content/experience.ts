@@ -148,7 +148,7 @@ export const roles: readonly Role[] = [
     start: "Nov 2026",
     end: "Present",
     startAt: [2026, 11],
-    logo: { src: "/images/logos/ga.png", width: 158, height: 160 },
+    logo: { src: "/images/logos/general-assembly.png", width: 158, height: 160 },
     monogram: "GA",
     bullets: ["Hands-on data science training, building data analysis skills in Python through real projects."],
     projects: [
