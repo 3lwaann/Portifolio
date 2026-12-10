@@ -18,6 +18,8 @@ export const profile = {
   linkedinHref: "https://www.linkedin.com/in/ali-ezbayel/",
   linkedinDisplay: "linkedin.com/in/ali-ezbayel",
   portrait: "/images/portrait-760.jpg",
+  /** Cut-out version for the phone hero band (background removed). */
+  portraitCutout: "/images/portrait-cutout.webp",
 } as const;
 
 export interface Highlight {

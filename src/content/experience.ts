@@ -168,11 +168,10 @@ export const roles: readonly Role[] = [
 ];
 
 /**
- * Display order, the same on every screen size: the two analyst roles first,
- * then the rest newest first. General Assembly is training, so it is shown
- * under Education only (its entry stays above as the CV record).
+ * Display order, the same on every screen size: the current General Assembly
+ * fellowship first, then the two analyst roles, then the rest newest first.
  */
-const DISPLAY_ORDER = ["nm", "bfb", "injaz-events", "poly", "afs", "injaz-company"] as const;
+const DISPLAY_ORDER = ["ga", "nm", "bfb", "injaz-events", "poly", "afs", "injaz-company"] as const;
 
 export const experienceRoles: readonly Role[] = DISPLAY_ORDER.map((id) => {
   const role = roles.find((r) => r.id === id);

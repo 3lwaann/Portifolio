@@ -110,6 +110,10 @@
     0 30px 60px -30px rgba(15, 26, 42, 0.35);
 }
 
+.frame picture {
+  display: contents;
+}
+
 .frame img {
   display: block;
   width: 100%;
@@ -118,48 +122,36 @@
   object-position: 50% 18%;
 }
 
-.tag {
+/* One status tag, overlapping the photo's lower-left edge, below the face. */
+.status {
   position: absolute;
-  display: flex;
+  left: -40px;
+  bottom: 32px;
+  z-index: 1;
+  display: inline-flex;
   align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-3) var(--s-4);
-  border-radius: 14px;
+  gap: 10px;
+  padding: 12px 18px 12px 16px;
+  border-radius: 999px;
   background: #fff;
   border: 1px solid var(--line);
   box-shadow: 0 14px 30px -14px rgba(15, 26, 42, 0.3);
-  font-size: var(--t-xs);
-  line-height: 1.35;
   color: var(--ink);
-  z-index: 1;
-}
-
-.tag :global(.icon) {
-  flex: none;
-  color: var(--accent);
-}
-
-/* Tags sit on the photo's lower half, below the face. */
-.tagTop {
-  bottom: 118px;
-  left: -40px;
-  max-width: 250px;
+  font-size: var(--t-sm);
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.tagBottom {
-  bottom: 28px;
-  left: -40px;
-  right: 28px;
-}
-
-.tagText {
-  display: flex;
-  flex-direction: column;
-}
-
-.tagText span {
-  color: var(--muted);
+/* A small green "available" dot. */
+.status::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18);
 }
 
 /* ---------- Load-in: a short staggered rise, ending fully visible ---------- */
@@ -176,12 +168,8 @@
   animation: settle 900ms var(--ease) 120ms both;
 }
 
-.tagTop {
+.status {
   animation: slideIn 700ms var(--ease) 650ms both;
-}
-
-.tagBottom {
-  animation: slideIn 700ms var(--ease) 800ms both;
 }
 
 @keyframes rise {
@@ -199,8 +187,7 @@
 @media (prefers-reduced-motion: reduce) {
   .text > *,
   .frame,
-  .tagTop,
-  .tagBottom {
+  .status {
     animation: none;
   }
 }
@@ -261,142 +248,149 @@
 }
 
 /* ---------- Tablet and phone ----------
-   One clean left edge, top to bottom:
-   1. photo + two short facts beside it (status, location)
-   2. the name, large
-   3. title, bio, buttons, one-line note */
+   The name, huge, on white. Under it a full-bleed blue band: title, status
+   and buttons on the left, and the cut-out portrait standing on the band's
+   bottom edge at the right, running off the screen edge. The bio follows on
+   white. */
 @media (max-width: 860px) {
   .hero {
-    padding-block: var(--s-6) var(--s-7);
+    padding-block: var(--s-5) var(--s-7);
   }
 
   .grid {
-    grid-template-columns: 96px minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    column-gap: var(--s-4);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-3);
+  }
+
+  /* The band, behind rows 2 to 4, bleeding to both screen edges. */
+  .grid::before {
+    content: "";
+    grid-column: 1 / -1;
+    grid-row: 2 / 5;
+    align-self: stretch;
+    margin-inline: calc(-1 * var(--gutter));
+    background: var(--accent);
+  }
+
+  .name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: none;
+    margin-bottom: var(--s-5);
+    font-size: clamp(2.75rem, 18.6vw, 5.5rem);
+    line-height: 0.9;
+  }
+
+  .title,
+  .actions {
+    position: relative;
+    z-index: 1;
+  }
+
+  .title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    max-width: 11em;
+    margin-top: 28px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #fff;
   }
 
   .figure {
     display: contents;
   }
 
+  .status {
+    position: relative;
+    inset: auto;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: start;
+    justify-self: start;
+    z-index: 1;
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    animation: none;
+  }
+
+  .status::before {
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+  }
+
+  .actions {
+    grid-column: 1;
+    grid-row: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    margin-bottom: 28px;
+  }
+
+  .actions :global(.btn) {
+    min-height: 50px;
+    padding-inline: 20px;
+    white-space: nowrap;
+  }
+
+  .actions :global(.btn):focus-visible {
+    outline-color: #fff;
+  }
+
+  .actions :global(.btn-primary) {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* LinkedIn as an outline button on the band. */
+  .actions :global(.btn-secondary) {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #fff;
+  }
+
+  /* The portrait stands on the band's bottom edge, its right side off screen. */
   .frame {
     position: relative;
     inset: auto;
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    width: 96px;
-    height: 96px;
-    border-radius: 24px;
-    box-shadow: 0 10px 24px -14px rgba(15, 26, 42, 0.45);
-  }
-
-  /* Head and shoulders fill the small square. */
-  .frame img {
-    object-position: 50% 22%;
-    transform: scale(1.45);
-    transform-origin: 50% 28%;
-  }
-
-  .tag {
-    position: static;
-    max-width: none;
-    padding: 0;
-    border: 0;
+    grid-column: 2;
+    grid-row: 2 / 5;
+    align-self: end;
+    justify-self: end;
+    margin-right: calc(-1 * var(--gutter));
     border-radius: 0;
+    overflow: visible;
     background: none;
     box-shadow: none;
     animation: none;
   }
 
-  .tag :global(.icon) {
-    display: none;
-  }
-
-  /* Beside the photo: a status line with a small live dot, then the city. */
-  .tagTop {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-    display: block;
-    position: relative;
-    inset: auto;
-    padding-left: 16px;
-    color: var(--ink);
-    font-size: var(--t-sm);
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  .tagTop::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.45em;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #1f9d55;
-    box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18);
-  }
-
-  .tagBottom {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: start;
-    margin-top: 6px;
-    padding-left: 16px;
-    font-size: var(--t-sm);
-    line-height: 1.35;
-  }
-
-  .tagBottom strong {
-    font-weight: 500;
-    color: var(--muted);
-  }
-
-  .tagText span {
-    display: none;
-  }
-
-  .name {
-    grid-column: 1 / -1;
-    grid-row: 3;
+  .frame img {
+    width: auto;
     max-width: none;
-    margin-top: var(--s-6);
-    font-size: clamp(2.75rem, 14.6vw, 4.5rem);
-    line-height: 0.95;
-  }
-
-  .title {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    margin-top: var(--s-3);
-    font-size: 1.125rem;
+    height: clamp(220px, 61vw, 300px);
+    object-fit: contain;
+    object-position: 100% 100%;
   }
 
   .bio {
     grid-column: 1 / -1;
     grid-row: 5;
-    margin-top: var(--s-4);
+    margin-top: var(--s-6);
     font-size: var(--t-base);
   }
-
-  .actions {
-    grid-column: 1 / -1;
-    grid-row: 6;
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    gap: var(--s-2);
-    margin-top: var(--s-6);
-  }
-
-  .actions :global(.btn) {
-    min-height: 52px;
-    padding-inline: var(--s-3);
-  }
-
 
   .focus {
     display: none;

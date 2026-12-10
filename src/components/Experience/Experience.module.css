@@ -2,7 +2,7 @@
 /* ---------- Flow stage (desktop) ---------- */
 .stage {
   position: relative;
-  height: 540px;
+  height: 770px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -20,6 +20,10 @@
 /* Shown at 100% scale, so these are the real reading sizes. */
 .nodeWrap {
   width: 372px;
+}
+
+.nodeWrapWide {
+  width: 1236px;
 }
 
 /* ---------- Role card (flow node and phone list) ---------- */
@@ -114,6 +118,65 @@
   color: color-mix(in srgb, var(--c) 85%, #000);
   font-size: 12px;
   font-weight: 600;
+}
+
+/* Projects: two small tiles under the card text; on the wide card they sit
+   in a right-hand column beside it. */
+.projects {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.projects li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--c) 18%, #fff);
+}
+
+.projectName {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.projectStack {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.card[data-wide] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 40px;
+  padding: 20px 22px 22px;
+}
+
+.card[data-wide] > :not(.projects) {
+  grid-column: 1;
+}
+
+/* Keep the "Now" badge beside the title, not at the far end of the column. */
+.card[data-wide] .cardWho {
+  flex: none;
+}
+
+.card[data-wide] .projects {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: center;
+  margin-top: 0;
+}
+
+.card[data-wide] .projects li {
+  padding: 14px 16px;
 }
 
 .mark {

@@ -14,7 +14,7 @@ type DomainNode = Node<{ domain: SkillDomain; active: boolean }, "domain">;
 /** Lets the core node (rendered by React Flow) advance the spotlight. */
 const CoreContext = createContext<{ pulse: number; advance: () => void }>({ pulse: 0, advance: () => {} });
 
-const RX = 400;
+const RX = 470;
 const RY = 215;
 const angleOf = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / skillDomains.length;
 

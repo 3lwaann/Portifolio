@@ -1,4 +1,4 @@
-import { BarChart3, Briefcase, DatabaseZap, FileSearch, Mail, MapPin, Network } from "lucide-react";
+import { BarChart3, DatabaseZap, FileSearch, Mail, Network } from "lucide-react";
 import type { CSSProperties } from "react";
 import { highlights, profile } from "../content/profile";
 import { LinkedinIcon } from "./Icons";
@@ -47,25 +47,18 @@ export function Hero() {
 
           <figure className={styles.figure}>
             <div className={styles.frame}>
-              <img
-                src={profile.portrait}
-                width={760}
-                height={950}
-                alt="Portrait of Ali Nadeer Ezbayel"
-                fetchPriority="high"
-              />
+              <picture>
+                <source media="(max-width: 860px)" srcSet={profile.portraitCutout} width={521} height={560} />
+                <img
+                  src={profile.portrait}
+                  width={760}
+                  height={950}
+                  alt="Portrait of Ali Nadeer Ezbayel"
+                  fetchPriority="high"
+                />
+              </picture>
             </div>
-            <p className={`${styles.tag} ${styles.tagTop}`}>
-              <Briefcase className="icon" aria-hidden="true" />
-              <span>Open to research, data and business analyst roles</span>
-            </p>
-            <figcaption className={`${styles.tag} ${styles.tagBottom}`}>
-              <MapPin className="icon" aria-hidden="true" />
-              <span className={styles.tagText}>
-                <strong>Manama, Bahrain</strong>
-                <span>Banking &amp; Finance graduate, Bahrain Polytechnic</span>
-              </span>
-            </figcaption>
+            <p className={styles.status}>Open to analyst roles</p>
           </figure>
         </div>
       </section>

@@ -39,7 +39,7 @@
 /* ---------- Network ---------- */
 .stage {
   position: relative;
-  height: 560px;
+  height: 600px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
   overflow: hidden;

@@ -7,35 +7,39 @@ import flow from "../flow/flow.module.css";
 import { RoleCard } from "./RoleCard";
 import styles from "./Experience.module.css";
 
-type RoleNode = Node<{ role: Role; active: boolean }, "role">;
+type RoleNode = Node<{ role: Role; active: boolean; wide: boolean }, "role">;
 
 function RoleNodeView({ data }: NodeProps<RoleNode>) {
   return (
-    <div className={styles.nodeWrap}>
+    <div className={data.wide ? styles.nodeWrapWide : styles.nodeWrap}>
       <Handle id="tl" type="target" position={Position.Left} />
       <Handle id="tt" type="target" position={Position.Top} />
       <Handle id="sr" type="source" position={Position.Right} />
-      <Handle id="sb" type="source" position={Position.Bottom} />
-      <RoleCard role={data.role} active={data.active} />
+      {/* On the wide card the link leaves from above the first column. */}
+      <Handle id="sb" type="source" position={Position.Bottom} style={data.wide ? { left: FIRST_COL_CENTRE } : undefined} />
+      <RoleCard role={data.role} active={data.active} wide={data.wide} />
     </div>
   );
 }
 
 const nodeTypes = { role: RoleNodeView };
 
-/* Two rows of three, both read left to right like text: the link at the end
-   of the first row wraps down to the start of the second. Card width is set
-   in Experience.module.css (.nodeWrap, 372px). */
+/* The current fellowship runs full width across the top, then two rows of
+   three that read left to right like text: the link at the end of a row wraps
+   down to the start of the next. Card widths are set in Experience.module.css
+   (.nodeWrap 372px, .nodeWrapWide 1236px = three columns). */
 const PER_ROW = 3;
 const COL = 432;
 const ROW = 250;
-const position = (i: number) => ({ x: (i % PER_ROW) * COL, y: Math.floor(i / PER_ROW) * ROW });
+const WIDE_ROW = 230;
+const FIRST_COL_CENTRE = 186;
+const position = (j: number) => ({ x: (j % PER_ROW) * COL, y: WIDE_ROW + Math.floor(j / PER_ROW) * ROW });
 
 const NODES: RoleNode[] = experienceRoles.map((role, i) => ({
   id: role.id,
   type: "role",
-  position: position(i),
-  data: { role, active: false },
+  position: i === 0 ? { x: 0, y: 0 } : position(i - 1),
+  data: { role, active: false, wide: i === 0 },
 }));
 
 /**
@@ -56,7 +60,8 @@ export default function ExperienceFlow() {
     () =>
       experienceRoles.slice(0, -1).map((role, i) => {
         const next = experienceRoles[i + 1]!;
-        const wrap = (i + 1) % PER_ROW === 0;
+        // The wide card links down; after it, a row's last card wraps down.
+        const wrap = i === 0 || i % PER_ROW === 0;
         const touches = hovered === role.id || hovered === next.id;
         return {
           id: `x-${role.id}`,
