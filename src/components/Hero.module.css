@@ -380,7 +380,7 @@
   .frame img {
     width: auto;
     max-width: none;
-    height: clamp(220px, 61vw, 300px);
+    height: clamp(200px, 55vw, 272px);
     object-fit: contain;
     object-position: 100% 100%;
   }
