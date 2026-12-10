@@ -1,9 +1,9 @@
-/* Hero: the name runs huge across the top; the portrait stands in a
-   full-height panel that bleeds to the right edge. The panel colour is the
-   photo's own backdrop, so the photo's feathered edges disappear into it. */
+/* Hero: the name runs huge across the top; a solid blue panel runs the
+   full height to the right edge, and the cut-out portrait stands on its
+   bottom edge. */
 .hero {
   --hero-top: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
-  --panel: #dfe7f2;
+  --panel: var(--accent);
   position: relative;
   isolation: isolate;
   padding-top: var(--hero-top);
@@ -108,29 +108,23 @@
   color: var(--accent);
 }
 
-/* Portrait: anchored to the bottom of the panel, edges feathered away. */
+/* Portrait: a cut-out standing on the panel's bottom edge, right-aligned
+   and well under full height, so the panel reads as colour, not a frame. */
 .figure {
   position: relative;
   grid-column: 2;
   grid-row: 1 / -1;
   align-self: end;
+  justify-self: end;
+  width: min(100%, clamp(300px, 30vw, 460px));
   margin: 0;
 }
 
 .frame img {
   display: block;
   width: 100%;
-  height: clamp(440px, calc(100svh - 150px), 780px);
-  object-fit: cover;
-  object-position: 50% 12%;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
-    linear-gradient(to bottom, transparent, #000 14%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
-    linear-gradient(to bottom, transparent, #000 14%);
-  mask-composite: intersect;
+  height: auto;
+  filter: drop-shadow(0 24px 40px rgba(8, 24, 60, 0.35));
 }
 
 .tag {
@@ -141,8 +135,7 @@
   padding: var(--s-3) var(--s-4);
   border-radius: 14px;
   background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: 0 14px 30px -14px rgba(15, 26, 42, 0.3);
+  box-shadow: 0 14px 30px -14px rgba(8, 24, 60, 0.45);
   font-size: var(--t-xs);
   line-height: 1.35;
   color: var(--ink);
@@ -153,17 +146,18 @@
   color: var(--accent);
 }
 
+/* Both tags sit in the open blue above and left of the portrait. */
 .tagTop {
-  top: 18%;
-  left: -40px;
+  bottom: calc(100% + 108px);
+  left: -16%;
   max-width: 250px;
   font-weight: 600;
 }
 
 .tagBottom {
-  bottom: 40px;
-  right: -8px;
-  max-width: 300px;
+  bottom: calc(100% + var(--s-4));
+  left: -4%;
+  max-width: 290px;
 }
 
 .tagText {
@@ -333,12 +327,14 @@
     grid-row: 3;
     margin-top: var(--s-4);
     font-size: 1.1875rem;
+    color: #fff;
   }
 
   .bio {
     grid-column: 1 / -1;
     grid-row: 4;
     font-size: var(--t-base);
+    color: #fff;
   }
 
   .actions {
@@ -354,17 +350,25 @@
     width: 100%;
     min-height: 50px;
     padding-inline: var(--s-3);
-    background-clip: padding-box;
+  }
+
+  /* On the blue panel: a white primary and a white outline secondary. */
+  .actions :global(.btn-primary) {
+    background: #fff;
+    color: var(--accent);
   }
 
   .actions :global(.btn-secondary) {
-    background-color: #fff;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #fff;
   }
 
   .ctaNote {
     grid-column: 1;
     grid-row: 6;
     font-size: var(--t-xs);
+    color: #dce7fb;
   }
 
   .tagBottom {
@@ -379,23 +383,24 @@
     display: none;
   }
 
+  .tagBottom,
+  .tagBottom .tagText span {
+    color: #dce7fb;
+  }
+
+  .tagBottom strong {
+    color: #fff;
+  }
+
   .frame {
     grid-column: 2;
     grid-row: 5 / span 3;
     align-self: end;
+    justify-self: end;
+    width: calc(100% + var(--gutter) + var(--s-4));
+    max-width: 300px;
     margin-right: calc(-1 * var(--gutter));
     margin-top: var(--s-5);
-  }
-
-  .frame img {
-    height: clamp(250px, 72vw, 420px);
-    object-position: 50% 10%;
-    -webkit-mask-image:
-      linear-gradient(to right, transparent, #000 22%),
-      linear-gradient(to bottom, transparent, #000 16%);
-    mask-image:
-      linear-gradient(to right, transparent, #000 22%),
-      linear-gradient(to bottom, transparent, #000 16%);
   }
 
   .focus {

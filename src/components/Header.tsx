@@ -1,13 +1,14 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { Briefcase, FileText, GraduationCap, Mail, Network } from "lucide-react";
+import { useEffect, useState } from "react";
 import { profile } from "../content/profile";
 import styles from "./Header.module.css";
 
 const links = [
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "report", label: "Report" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
+  { id: "experience", label: "Experience", Icon: Briefcase },
+  { id: "skills", label: "Skills", Icon: Network },
+  { id: "report", label: "Report", Icon: FileText },
+  { id: "education", label: "Education", Icon: GraduationCap },
+  { id: "contact", label: "Contact", Icon: Mail },
 ] as const;
 
 /** Which section is under the header, for aria-current in the nav. */
@@ -37,11 +38,8 @@ function useCurrentSection(): string | null {
 }
 
 export function Header() {
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const current = useCurrentSection();
-  const menuId = useId();
-  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -50,38 +48,12 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Scroll lock on <html> only, so sticky elements keep working.
-  useEffect(() => {
-    if (!open) return;
-    const html = document.documentElement;
-    const prev = html.style.overflow;
-    html.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        toggleRef.current?.focus();
-      }
-    };
-    const onResize = () => {
-      if (window.innerWidth > 760) setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onResize);
-    return () => {
-      html.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [open]);
-
-  const close = () => setOpen(false);
-
   return (
     <>
-      <header className={styles.header} data-scrolled={scrolled || undefined} data-open={open || undefined}>
+      <header className={styles.header} data-scrolled={scrolled || undefined}>
         <span className={styles.progress} aria-hidden="true" />
         <div className={`container ${styles.bar}`}>
-          <a href="#top" className={styles.name} onClick={close}>
+          <a href="#top" className={styles.name}>
             {profile.name}
           </a>
 
@@ -96,33 +68,28 @@ export function Header() {
             </a>
           </nav>
 
-          <button
-            ref={toggleRef}
-            type="button"
-            className={styles.toggle}
-            aria-expanded={open}
-            aria-controls={menuId}
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-          </button>
+          {/* Phones: the sections live in the bottom bar, so the top bar
+              keeps only the CV request. */}
+          <a href={profile.cvRequestHref} className={styles.phoneCv}>
+            <Mail className="icon" aria-hidden="true" />
+            Ask for my CV
+          </a>
         </div>
       </header>
 
       {/* Outside <header>: its backdrop-filter would otherwise become the
-          containing block for these fixed layers and collapse them. */}
-      <div className={styles.scrim} hidden={!open} onClick={close} />
-      <nav id={menuId} aria-label="Primary" className={styles.sheet} hidden={!open}>
-        {links.map((l) => (
-          <a key={l.id} href={`#${l.id}`} onClick={close}>
-            {l.label}
-          </a>
-        ))}
-        <a href={profile.cvRequestHref} onClick={close} className={styles.sheetCv}>
-          Ask for my CV
-        </a>
+          containing block for this fixed bar. */}
+      <nav aria-label="Sections" className={styles.tabbar}>
+        <ul>
+          {links.map(({ id, label, Icon }) => (
+            <li key={id}>
+              <a href={`#${id}`} aria-current={current === id ? "true" : undefined}>
+                <Icon className="icon" aria-hidden="true" />
+                <span>{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </>
   );

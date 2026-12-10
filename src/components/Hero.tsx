@@ -49,9 +49,11 @@ export function Hero() {
           <figure className={styles.figure}>
             <div className={styles.frame}>
               <img
-                src={profile.portrait}
+                src="/images/portrait-cutout-760.webp"
+                srcSet="/images/portrait-cutout-400.webp 400w, /images/portrait-cutout-760.webp 760w"
+                sizes="(max-width: 860px) 240px, 460px"
                 width={760}
-                height={950}
+                height={845}
                 alt="Portrait of Ali Nadeer Ezbayel"
                 fetchPriority="high"
               />
