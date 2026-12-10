@@ -122,38 +122,6 @@
   object-position: 50% 18%;
 }
 
-/* One status tag, overlapping the photo's lower-left edge, below the face. */
-.status {
-  position: absolute;
-  left: -40px;
-  bottom: 32px;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px 12px 16px;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid var(--line);
-  box-shadow: 0 14px 30px -14px rgba(15, 26, 42, 0.3);
-  color: var(--ink);
-  font-size: var(--t-sm);
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-/* A small green "available" dot. */
-.status::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #1f9d55;
-  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18);
-}
-
 /* ---------- Load-in: a short staggered rise, ending fully visible ---------- */
 .text > * {
   animation: rise 700ms var(--ease) both;
@@ -168,9 +136,6 @@
   animation: settle 900ms var(--ease) 120ms both;
 }
 
-.status {
-  animation: slideIn 700ms var(--ease) 650ms both;
-}
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
@@ -180,14 +145,10 @@
   from { opacity: 0; transform: translateY(24px); }
 }
 
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(-14px); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .text > *,
-  .frame,
-  .status {
+  .frame {
     animation: none;
   }
 }
@@ -248,8 +209,8 @@
 }
 
 /* ---------- Tablet and phone ----------
-   The name, huge, on white. Under it a full-bleed blue band: title, status
-   and buttons on the left, and the cut-out portrait standing on the band's
+   The name, huge, on white. Under it a full-bleed blue band: title and
+   buttons on the left, and the cut-out portrait standing on the band's
    bottom edge at the right, running off the screen edge. The bio follows on
    white. */
 @media (max-width: 860px) {
@@ -262,11 +223,11 @@
     column-gap: var(--s-3);
   }
 
-  /* The band, behind rows 2 to 4, bleeding to both screen edges. */
+  /* The band, behind rows 2 and 3, bleeding to both screen edges. */
   .grid::before {
     content: "";
     grid-column: 1 / -1;
-    grid-row: 2 / 5;
+    grid-row: 2 / 4;
     align-self: stretch;
     margin-inline: calc(-1 * var(--gutter));
     background: var(--accent);
@@ -303,34 +264,9 @@
     display: contents;
   }
 
-  .status {
-    position: relative;
-    inset: auto;
-    grid-column: 1 / -1;
-    grid-row: 3;
-    align-self: start;
-    justify-self: start;
-    z-index: 1;
-    margin-top: 12px;
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-    color: rgba(255, 255, 255, 0.92);
-    font-size: var(--t-sm);
-    font-weight: 600;
-    white-space: nowrap;
-    animation: none;
-  }
-
-  .status::before {
-    background: #4ade80;
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
-  }
-
   .actions {
     grid-column: 1;
-    grid-row: 4;
+    grid-row: 3;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -366,7 +302,7 @@
     position: relative;
     inset: auto;
     grid-column: 2;
-    grid-row: 2 / 5;
+    grid-row: 2 / 4;
     align-self: end;
     justify-self: end;
     margin-right: calc(-1 * var(--gutter));
@@ -387,7 +323,7 @@
 
   .bio {
     grid-column: 1 / -1;
-    grid-row: 5;
+    grid-row: 4;
     margin-top: var(--s-6);
     font-size: var(--t-base);
   }

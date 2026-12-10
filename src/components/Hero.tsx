@@ -58,7 +58,6 @@ export function Hero() {
                 />
               </picture>
             </div>
-            <p className={styles.status}>Open to analyst roles</p>
           </figure>
         </div>
       </section>

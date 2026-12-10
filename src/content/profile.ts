@@ -30,7 +30,7 @@ export interface Highlight {
 
 /** Stats always carry a label and where/when, never a bare number. */
 export const highlights: readonly Highlight[] = [
-  { value: "100+", label: "Reports and visuals behind client work and strategic decisions", source: "Nadher Media · 2024–26" },
+  { value: "100+", label: "Fintech companies analyzed across 15 verticals for sector share and growth", source: "Bahrain FinTech Bay · 2026" },
   { value: "40+", label: "Projects coordinated, from first proposal to partner follow-up", source: "Nadher Media · 2024–26" },
   { value: "1,000+", label: "Client records kept accurate, with 20+ merchants onboarded", source: "Arab Financial Services · 2023" },
 ];
