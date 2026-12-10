@@ -1,36 +1,17 @@
-/* Hero: the name runs huge across the top; a solid blue panel runs the
-   full height to the right edge, and the cut-out portrait stands on its
-   bottom edge. */
+/* Hero: a huge name on the left with the bio and buttons under it, and the
+   portrait on the right whose top lines up with the top of the name, so the
+   head sits level with the words. The photo is cropped to the text block's
+   height, never taller. */
 .hero {
-  --hero-top: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
-  --panel: var(--accent);
   position: relative;
-  isolation: isolate;
-  padding-top: var(--hero-top);
-  overflow: clip;
+  padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(3rem, 2rem + 3vw, 5rem);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  grid-template-rows: auto auto auto auto auto 1fr;
-  column-gap: var(--s-8);
-  min-height: calc(100svh - 64px - var(--hero-top));
-}
-
-/* The panel: a grid item, so it always lines up with the photo column. */
-.grid::before {
-  content: "";
-  grid-column: 2;
-  grid-row: 1 / -1;
-  z-index: -1;
-  margin-top: calc(-1 * var(--hero-top));
-  margin-left: calc(-1 * var(--s-6));
-  margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--max) - 2 * var(--gutter)) / 2)));
-  /* A soft light behind the head gives the flat blue some depth. */
-  background:
-    radial-gradient(42% 34% at 50% 58%, rgba(255, 255, 255, 0.2), transparent 70%),
-    var(--panel);
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 30vw, 430px);
+  column-gap: clamp(2rem, 1rem + 4vw, 6rem);
+  align-items: start;
 }
 
 .text {
@@ -38,17 +19,24 @@
 }
 
 .name {
-  grid-column: 1 / -1;
+  grid-column: 1;
   grid-row: 1;
   max-width: 10.5ch;
-  font-size: clamp(3.5rem, 0.5rem + 9.5vw, 10rem);
+  font-size: clamp(3.5rem, 0.5rem + 8vw, 9rem);
   font-weight: 700;
   line-height: 0.92;
   letter-spacing: -0.04em;
 }
 
-.title {
+.title,
+.bio,
+.actions,
+.ctaNote,
+.focus {
   grid-column: 1;
+}
+
+.title {
   margin-top: var(--s-6);
   font-size: var(--t-lg);
   font-weight: 600;
@@ -57,16 +45,14 @@
 }
 
 .bio {
-  grid-column: 1;
   margin-top: var(--s-4);
-  max-width: 34em;
+  max-width: 36em;
   font-size: var(--t-md);
   line-height: 1.55;
   letter-spacing: -0.01em;
 }
 
 .actions {
-  grid-column: 1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-3);
@@ -74,22 +60,17 @@
 }
 
 .ctaNote {
-  grid-column: 1;
   margin-top: var(--s-3);
   color: var(--muted);
   font-size: var(--t-sm);
 }
 
 .focus {
-  grid-column: 1;
-  grid-row: 6;
-  align-self: end;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);
   margin-top: var(--s-6);
-  margin-bottom: var(--s-7);
   padding-top: var(--s-5);
   border-top: 1px solid var(--line);
   font-size: var(--t-sm);
@@ -111,22 +92,36 @@
   color: var(--accent);
 }
 
-/* Portrait: a cut-out standing on the panel's bottom edge, right-aligned
-   and well under full height, so the panel reads as colour, not a frame. */
+/* Portrait: spans the whole text block, so its top meets the top of the
+   name and its bottom meets the focus row. Absolutely placed inside, so the
+   photo never makes the hero taller than the words. */
 .figure {
   position: relative;
   grid-column: 2;
-  grid-row: 1 / -1;
-  align-self: end;
-  justify-self: center;
-  width: min(100%, clamp(320px, 31vw, 470px));
+  grid-row: 1 / span 6;
+  align-self: stretch;
   margin: 0;
+  /* Optical: the name's cap height starts a little below its line box. */
+  margin-top: 0.6vw;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgba(15, 26, 42, 0.06),
+    0 30px 60px -30px rgba(15, 26, 42, 0.35);
 }
 
 .frame img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
 }
 
 .tag {
@@ -137,10 +132,12 @@
   padding: var(--s-3) var(--s-4);
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 14px 30px -14px rgba(8, 24, 60, 0.45);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 30px -14px rgba(15, 26, 42, 0.3);
   font-size: var(--t-xs);
   line-height: 1.35;
   color: var(--ink);
+  z-index: 1;
 }
 
 .tag :global(.icon) {
@@ -148,18 +145,18 @@
   color: var(--accent);
 }
 
-/* Both tags sit in the open blue above and left of the portrait. */
+/* Tags sit on the photo's lower half, below the face. */
 .tagTop {
-  bottom: calc(100% + 108px);
-  left: -16%;
+  bottom: 118px;
+  left: -40px;
   max-width: 250px;
   font-weight: 600;
 }
 
 .tagBottom {
-  bottom: calc(100% + var(--s-4));
-  left: -4%;
-  max-width: 290px;
+  bottom: 28px;
+  left: -40px;
+  right: 28px;
 }
 
 .tagText {
@@ -270,33 +267,47 @@
 }
 
 /* ---------- Tablet and phone ----------
-   The name sits on white; below it the panel runs edge to edge with the
-   title, bio and buttons, and the photo stands at its bottom right. */
+   A profile header: the photo on the left with the name beside it, the
+   head level with the name; then title, bio and buttons full width. */
 @media (max-width: 860px) {
+  .hero {
+    padding-block: var(--s-5) var(--s-7);
+  }
+
   .grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    grid-template-rows: none;
+    grid-template-columns: 34% minmax(0, 1fr);
     column-gap: var(--s-4);
-    min-height: 0;
-  }
-
-  .grid::before {
-    grid-column: 1 / -1;
-    grid-row: 2 / span 6;
-    margin: 0 calc(-1 * var(--gutter));
-    background:
-      radial-gradient(40% 34% at 80% 80%, rgba(255, 255, 255, 0.2), transparent 70%),
-      var(--panel);
-  }
-
-  .name {
-    max-width: none;
-    margin-bottom: var(--s-6);
-    font-size: clamp(3rem, 16.4vw, 6.5rem);
+    align-items: center;
   }
 
   .figure {
     display: contents;
+  }
+
+  .frame {
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 1;
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+    box-shadow:
+      0 1px 2px rgba(15, 26, 42, 0.06),
+      0 18px 32px -18px rgba(15, 26, 42, 0.4);
+  }
+
+  /* Closer crop on phones: head and shoulders fill the small frame. */
+  .frame img {
+    transform: scale(1.4);
+    transform-origin: 50% 30%;
+  }
+
+  .name {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    font-size: clamp(2.25rem, 10.4vw, 4.5rem);
+    line-height: 0.95;
   }
 
   .tag {
@@ -314,11 +325,12 @@
     grid-column: 1 / -1;
     grid-row: 2;
     justify-self: start;
-    margin-top: var(--s-6);
+    margin-top: var(--s-5);
     gap: 6px;
     padding: 6px 12px 6px 10px;
     border-radius: 999px;
-    background: #fff;
+    background: var(--accent-soft);
+    color: var(--accent);
     font-size: 12px;
   }
 
@@ -332,80 +344,46 @@
     grid-row: 3;
     margin-top: var(--s-4);
     font-size: 1.1875rem;
-    color: #fff;
   }
 
   .bio {
     grid-column: 1 / -1;
     grid-row: 4;
     font-size: var(--t-base);
-    color: #fff;
   }
 
   .actions {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 5;
-    flex-direction: column;
-    align-self: start;
-    gap: var(--s-2);
     margin-top: var(--s-5);
+    gap: var(--s-2);
   }
 
   .actions :global(.btn) {
-    width: 100%;
-    min-height: 50px;
+    flex: 1 1 0;
+    min-height: 52px;
     padding-inline: var(--s-3);
   }
 
-  /* On the blue panel: a white primary and a white outline secondary. */
   .actions :global(.btn-primary) {
-    background: #fff;
-    color: var(--accent);
-  }
-
-  .actions :global(.btn-secondary) {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.7);
-    color: #fff;
+    flex-grow: 1.6;
   }
 
   .ctaNote {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 6;
     font-size: var(--t-xs);
-    color: #dce7fb;
   }
 
   .tagBottom {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 7;
-    align-self: start;
-    margin: var(--s-4) 0 var(--s-6);
-    font-size: var(--t-xs);
-  }
-
-  .tagBottom > :global(.icon) {
-    display: none;
-  }
-
-  .tagBottom,
-  .tagBottom .tagText span {
-    color: #dce7fb;
-  }
-
-  .tagBottom strong {
-    color: #fff;
-  }
-
-  .frame {
-    grid-column: 2;
-    grid-row: 5 / span 3;
-    align-self: end;
-    justify-self: end;
-    width: calc(100% + var(--gutter) + var(--s-4));
-    max-width: 300px;
-    margin-right: calc(-1 * var(--gutter));
+    justify-self: start;
     margin-top: var(--s-5);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+    width: 100%;
+    font-size: var(--t-xs);
   }
 
   .focus {
