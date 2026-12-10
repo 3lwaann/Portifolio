@@ -1,0 +1,50 @@
+# Design
+
+Direction "Modern analyst" (approved 2026-12-10, Phase 4): Apple precision with research-publisher clarity, made livelier at the owner's request (colour-coded diagrams, an animated Skill map core). Tokens live in `src/styles/tokens.css`. Updated 2026-12-10 after critique 3 to match the shipped site.
+
+## Colour (P2, light only)
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | `#ffffff` | Page |
+| `--surface` | `#f4f6f9` | Report band |
+| `--ink` | `#0f1a2a` | Text (17.5:1); also the stat band background |
+| `--muted` | `#5a6576` | Secondary text (5.9:1 on white, 5.45:1 on surface) |
+| `--line` / `--line-ui` | `#e2e6ec` / `#a7b0bd` | Dividers / control borders |
+| `--accent` | `#1f5fd0` | Links, the one primary button, section rules, figures (5.8:1) |
+
+**Identity colours (owner's choice).** Each role and each skill area has its own colour (`roleColors` in `src/content/experience.ts`, `color` in `src/content/skills.ts`), all Tailwind-700 strength so text in them passes 4.5:1. They tint cards, keyword chips and diagram links. They identify things; they never carry meaning on their own (every card also has a logo or a label). Diagram canvases are always light, whatever the visitor's system theme (`color-scheme: light` in `flow.module.css`).
+
+## Type (T1)
+
+Inter Variable, self-hosted. Display 40–56px, weight 650, tracking −0.04em. Body 17px / 1.55. Figures and dates use `tabular-nums`. No monospace. Experience cards never go below 12px and their diagram renders at 100% scale. The Skill map network still scales to fit (about 0.93 at 1440px) with 11px chips; the Grid view and the hidden list carry the same skills at full size.
+
+## Layout (L2)
+
+12-column feel at 1120px max. Spacing 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128. Sections 64–128px apart. Section heads: icon + title on one line, the lede underneath on the same left edge, optional actions (the Skill map view switch) on the right, centred on the lede's line.
+
+## Data
+
+Every stat shows a figure, a label, and where/when. No count-ups; values are in the HTML. Each figure appears once on the page: the stat band carries Nadher Media and AFS results, the Report section carries the fintech-companies and verticals figures.
+
+## Motion
+
+- One entrance per block (opacity + 12px, 450ms, `cubic-bezier(0.16, 1, 0.3, 1)`), only after hydration and with a 2.5s safety timeout; content is visible without JS.
+- The **Skill map core** is the only thing that moves on its own: spinning colour ring, ripples, an auto-moving spotlight. It has a visible **Pause motion** button (WCAG 2.2.2).
+- Diagram links are still at rest. Only an active link (the hovered role or area, or the Skill map spotlight) flows and carries a travelling dot.
+- Hover-only touches on fine pointers: card lift and tilt. Nothing else loops (the hero tags and contact card do not float).
+- Reduced motion: no entrances, no loops, no pause button needed.
+
+## Components
+
+- **Header**: sticky, translucent; nav shows the current section (`aria-current`). The mobile sheet and scrim live outside `<header>` because its `backdrop-filter` would trap fixed children.
+- **Hero**: 4:5 portrait with two tags, name, title, short bio, Email me (primary) + Download CV; dark stat band below.
+- **Experience**: one order everywhere, most relevant first (`experienceRoles`: Nadher Media, Bahrain FinTech Bay, then newest first). Desktop ≥1200px: React Flow diagram, two rows of three cards read left to right, fixed (no drag, pan, zoom or controls), hidden from assistive tech with a visually hidden list of the same roles. Below 1200px: the same cards on a dotted rail. Each card: logo, title, organisation and dates, one highlight line, keywords. General Assembly is shown under Education only.
+- **Skill map**: Network (desktop default, ≥1024px) or Grid. Network: animated core in the middle (click moves the spotlight; mouse-only), seven area cards around it, curved links; fixed layout; pause button; visually hidden list for screen readers. Grid: tinted cards with chips (the only view on phones).
+- **Report**: Bahrain Fintech Ecosystem Report 2027 (published by Bahrain FinTech Bay): contribution, two figures, draft topics as titles only, link to Bahrain FinTech Bay.
+- **Contact**: plain list (44px targets, copy with visible failure state) beside the static business card (decorative, `aria-hidden`).
+
+## Accepted
+
+- The page is prerendered at build time (`scripts/prerender.mjs`), so all content and contact details are in the HTML.
+- Detector findings accepted as intended: "nested-cards" on the diagram frames (nodes on a canvas), and "side-tab" on the Experience card's inset top cap (a colour cap, not a side bar).
