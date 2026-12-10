@@ -28,7 +28,6 @@ export function Hero() {
                 LinkedIn
               </a>
             </div>
-            <p className={styles.ctaNote}>I&apos;ll reply with my CV and the full details.</p>
 
             <ul className={styles.focus} aria-label="Focus areas">
               <li>

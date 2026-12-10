@@ -67,10 +67,12 @@ export function Experience() {
 
         {wide ? (
           <>
-            <p className="hint-pill" aria-hidden="true">
-              <MousePointer2 className="icon" aria-hidden="true" />
-              Most relevant first. Hover a role to trace its links.
-            </p>
+            <div className="section-bar">
+              <p className="hint-pill" aria-hidden="true">
+                <MousePointer2 className="icon" aria-hidden="true" />
+                Most relevant first. Hover a role to trace its links.
+              </p>
+            </div>
             {near ? (
               <FlowBoundary fallback={<RoleList />}>
                 <Suspense fallback={<div className={styles.stage} aria-hidden="true" />}>

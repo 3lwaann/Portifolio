@@ -122,12 +122,29 @@ button {
 
 .section-head > .section-title-wrap {
   grid-column: 1;
-  grid-row: 1 / span 2;
+  grid-row: 1;
 }
 
+/* Bottom-aligned with the title, so the lede's last line sits on the
+   title's baseline. */
 .section-head > .section-lede {
   grid-column: 2;
   grid-row: 1;
+  margin: 0 0 0.35rem;
+}
+
+/* The strip between a section head and its diagram: hint on the left,
+   controls on the right, flush with the diagram's edges. */
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 50px;
+  margin-bottom: var(--s-4);
+}
+
+.section-bar > .hint-pill {
   margin: 0;
 }
 

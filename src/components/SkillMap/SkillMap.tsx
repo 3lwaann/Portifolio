@@ -56,8 +56,21 @@ export function SkillMap() {
           <p className="section-lede words-lede">
             <Words text="What I bring to a team: research and analysis first, backed by the tools to deliver them." />
           </p>
-          {wide && (
-            <div className={`section-actions ${styles.switch}`} role="group" aria-label="Skill map view">
+        </div>
+
+        {/* One bar above the diagram: the hint on the left, the view switch
+            on the right, both lined up with the diagram's edges. */}
+        {wide && (
+          <div className="section-bar">
+            {view === "network" ? (
+              <p className="hint-pill">
+                <MousePointer2 className="icon" aria-hidden="true" />
+                Click the centre to move the spotlight, or hover an area to trace it.
+              </p>
+            ) : (
+              <span />
+            )}
+            <div className={styles.switch} role="group" aria-label="Skill map view">
               <button type="button" aria-pressed={view === "network"} onClick={() => setChosen("network")}>
                 <Network className="icon" aria-hidden="true" />
                 Network
@@ -67,14 +80,7 @@ export function SkillMap() {
                 Grid
               </button>
             </div>
-          )}
-        </div>
-
-        {view === "network" && (
-          <p className="hint-pill">
-            <MousePointer2 className="icon" aria-hidden="true" />
-            Click the centre to move the spotlight, or hover an area to trace it.
-          </p>
+          </div>
         )}
 
         {view === "network" ? (
