@@ -27,7 +27,10 @@
   margin-top: calc(-1 * var(--hero-top));
   margin-left: calc(-1 * var(--s-6));
   margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--max) - 2 * var(--gutter)) / 2)));
-  background: var(--panel);
+  /* A soft light behind the head gives the flat blue some depth. */
+  background:
+    radial-gradient(42% 34% at 50% 58%, rgba(255, 255, 255, 0.2), transparent 70%),
+    var(--panel);
 }
 
 .text {
@@ -115,8 +118,8 @@
   grid-column: 2;
   grid-row: 1 / -1;
   align-self: end;
-  justify-self: end;
-  width: min(100%, clamp(300px, 30vw, 460px));
+  justify-self: center;
+  width: min(100%, clamp(320px, 31vw, 470px));
   margin: 0;
 }
 
@@ -124,7 +127,6 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 24px 40px rgba(8, 24, 60, 0.35));
 }
 
 .tag {
@@ -282,6 +284,9 @@
     grid-column: 1 / -1;
     grid-row: 2 / span 6;
     margin: 0 calc(-1 * var(--gutter));
+    background:
+      radial-gradient(40% 34% at 80% 80%, rgba(255, 255, 255, 0.2), transparent 70%),
+      var(--panel);
   }
 
   .name {
