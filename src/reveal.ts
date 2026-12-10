@@ -34,5 +34,22 @@ export function startReveal(): void {
   }
   root.classList.add("js");
 
+  // Content mounted later (switching the Skill map to Grid, or a layout swap
+  // when the window is resized) was not in the first list, so it would stay
+  // hidden. Show it straight away, one frame later so its entrance still plays.
+  new MutationObserver((records) => {
+    for (const record of records) {
+      record.addedNodes.forEach((node) => {
+        if (!(node instanceof HTMLElement)) return;
+        const fresh = node.matches("[data-reveal]") ? [node] : [];
+        fresh.push(...node.querySelectorAll<HTMLElement>("[data-reveal]"));
+        fresh.forEach((el) => {
+          if (el.classList.contains("is-in")) return;
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-in")));
+        });
+      });
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+
   window.setTimeout(showAll, 2500);
 }

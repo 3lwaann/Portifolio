@@ -110,32 +110,32 @@ button {
   border-top: 1px solid var(--line);
 }
 
-/* One clean left edge: icon + title, the lede underneath, optional actions
-   on the right sitting on the lede's line. */
+/* Section heads: a very large title on the left, the lede on the right
+   sitting on the title's baseline, optional actions under the lede. */
 .section-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--s-7);
-  margin-bottom: var(--s-6);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  column-gap: var(--s-8);
+  margin-bottom: var(--s-7);
   align-items: end;
 }
 
-.section-head > .section-title-wrap,
-.section-head > .section-lede {
+.section-head > .section-title-wrap {
   grid-column: 1;
+  grid-row: 1 / span 2;
 }
 
 .section-head > .section-lede {
-  margin-top: var(--s-6);
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
 }
 
-/* Sits on the lede's line, centred on it: the lede line is 30px tall and the
-   switch 50px, so it hangs 10px below the line's bottom. */
 .section-actions {
   grid-column: 2;
   grid-row: 2;
-  align-self: end;
-  margin-bottom: -10px;
+  justify-self: start;
+  margin-top: var(--s-5);
 }
 
 .section-title-wrap {
@@ -169,16 +169,21 @@ button {
   color: var(--accent);
 }
 
+.section-icon {
+  display: none !important;
+}
+
 .section-title {
-  font-size: var(--t-2xl);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(3rem, 0.6rem + 6.4vw, 7rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }
 
 .section-lede {
   color: var(--muted);
-  font-size: var(--t-md);
-  line-height: 1.5;
+  font-size: var(--t-base);
+  line-height: 1.55;
   max-width: 62ch;
 }
 
@@ -187,13 +192,18 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .section-head > .section-title-wrap,
+  .section-head > .section-lede,
+  .section-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
   .section-head > .section-lede {
     margin-top: var(--s-5);
   }
 
   .section-actions {
-    grid-column: 1;
-    grid-row: auto;
     margin-top: var(--s-5);
   }
 }
@@ -343,6 +353,7 @@ html.js [data-reveal].is-in .word {
 
 /* Out of the flow, so the icon centres on the words, not words + rule. */
 .section-title::after {
+  display: none;
   content: "";
   position: absolute;
   left: 0;
@@ -409,5 +420,20 @@ html.js [data-reveal].is-in .section-title::after {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Phone rhythm: tighter sections ---------- */
+@media (max-width: 560px) {
+  :root {
+    --section-y: 3.5rem;
+  }
+
+  .section-head {
+    margin-bottom: var(--s-6);
+  }
+
+  .section-title {
+    font-size: clamp(2.75rem, 12.5vw, 3.5rem);
   }
 }

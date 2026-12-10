@@ -21,7 +21,7 @@ Inter Variable, self-hosted. Display 40–56px, weight 650, tracking −0.04em. 
 
 ## Layout (L2)
 
-12-column feel at 1120px max. Spacing 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128. Sections 64–128px apart. Section heads: icon + title on one line, the lede underneath on the same left edge, optional actions (the Skill map view switch) on the right, centred on the lede's line.
+Edge to edge: 1360px max with a 20–56px gutter, so the page uses the full width (direction taken from alasmawi.dev, in this site's own white/blue theme). Spacing 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128. Sections 56px apart on phones, 64–128px on desktop. Section heads: a very large title (48–112px, weight 700, -0.04em, no icon) on the left, the lede on the right sitting on its baseline, optional actions (the Skill map view switch) under the lede; everything stacks under 820px.
 
 ## Data
 
@@ -38,7 +38,7 @@ Every stat shows a figure, a label, and where/when. No count-ups; values are in 
 ## Components
 
 - **Header**: sticky, translucent; nav shows the current section (`aria-current`). The mobile sheet and scrim live outside `<header>` because its `backdrop-filter` would trap fixed children.
-- **Hero**: 4:5 portrait with two tags, name, title, short bio, "Email me for my CV" (primary, mailto with subject) + LinkedIn, a one-line note that the CV comes by reply; dark stat band below.
+- **Hero**: the name runs huge (56–160px) across the top; the portrait stands in a full-height panel that bleeds to the right edge, coloured #dfe7f2 to match the photo's own backdrop, with the photo's edges feathered into it (no fake cut-out). On phones the name sits on white, the panel runs edge to edge under it with title, bio and stacked buttons, and the photo stands at its bottom right. Two tags, title, short bio, "Email me for my CV" (primary, mailto with subject) + LinkedIn, a one-line note that the CV comes by reply; dark stat band below.
 - **Experience**: one order everywhere, most relevant first (`experienceRoles`: Nadher Media, Bahrain FinTech Bay, then newest first). Desktop ≥1200px: React Flow diagram, two rows of three cards read left to right, fixed (no drag, pan, zoom or controls), hidden from assistive tech with a visually hidden list of the same roles. Below 1200px: the same cards on a dotted rail. Each card: logo, title, organisation and dates, one highlight line, keywords. General Assembly is shown under Education only.
 - **Skill map**: Network (desktop default, ≥1024px) or Grid. Network: animated core in the middle (click moves the spotlight; mouse-only), seven area cards around it, curved links; fixed layout; pause button; visually hidden list for screen readers. Grid: tinted cards with chips (the only view on phones).
 - **Report**: Bahrain Fintech Ecosystem Report 2027 (published by Bahrain FinTech Bay): contribution, two figures, draft topics as titles only, link to Bahrain FinTech Bay.

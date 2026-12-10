@@ -142,3 +142,107 @@
     margin-bottom: var(--s-4);
   }
 }
+
+/* Phone: ruled rows with the logo on the left, no boxed cards. */
+@media (max-width: 560px) {
+  .cards {
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: var(--s-4);
+    padding: var(--s-5) 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+  }
+
+  .card::before {
+    display: none;
+  }
+
+  .top {
+    display: contents;
+  }
+
+  .logo {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .date {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    padding: 0;
+    background: none;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .title {
+    grid-column: 2;
+    margin-top: 2px;
+    font-size: var(--t-base);
+  }
+
+  .school {
+    grid-column: 2;
+  }
+
+  .note {
+    grid-column: 2;
+    padding-top: var(--s-3);
+  }
+
+  .languages {
+    margin-top: var(--s-5);
+  }
+}
+
+/* Desktop and tablet: open ruled columns instead of boxed cards. */
+@media (min-width: 561px) {
+  .cards {
+    gap: var(--s-6);
+  }
+
+  .card {
+    padding: var(--s-5) 0 0;
+    border: 0;
+    border-top: 1px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .card::before {
+    left: 0;
+    right: auto;
+    width: 64px;
+    top: -2px;
+    height: 3px;
+    transform: none;
+  }
+
+  .top {
+    margin-bottom: var(--s-5);
+  }
+
+  .title {
+    font-size: var(--t-lg);
+    letter-spacing: -0.02em;
+  }
+
+  .note {
+    margin-top: var(--s-4);
+    padding-top: 0;
+  }
+}

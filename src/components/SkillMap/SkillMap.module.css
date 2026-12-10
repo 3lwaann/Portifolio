@@ -342,3 +342,46 @@
   background: var(--c);
 }
 
+
+/* Phone: the seven areas become ruled rows instead of a stack of cards. */
+@media (max-width: 560px) {
+  .grid {
+    columns: auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card {
+    margin: 0;
+    padding: var(--s-4) 0 var(--s-5);
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+  }
+
+  .cardHead {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+    gap: 10px;
+    margin-bottom: var(--s-3);
+  }
+
+  .cardTitle {
+    font-size: var(--t-base);
+  }
+
+  .chips {
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 5px 11px;
+    border: 0;
+    background: color-mix(in srgb, var(--c) 9%, #fff);
+    font-size: 13.5px;
+  }
+
+  .dot {
+    display: none;
+  }
+}

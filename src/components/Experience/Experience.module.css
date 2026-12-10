@@ -19,7 +19,7 @@
 
 /* Shown at 100% scale, so these are the real reading sizes. */
 .nodeWrap {
-  width: 320px;
+  width: 372px;
 }
 
 /* ---------- Role card (flow node and phone list) ---------- */
@@ -183,4 +183,15 @@
 
 .list .card {
   background: color-mix(in srgb, var(--c) 4%, #fff);
+}
+
+@media (max-width: 560px) {
+  .list {
+    gap: var(--s-3);
+  }
+
+  .list .cardLine {
+    font-size: 15px;
+    line-height: 1.5;
+  }
 }

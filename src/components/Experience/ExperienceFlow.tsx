@@ -25,9 +25,9 @@ const nodeTypes = { role: RoleNodeView };
 
 /* Two rows of three, both read left to right like text: the link at the end
    of the first row wraps down to the start of the second. Card width is set
-   in Experience.module.css (.nodeWrap, 320px). */
+   in Experience.module.css (.nodeWrap, 372px). */
 const PER_ROW = 3;
-const COL = 364;
+const COL = 432;
 const ROW = 250;
 const position = (i: number) => ({ x: (i % PER_ROW) * COL, y: Math.floor(i / PER_ROW) * ROW });
 

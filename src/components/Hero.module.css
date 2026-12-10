@@ -1,39 +1,52 @@
+/* Hero: the name runs huge across the top; the portrait stands in a
+   full-height panel that bleeds to the right edge. The panel colour is the
+   photo's own backdrop, so the photo's feathered edges disappear into it. */
 .hero {
+  --hero-top: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
+  --panel: #dfe7f2;
   position: relative;
-  padding-block: clamp(2.5rem, 1rem + 4vw, 5rem) clamp(3rem, 2rem + 3vw, 5rem);
+  isolation: isolate;
+  padding-top: var(--hero-top);
   overflow: clip;
-}
-
-/* A soft blue field behind the portrait side, so the hero reads as one
-   composed scene rather than text on blank white. */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 38%;
-  background: var(--surface);
-  border-bottom-left-radius: 48px;
-  z-index: -1;
 }
 
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--s-8);
-  align-items: center;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  column-gap: var(--s-8);
+  min-height: calc(100svh - 64px - var(--hero-top));
+}
+
+/* The panel: a grid item, so it always lines up with the photo column. */
+.grid::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / -1;
+  z-index: -1;
+  margin-top: calc(-1 * var(--hero-top));
+  margin-left: calc(-1 * var(--s-6));
+  margin-right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--max) - 2 * var(--gutter)) / 2)));
+  background: var(--panel);
+}
+
+.text {
+  display: contents;
 }
 
 .name {
-  font-size: var(--t-display);
-  line-height: 1.02;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  max-width: 10.5ch;
+  font-size: clamp(3.5rem, 0.5rem + 9.5vw, 10rem);
+  font-weight: 700;
+  line-height: 0.92;
   letter-spacing: -0.04em;
-  font-weight: 650;
 }
 
 .title {
-  margin-top: var(--s-3);
+  grid-column: 1;
+  margin-top: var(--s-6);
   font-size: var(--t-lg);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -41,14 +54,16 @@
 }
 
 .bio {
-  margin-top: var(--s-5);
-  max-width: 36em;
+  grid-column: 1;
+  margin-top: var(--s-4);
+  max-width: 34em;
   font-size: var(--t-md);
   line-height: 1.55;
   letter-spacing: -0.01em;
 }
 
 .actions {
+  grid-column: 1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-3);
@@ -56,20 +71,24 @@
 }
 
 .ctaNote {
+  grid-column: 1;
   margin-top: var(--s-3);
   color: var(--muted);
   font-size: var(--t-sm);
 }
 
 .focus {
+  grid-column: 1;
+  grid-row: 6;
+  align-self: end;
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2) var(--s-5);
-  margin-top: var(--s-7);
+  gap: var(--s-2);
+  margin-top: var(--s-6);
+  margin-bottom: var(--s-7);
   padding-top: var(--s-5);
   border-top: 1px solid var(--line);
-  color: var(--muted);
   font-size: var(--t-sm);
   font-weight: 500;
 }
@@ -78,45 +97,40 @@
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
+  padding: 7px 14px 7px 11px;
+  border-radius: 999px;
+  background: var(--surface);
 }
 
 .focus :global(.icon) {
+  width: 16px;
+  height: 16px;
   color: var(--accent);
 }
 
-/* Portrait: a tall framed photo with two tags that overlap its edges. */
+/* Portrait: anchored to the bottom of the panel, edges feathered away. */
 .figure {
   position: relative;
-  justify-self: end;
-  width: min(100%, 400px);
-  margin: var(--s-5) 0;
-}
-
-.frame {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow:
-    0 1px 2px rgba(15, 26, 42, 0.06),
-    0 30px 60px -24px rgba(15, 26, 42, 0.35);
-}
-
-/* Offset accent outline behind the photo. */
-.figure::before {
-  content: "";
-  position: absolute;
-  inset: 18px -18px -18px 18px;
-  border: 1.5px solid var(--accent);
-  border-radius: var(--radius-lg);
-  opacity: 0.35;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: end;
+  margin: 0;
 }
 
 .frame img {
+  display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: clamp(440px, calc(100svh - 150px), 780px);
   object-fit: cover;
+  object-position: 50% 12%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 16%, #000 84%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%);
+  mask-composite: intersect;
 }
 
 .tag {
@@ -126,11 +140,9 @@
   gap: var(--s-3);
   padding: var(--s-3) var(--s-4);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.94);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 12px 28px -12px rgba(15, 26, 42, 0.28);
+  box-shadow: 0 14px 30px -14px rgba(15, 26, 42, 0.3);
   font-size: var(--t-xs);
   line-height: 1.35;
   color: var(--ink);
@@ -142,16 +154,16 @@
 }
 
 .tagTop {
-  top: 22px;
-  left: -36px;
+  top: 18%;
+  left: -40px;
   max-width: 250px;
   font-weight: 600;
 }
 
 .tagBottom {
-  bottom: 26px;
-  left: -48px;
-  right: 40px;
+  bottom: 40px;
+  right: -8px;
+  max-width: 300px;
 }
 
 .tagText {
@@ -177,12 +189,6 @@
   animation: settle 900ms var(--ease) 120ms both;
 }
 
-.figure::before {
-  animation: fadeIn 900ms var(--ease) 500ms both;
-}
-
-/* The two tags slide in once and then stay put, so nothing on the page moves
-   on its own except the Skill map core (which has a pause button). */
 .tagTop {
   animation: slideIn 700ms var(--ease) 650ms both;
 }
@@ -196,11 +202,7 @@
 }
 
 @keyframes settle {
-  from { opacity: 0; transform: scale(0.96); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
+  from { opacity: 0; transform: translateY(24px); }
 }
 
 @keyframes slideIn {
@@ -210,194 +212,218 @@
 @media (prefers-reduced-motion: reduce) {
   .text > *,
   .frame,
-  .figure::before,
   .tagTop,
   .tagBottom {
     animation: none;
   }
 }
 
-/* Portrait drifts up slower than the page as the hero scrolls away, for a
-   sense of depth. Scroll-linked in the browser itself; skipped where
-   unsupported or with reduced motion. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .figure {
-      animation: drift linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-
-    .hero::before {
-      animation: driftSoft linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: translateY(-70px);
-  }
-}
-
-@keyframes driftSoft {
-  to {
-    transform: translateY(40px);
-  }
-}
-
-/* Highlight cards lift slightly on hover. */
-@media (hover: hover) {
-  .stat {
-    transition: transform 450ms var(--ease), background-color var(--dur) var(--ease);
-  }
-
-  .stat:hover {
-    transform: perspective(800px) rotateX(4deg) rotateY(-5deg) translateY(-4px);
-    background: rgba(255, 255, 255, 0.08);
-  }
-}
-
-/* ---------- Highlights band ---------- */
-
+/* ---------- Highlights band: three ruled columns, big figures ---------- */
 .band {
   background: var(--ink);
   color: #fff;
-  padding-block: var(--s-7);
+  padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-5);
   margin-block: 0;
 }
 
 .stat {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  column-gap: var(--s-4);
-  padding: var(--s-5);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--s-6);
 }
 
-/* A soft sheen that sweeps across the card on hover. */
-.stat::after {
-  content: "";
-  position: absolute;
-  inset: -40% -60%;
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.09) 50%, transparent 58%);
-  transform: translateX(-60%);
-  pointer-events: none;
+.stat:first-child {
+  padding-left: 0;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .stat:hover::after {
-    transform: translateX(60%);
-    transition: transform 900ms var(--ease);
-  }
+.stat + .stat {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .statIcon {
-  grid-row: span 3;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(127, 169, 255, 0.14);
-  color: #9ec0ff;
+  display: none;
 }
 
 .value {
-  font-size: var(--t-xl);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: #fff;
+  font-size: clamp(2.75rem, 1rem + 3.6vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #9ec0ff;
 }
 
 .label {
-  margin-top: var(--s-1);
-  font-size: var(--t-sm);
+  margin-top: var(--s-4);
+  max-width: 24em;
+  font-size: var(--t-base);
   font-weight: 500;
-  line-height: 1.4;
-  color: #dbe4f3;
+  line-height: 1.45;
+  color: #fff;
   text-wrap: balance;
 }
 
 .source {
   margin-top: var(--s-2);
   font-size: var(--t-xs);
-  color: #9aa7bb;
+  color: #a9b5c8;
 }
 
-@media (max-width: 960px) {
-  .hero::before {
-    width: 100%;
-    top: auto;
-    height: 46%;
-    border-radius: 48px 48px 0 0;
+/* ---------- Tablet and phone ----------
+   The name sits on white; below it the panel runs edge to edge with the
+   title, bio and buttons, and the photo stands at its bottom right. */
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-rows: none;
+    column-gap: var(--s-4);
+    min-height: 0;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
-    gap: var(--s-7);
+  .grid::before {
+    grid-column: 1 / -1;
+    grid-row: 2 / span 6;
+    margin: 0 calc(-1 * var(--gutter));
+  }
+
+  .name {
+    max-width: none;
+    margin-bottom: var(--s-6);
+    font-size: clamp(3rem, 16.4vw, 6.5rem);
   }
 
   .figure {
-    justify-self: center;
-    width: min(78%, 360px);
+    display: contents;
   }
 
-  .stats {
-    grid-template-columns: 1fr;
-    gap: var(--s-3);
+  .tag {
+    position: static;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    animation: none;
   }
-}
 
-@media (max-width: 560px) {
-  .hero {
-    padding-top: var(--s-6);
+  .tagTop {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    margin-top: var(--s-6);
+    gap: 6px;
+    padding: 6px 12px 6px 10px;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 12px;
+  }
+
+  .tagTop :global(.icon) {
+    width: 15px;
+    height: 15px;
+  }
+
+  .title {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: var(--s-4);
+    font-size: 1.1875rem;
   }
 
   .bio {
+    grid-column: 1 / -1;
+    grid-row: 4;
     font-size: var(--t-base);
-    margin-top: var(--s-4);
   }
 
   .actions {
+    grid-column: 1;
+    grid-row: 5;
+    flex-direction: column;
+    align-self: start;
+    gap: var(--s-2);
     margin-top: var(--s-5);
   }
 
   .actions :global(.btn) {
-    flex: 1 1 0;
-    padding-inline: var(--s-4);
+    width: 100%;
+    min-height: 50px;
+    padding-inline: var(--s-3);
+    background-clip: padding-box;
   }
 
-  .focus {
-    flex-direction: column;
-    margin-top: var(--s-6);
+  .actions :global(.btn-secondary) {
+    background-color: #fff;
   }
 
-  .figure {
-    width: min(84%, 320px);
-  }
-
-  .tagTop {
-    left: -18px;
-    max-width: 210px;
+  .ctaNote {
+    grid-column: 1;
+    grid-row: 6;
+    font-size: var(--t-xs);
   }
 
   .tagBottom {
-    left: -18px;
-    right: 18px;
+    grid-column: 1;
+    grid-row: 7;
+    align-self: start;
+    margin: var(--s-4) 0 var(--s-6);
+    font-size: var(--t-xs);
+  }
+
+  .tagBottom > :global(.icon) {
+    display: none;
+  }
+
+  .frame {
+    grid-column: 2;
+    grid-row: 5 / span 3;
+    align-self: end;
+    margin-right: calc(-1 * var(--gutter));
+    margin-top: var(--s-5);
+  }
+
+  .frame img {
+    height: clamp(250px, 72vw, 420px);
+    object-position: 50% 10%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 22%),
+      linear-gradient(to bottom, transparent, #000 16%);
+    mask-image:
+      linear-gradient(to right, transparent, #000 22%),
+      linear-gradient(to bottom, transparent, #000 16%);
+  }
+
+  .focus {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    display: grid;
+    grid-template-columns: 8.75rem minmax(0, 1fr);
+    padding: var(--s-4) 0;
+  }
+
+  .stat + .stat {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .value {
+    grid-row: 1 / span 2;
+    font-size: 2.25rem;
+  }
+
+  .label {
+    margin-top: 0;
+    font-size: var(--t-sm);
   }
 }
