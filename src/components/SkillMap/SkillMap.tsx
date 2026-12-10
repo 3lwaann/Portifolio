@@ -54,7 +54,7 @@ export function SkillMap() {
             </h2>
           </div>
           <p className="section-lede words-lede">
-            <Words text="Research, analysis and the tools behind them, grouped by area." />
+            <Words text="What I bring to a team: research and analysis first, backed by the tools to deliver them." />
           </p>
           {wide && (
             <div className={`section-actions ${styles.switch}`} role="group" aria-label="Skill map view">

@@ -1,6 +1,7 @@
-import { BarChart3, Briefcase, DatabaseZap, Download, FileSearch, Mail, MapPin, Network } from "lucide-react";
+import { BarChart3, Briefcase, DatabaseZap, FileSearch, Mail, MapPin, Network } from "lucide-react";
 import type { CSSProperties } from "react";
 import { highlights, profile } from "../content/profile";
+import { LinkedinIcon } from "./Icons";
 import styles from "./Hero.module.css";
 
 const statIcons = [BarChart3, Network, DatabaseZap];
@@ -18,15 +19,16 @@ export function Hero() {
             <p className={styles.bio}>{profile.bio}</p>
 
             <div className={styles.actions}>
-              <a className="btn btn-primary" href={`mailto:${profile.email}`}>
+              <a className="btn btn-primary" href={profile.cvRequestHref}>
                 <Mail className="icon" aria-hidden="true" />
-                Email me
+                Email me for my CV
               </a>
-              <a className="btn btn-secondary" href={profile.cvHref} download>
-                <Download className="icon" aria-hidden="true" />
-                Download CV
+              <a className="btn btn-secondary" href={profile.linkedinHref} target="_blank" rel="noopener noreferrer">
+                <LinkedinIcon />
+                LinkedIn
               </a>
             </div>
+            <p className={styles.ctaNote}>I&apos;ll reply with my CV and the full details.</p>
 
             <ul className={styles.focus} aria-label="Focus areas">
               <li>

@@ -1,7 +1,7 @@
-import { Send } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { useRef, useState, type PointerEvent } from "react";
 import { profile } from "../../content/profile";
-import { DownloadIcon, LinkedinIcon, MailIcon, PhoneIcon } from "../Icons";
+import { LinkedinIcon, MailIcon, PhoneIcon } from "../Icons";
 import { Words } from "../Words";
 import styles from "./Contact.module.css";
 
@@ -15,12 +15,16 @@ export function Contact() {
               <Send className="icon" />
             </span>
             <h2 id="contact-title" className="section-title">
-              <Words text="Get in touch" />
+              <Words text="Let's talk" />
             </h2>
           </div>
           <p className={`${styles.lede} words-lede`}>
-            <Words text={profile.target} />
+            <Words text={`${profile.target} Email me and I'll send my CV with the full details.`} />
           </p>
+          <a className={`btn btn-primary ${styles.cta}`} href={profile.cvRequestHref}>
+            <Mail className="icon" aria-hidden="true" />
+            Email me for my CV
+          </a>
           <ContactList />
         </div>
         <BusinessCard />
@@ -76,12 +80,6 @@ function ContactList() {
         <LinkedinIcon />
         <a href={profile.linkedinHref} target="_blank" rel="noopener noreferrer">
           {profile.linkedinDisplay}
-        </a>
-      </li>
-      <li className={styles.row}>
-        <DownloadIcon />
-        <a href={profile.cvHref} download>
-          Download CV (PDF, 1 page)
         </a>
       </li>
     </ul>

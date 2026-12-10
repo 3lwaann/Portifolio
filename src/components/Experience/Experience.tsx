@@ -61,7 +61,7 @@ export function Experience() {
             </h2>
           </div>
           <p className="section-lede words-lede">
-            <Words text="A quick guide to where I've worked. The full story is in my CV." />
+            <Words text="Nearly 3 years of research, reporting and coordination across six roles. Here's the short version. The full story is one email away." />
           </p>
         </div>
 

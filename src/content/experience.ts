@@ -181,32 +181,33 @@ export const experienceRoles: readonly Role[] = DISPLAY_ORDER.map((id) => {
 });
 
 /**
- * The visual guide: one highlight line and a few keywords per role. The CV
- * (downloadable) carries the full detail. CV-backed wording only.
+ * The visual guide: one highlight line and a few keywords per role, written
+ * as an overview, not CV bullets. Facts stay CV-backed; the CV itself is sent
+ * on request by email.
  */
 export const roleHighlights: Record<string, { line: string; keywords: readonly string[] }> = {
   "injaz-company": {
-    line: "Tracked 50+ investor records and co-managed the budget.",
+    line: "First finance role: a student company's budget and 50+ investor records.",
     keywords: ["Budgeting", "Records"],
   },
   afs: {
-    line: "Onboarded 20+ merchant clients and kept 1,000+ client records accurate.",
+    line: "Helped onboard 20+ merchants and kept 1,000+ client records accurate.",
     keywords: ["Onboarding", "Data accuracy", "POS"],
   },
   poly: {
-    line: "Supported orientation planning and alumni engagement initiatives.",
+    line: "Helped plan orientation for new students and shape alumni engagement.",
     keywords: ["Events", "Engagement"],
   },
   nm: {
-    line: "100+ reports and 40+ projects coordinated across two markets.",
+    line: "Turned research into 100+ reports and visuals, and coordinated 40+ projects.",
     keywords: ["Market research", "Reporting", "Zoho migration"],
   },
   bfb: {
-    line: "Wrote case studies and joined interviews for the sector report.",
+    line: "Researched Bahrain's fintech sector through case studies and interviews.",
     keywords: ["Sector research", "Case studies", "Interviews"],
   },
   "injaz-events": {
-    line: "Wrote costed pitch proposals and decks for partner-funded events.",
+    line: "Turned youth event ideas into costed, partner-ready pitches.",
     keywords: ["Proposals", "Costing", "Events"],
   },
   ga: {

@@ -30,10 +30,14 @@
 
 .lede {
   margin-top: var(--s-6);
-  margin-bottom: var(--s-6);
+  margin-bottom: var(--s-5);
   color: var(--muted);
   font-size: var(--t-md);
-  max-width: 34ch;
+  max-width: 40ch;
+}
+
+.cta {
+  margin-bottom: var(--s-6);
 }
 
 .list {

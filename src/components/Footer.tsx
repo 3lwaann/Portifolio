@@ -12,9 +12,6 @@ export function Footer() {
           <a href={profile.linkedinHref} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>
-          <a href={profile.cvHref} download>
-            CV (PDF)
-          </a>
           <a href="#top" className={styles.top}>
             Back to top
             <ArrowUp className="icon" aria-hidden="true" />

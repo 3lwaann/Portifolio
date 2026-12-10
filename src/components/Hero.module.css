@@ -55,6 +55,12 @@
   margin-top: var(--s-6);
 }
 
+.ctaNote {
+  margin-top: var(--s-3);
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
 .focus {
   list-style: none;
   display: flex;

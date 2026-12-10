@@ -51,7 +51,7 @@ export function Report() {
           <p className={styles.summary}>{report.summary}</p>
 
           <div>
-            <h3 className={styles.draftsTitle}>Drafts contributed</h3>
+            <h3 className={styles.draftsTitle}>Topics I helped draft</h3>
             <ul className={styles.drafts}>
               {report.drafts.map((d, i) => {
                 const Icon = topicIcons[i] ?? FileText;
@@ -72,7 +72,7 @@ export function Report() {
               Visit Bahrain FinTech Bay's website
               <ExternalLink className="icon" aria-hidden="true" />
             </a>
-            <p className={styles.note}>The report is published by Bahrain FinTech Bay.</p>
+            <p className={styles.note}>Published by Bahrain FinTech Bay. Read it on their website.</p>
           </div>
         </div>
       </div>

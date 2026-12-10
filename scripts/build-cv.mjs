@@ -1,4 +1,5 @@
-// Prints cv/cv.html to public/cv/Ali_Nadeer_Ezbayel_CV.pdf with headless Edge or Chrome.
+// Prints cv/cv.html to cv/Ali_Nadeer_Ezbayel_CV.pdf with headless Edge or Chrome.
+// The PDF is not published on the site: it is sent by email on request.
 // Usage: npm run cv
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync } from "node:fs";
@@ -20,7 +21,7 @@ if (!browser) {
 }
 
 const source = pathToFileURL(resolve("cv/cv.html")).href;
-const out = resolve("public/cv/Ali_Nadeer_Ezbayel_CV.pdf");
+const out = resolve("cv/Ali_Nadeer_Ezbayel_CV.pdf");
 const profile = mkdtempSync(join(tmpdir(), "cv-print-"));
 
 execFileSync(browser, [

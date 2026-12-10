@@ -38,7 +38,7 @@ Every stat shows a figure, a label, and where/when. No count-ups; values are in 
 ## Components
 
 - **Header**: sticky, translucent; nav shows the current section (`aria-current`). The mobile sheet and scrim live outside `<header>` because its `backdrop-filter` would trap fixed children.
-- **Hero**: 4:5 portrait with two tags, name, title, short bio, Email me (primary) + Download CV; dark stat band below.
+- **Hero**: 4:5 portrait with two tags, name, title, short bio, "Email me for my CV" (primary, mailto with subject) + LinkedIn, a one-line note that the CV comes by reply; dark stat band below.
 - **Experience**: one order everywhere, most relevant first (`experienceRoles`: Nadher Media, Bahrain FinTech Bay, then newest first). Desktop ≥1200px: React Flow diagram, two rows of three cards read left to right, fixed (no drag, pan, zoom or controls), hidden from assistive tech with a visually hidden list of the same roles. Below 1200px: the same cards on a dotted rail. Each card: logo, title, organisation and dates, one highlight line, keywords. General Assembly is shown under Education only.
 - **Skill map**: Network (desktop default, ≥1024px) or Grid. Network: animated core in the middle (click moves the spotlight; mouse-only), seven area cards around it, curved links; fixed layout; pause button; visually hidden list for screen readers. Grid: tinted cards with chips (the only view on phones).
 - **Report**: Bahrain Fintech Ecosystem Report 2027 (published by Bahrain FinTech Bay): contribution, two figures, draft topics as titles only, link to Bahrain FinTech Bay.

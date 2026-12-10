@@ -12,11 +12,11 @@ Vite + React + TypeScript (user decision, 2026-12-10), replacing the earlier pla
 
 ## Users
 
-Recruiters (primary; their action: download the CV) and hiring managers at banks and fintechs (their action: email) in Bahrain and the wider GCC, hiring for research, data and business analyst roles. They skim a candidate's site in about 30 seconds, often on a phone, to confirm the target role, a few concrete achievements, and how to get the CV and make contact.
+Recruiters and hiring managers at banks and fintechs (their action: email to ask for the CV and full details) in Bahrain and the wider GCC, hiring for research, data and business analyst roles. They skim a candidate's site in about 30 seconds, often on a phone, to confirm the target role, a few concrete achievements, and how to reach him for the CV.
 
 ## Product Purpose
 
-A personal portfolio for Ali Nadeer Ezbayel, a recent Banking & Finance graduate (Bahrain Polytechnic University, 2026) and General Assembly Data Science fellow. It exists to get him interviews. Success is a recruiter who can state his target role, recall three specific achievements, download the CV, and reach him without hunting.
+A personal portfolio for Ali Nadeer Ezbayel, a recent Banking & Finance graduate (Bahrain Polytechnic University, 2026) and General Assembly Data Science fellow. It exists to get him interviews. Success is a recruiter who can state his target role, recall three specific achievements, and email him for the CV without hunting.
 
 ## Positioning
 
@@ -24,12 +24,12 @@ A finance graduate who combines real GCC business development work (Nadher Media
 
 ## Operating Context
 
-Visitors arrive from LinkedIn, a CV link or a job application. They compare the site against the CV, so dates, titles and numbers must match the CV exactly. The CV PDF is downloadable from the site.
+Visitors arrive from LinkedIn, a CV link or a job application. They compare the site against the CV, so dates, titles and numbers must match the CV exactly. The CV is not downloadable from the site: it is sent by email on request (owner decision, 2026-12-10), so the site reads as an overview that makes an impression, not a copy of the CV.
 
 ## Capabilities and Constraints
 
 - One-page site: hero, highlights, experience, skill map, report, education, contact.
-- Downloadable one-page CV at `public/cv/Ali_Nadeer_Ezbayel_CV.pdf` (source `cv/cv.html`).
+- One-page CV, sent by email on request: source `cv/cv.html`, PDF built to `cv/Ali_Nadeer_Ezbayel_CV.pdf` by `npm run cv` (not published, gitignored). Main call to action: "Email me for my CV" (mailto with subject "CV request").
 - Contact facts: phone +973 3596 6325, email ali.ezbayel@gmail.com, LinkedIn linkedin.com/in/ali-ezbayel. Do not invent alternates.
 - Experience framing: "nearly 3 years", counting all dated roles including the INJAZ Company Program (Nov 2021 – May 2022). Use the same wording everywhere.
 - Bahrain FinTech Bay role is "Research Intern", Feb 2026 – May 2026 (the organisation's own spelling, used on the site and CV).

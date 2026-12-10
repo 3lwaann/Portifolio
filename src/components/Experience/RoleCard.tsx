@@ -3,7 +3,7 @@ import { formatDates, roleColors, roleHighlights, type Role } from "../../conten
 import { RoleMark } from "./RoleDetail";
 import styles from "./Experience.module.css";
 
-/** Compact role card: the visual guide. Full detail lives in the CV. */
+/** Compact role card: the visual guide. Full detail comes with the CV, on request. */
 export function RoleCard({ role, active = false }: { role: Role; active?: boolean }) {
   const h = roleHighlights[role.id];
   const color = roleColors[role.id] ?? "#1f5fd0";

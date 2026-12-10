@@ -91,8 +91,8 @@ export function Header() {
                 {l.label}
               </a>
             ))}
-            <a href={profile.cvHref} download className={styles.cv}>
-              Download CV
+            <a href={profile.cvRequestHref} className={styles.cv}>
+              Ask for my CV
             </a>
           </nav>
 
@@ -120,8 +120,8 @@ export function Header() {
             {l.label}
           </a>
         ))}
-        <a href={profile.cvHref} download onClick={close} className={styles.sheetCv}>
-          Download CV
+        <a href={profile.cvRequestHref} onClick={close} className={styles.sheetCv}>
+          Ask for my CV
         </a>
       </nav>
     </>

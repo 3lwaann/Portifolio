@@ -24,7 +24,7 @@ export function Education() {
             </h2>
           </div>
           <p className="section-lede words-lede">
-            <Words text="Banking and finance foundations, now extended with data science." />
+            <Words text="A banking and finance degree, now paired with hands-on data science." />
           </p>
         </div>
 
