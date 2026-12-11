@@ -1,0 +1,233 @@
+/* Projects: ruled rows in three columns (name, what it does, screenshot),
+   after alasmawi.dev's project list, in this site's white and blue. */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+/* The bootcamp group: a smaller heading between the two lists. */
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  margin-bottom: var(--s-5);
+}
+
+.groupTitle {
+  font-size: clamp(1.75rem, 1rem + 2.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.groupLede {
+  font-size: var(--t-base);
+  color: var(--muted);
+}
+
+.name {
+  font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.kind {
+  margin-top: var(--s-3);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.summary {
+  font-size: var(--t-base);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--s-4);
+  padding: 0;
+}
+
+.tags li {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-5);
+  margin-top: var(--s-5);
+}
+
+.live,
+.repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.live {
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.repo {
+  color: var(--ink);
+}
+
+.live :global(.icon),
+.repo :global(.icon) {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--dur) var(--ease);
+}
+
+/* The screenshot: a framed 16:10 window onto the live app. */
+.shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 18px 40px -30px rgba(15, 26, 42, 0.45);
+  transition:
+    transform 450ms var(--ease),
+    box-shadow 450ms var(--ease);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 700ms var(--ease);
+}
+
+@media (hover: hover) {
+  .live:hover {
+    background: var(--accent-hover);
+  }
+
+  .live:hover :global(.icon) {
+    transform: translate(2px, -2px);
+  }
+
+  .repo:hover {
+    color: var(--accent);
+  }
+
+  .shot:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 50px -30px rgba(15, 26, 42, 0.55);
+  }
+
+  .shot:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot,
+  .shot img,
+  .live :global(.icon) {
+    transition: none;
+  }
+}
+
+/* Tablet: name and text on the left, screenshot on the right. */
+@media (max-width: 1100px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    row-gap: var(--s-4);
+    align-items: start;
+  }
+
+  .head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .body {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .shot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+
+/* Phone: name with a small screenshot beside it, then the text full width. */
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    column-gap: var(--s-4);
+    row-gap: var(--s-4);
+    padding-block: var(--s-6);
+  }
+
+  .head {
+    align-self: center;
+  }
+
+  .name {
+    font-size: 1.625rem;
+  }
+
+  .kind {
+    margin-top: 6px;
+  }
+
+  .body {
+    grid-column: 1 / -1;
+  }
+
+  .shot {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+
+  .links {
+    margin-top: var(--s-4);
+  }
+}

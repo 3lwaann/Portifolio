@@ -1,4 +1,4 @@
-import { Briefcase, FileText, GraduationCap, Mail, Network } from "lucide-react";
+import { Briefcase, FileText, FolderGit2, GraduationCap, Mail, Network } from "lucide-react";
 import { useEffect, useState } from "react";
 import { profile } from "../content/profile";
 import styles from "./Header.module.css";
@@ -8,6 +8,7 @@ const links = [
   { id: "skills", label: "Skills", Icon: Network },
   { id: "report", label: "Report", Icon: FileText },
   { id: "education", label: "Education", Icon: GraduationCap },
+  { id: "projects", label: "Projects", Icon: FolderGit2 },
   { id: "contact", label: "Contact", Icon: Mail },
 ] as const;
 
