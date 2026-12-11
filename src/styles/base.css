@@ -229,6 +229,26 @@ button {
   }
 }
 
+/* ---------- Phone rhythm: tighter sections ---------- */
+@media (max-width: 560px) {
+  :root {
+    --section-y: 2.75rem;
+  }
+
+  .section-head {
+    margin-bottom: var(--s-5);
+  }
+
+  .section-title {
+    font-size: clamp(2.5rem, 11.5vw, 3.25rem);
+  }
+
+  .section-head > .section-lede {
+    margin-top: var(--s-3);
+    font-size: var(--t-base);
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -444,17 +464,4 @@ html.js [data-reveal].is-in .section-title::after {
   }
 }
 
-/* ---------- Phone rhythm: tighter sections ---------- */
-@media (max-width: 560px) {
-  :root {
-    --section-y: 3.5rem;
-  }
 
-  .section-head {
-    margin-bottom: var(--s-6);
-  }
-
-  .section-title {
-    font-size: clamp(2.75rem, 12.5vw, 3.5rem);
-  }
-}

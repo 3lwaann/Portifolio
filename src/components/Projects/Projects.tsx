@@ -1,31 +1,28 @@
-import { ArrowUpRight, FolderGit2 } from "lucide-react";
+import { ChevronRight, FolderGit2 } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { projects } from "../../content/projects";
-import { GithubIcon } from "../Icons";
+import { projects, type Project } from "../../content/projects";
+import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { Words } from "../Words";
 import { ProjectCarousel } from "./ProjectCarousel";
+import { ProjectDetails } from "./ProjectDetails";
+import { ProjectSheet } from "./ProjectSheet";
 import styles from "./Projects.module.css";
 
-const GROUP_LABEL = {
-  apps: "Apps",
-  bootcamp: "General Assembly bootcamp",
-} as const;
+const GROUP_LABEL = { apps: "Apps", bootcamp: "General Assembly bootcamp" } as const;
+const GROUPS = (["apps", "bootcamp"] as const).map((g) => ({ g, items: projects.filter((p) => p.group === g) }));
 
 /**
- * A compact project explorer, after the repository panel on alasmawi.dev/v1:
- * the projects are tabs down the left (a chip row on phones), and the chosen
- * one fills the right with its screens revolving in a carousel, then its
- * name, what it does, its tools and links. One panel instead of a long list.
+ * Desktop and tablet: a compact project explorer, after the repository panel
+ * on alasmawi.dev/v1. The projects are tabs down the left; the chosen one
+ * fills the right with its screens revolving in a carousel, then its details.
  */
-export function Projects() {
+function ProjectExplorer() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const select = (i: number) => {
     setActive(i);
-    const tab = tabs.current[i];
-    tab?.focus();
-    tab?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    tabs.current[i]?.focus();
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -46,6 +43,112 @@ export function Projects() {
   };
 
   return (
+    <div className={styles.explorer} data-reveal="">
+      <div className={styles.side}>
+        <p className={styles.count}>{projects.length} projects</p>
+        <div className={styles.tabs} role="tablist" aria-label="Projects" onKeyDown={onKeyDown}>
+          {projects.map((p, i) => (
+            <div key={p.id} className={styles.tabWrap} role="presentation">
+              {(i === 0 || projects[i - 1]?.group !== p.group) && (
+                <span className={styles.group} aria-hidden="true">
+                  {GROUP_LABEL[p.group]}
+                </span>
+              )}
+              <button
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`project-tab-${p.id}`}
+                aria-selected={i === active}
+                aria-controls={`project-panel-${p.id}`}
+                tabIndex={i === active ? 0 : -1}
+                className={styles.tab}
+                onClick={() => select(i)}
+              >
+                <span className={styles.dot} aria-hidden="true" />
+                <span className={styles.tabText}>
+                  <span className={styles.tabName}>{p.name}</span>
+                  <span className={styles.tabKind}>{p.kind}</span>
+                </span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {projects.map((p, i) => (
+        <div
+          key={p.id}
+          id={`project-panel-${p.id}`}
+          role="tabpanel"
+          aria-labelledby={`project-tab-${p.id}`}
+          data-active={i === active || undefined}
+          inert={i !== active}
+          className={styles.panel}
+        >
+          <ProjectCarousel name={p.name} shots={p.shots} href={p.links[0]?.href ?? "#"} live={i === active} />
+          <ProjectDetails p={p} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Phones, after alasmawi.dev's phone layout: one short row per project
+ * (name, kind, a small screen). A tap slides the project up in a sheet.
+ */
+function ProjectRows() {
+  const [open, setOpen] = useState<Project | null>(null);
+  // Safari doesn't focus a button on tap, so hand focus back to the row explicitly.
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  return (
+    <>
+      {GROUPS.map(({ g, items }) => (
+        <div key={g} className={styles.rowGroup} data-reveal="">
+          <h3 className={styles.rowGroupTitle}>{GROUP_LABEL[g]}</h3>
+          <ul className={styles.rows}>
+            {items.map((p) => (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  className={styles.rowBtn}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    trigger.current = e.currentTarget;
+                    setOpen(p);
+                  }}
+                >
+                  <span className={styles.rowText}>
+                    <span className={styles.rowName}>{p.name}</span>
+                    <span className={styles.rowKind}>{p.kind}</span>
+                  </span>
+                  <span className={styles.rowThumb}>
+                    <img src={p.shots[0]?.src} width={1200} height={750} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <ChevronRight className={`icon ${styles.rowChev}`} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <ProjectSheet
+        project={open}
+        onClose={() => {
+          setOpen(null);
+          trigger.current?.focus({ preventScroll: true });
+        }}
+      />
+    </>
+  );
+}
+
+export function Projects() {
+  const phone = useMediaQuery("(max-width: 760px)");
+  return (
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
         <div className="section-head" data-reveal="">
@@ -62,111 +165,7 @@ export function Projects() {
           </p>
         </div>
 
-        <div className={styles.explorer} data-reveal="">
-          <div className={styles.side}>
-            <p className={styles.count}>{projects.length} projects</p>
-            <div
-              className={styles.tabs}
-              role="tablist"
-              aria-label="Projects"
-              onKeyDown={onKeyDown}
-            >
-              {projects.map((p, i) => (
-                <div key={p.id} className={styles.tabWrap} role="presentation">
-                  {(i === 0 || projects[i - 1]?.group !== p.group) && (
-                    <span className={styles.group} aria-hidden="true">
-                      {GROUP_LABEL[p.group]}
-                    </span>
-                  )}
-                  <button
-                    ref={(el) => {
-                      tabs.current[i] = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    id={`project-tab-${p.id}`}
-                    aria-selected={i === active}
-                    aria-controls={`project-panel-${p.id}`}
-                    tabIndex={i === active ? 0 : -1}
-                    className={styles.tab}
-                    onClick={() => select(i)}
-                  >
-                    <span className={styles.dot} aria-hidden="true" />
-                    <span className={styles.tabText}>
-                      <span className={styles.tabName}>{p.name}</span>
-                      <span className={styles.tabKind}>{p.kind}</span>
-                    </span>
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {projects.map((p, i) => (
-            <div
-              key={p.id}
-              id={`project-panel-${p.id}`}
-              role="tabpanel"
-              aria-labelledby={`project-tab-${p.id}`}
-              data-active={i === active || undefined}
-              inert={i !== active}
-              className={styles.panel}
-            >
-              <ProjectCarousel
-                name={p.name}
-                shots={p.shots}
-                href={p.links[0]?.href ?? "#"}
-                live={i === active}
-              />
-
-              <div className={styles.details}>
-                <div className={styles.titleRow}>
-                  <div>
-                    <h3 className={styles.name}>{p.name}</h3>
-                    <p className={styles.kind}>
-                      {p.kind}
-                      {p.group === "bootcamp" && (
-                        <span className={styles.ga}>
-                          {" "}
-                          · General Assembly bootcamp
-                        </span>
-                      )}
-                    </p>
-                  </div>
-                  <div className={styles.links}>
-                    {p.links.map((l) => (
-                      <a
-                        key={l.href}
-                        className={
-                          l.kind === "open" ? styles.live : styles.repo
-                        }
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {l.kind === "code" && <GithubIcon />}
-                        {l.label}
-                        {l.kind === "open" && (
-                          <ArrowUpRight className="icon" aria-hidden="true" />
-                        )}
-                        <span className="visually-hidden">
-                          {" "}
-                          for {p.name} (opens in a new tab)
-                        </span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-                <p className={styles.summary}>{p.summary}</p>
-                <ul className={styles.tags} aria-label="Built with">
-                  {p.tags.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          ))}
-        </div>
+        {phone ? <ProjectRows /> : <ProjectExplorer />}
       </div>
     </section>
   );

@@ -238,3 +238,20 @@
     width: min(100%, 360px);
   }
 }
+
+/* Phones: tighter gaps, so the section ends sooner. */
+@media (max-width: 560px) {
+  .grid {
+    gap: var(--s-5);
+  }
+
+  .lede {
+    margin-top: var(--s-4);
+    margin-bottom: var(--s-4);
+    font-size: var(--t-base);
+  }
+
+  .cta {
+    margin-bottom: var(--s-5);
+  }
+}

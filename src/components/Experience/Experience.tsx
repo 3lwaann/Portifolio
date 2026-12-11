@@ -4,6 +4,7 @@ import { experienceRoles } from "../../content/experience";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { FlowBoundary } from "../flow/FlowBoundary";
 import { Words } from "../Words";
+import { RoleAccordion } from "./RoleAccordion";
 import { RoleCard } from "./RoleCard";
 import styles from "./Experience.module.css";
 
@@ -26,6 +27,8 @@ function RoleList() {
 export function Experience() {
   // The flow needs room to show its cards at full size; below that, the list.
   const wide = useMediaQuery("(min-width: 1200px)");
+  // Phones get a tap-to-open list instead of full cards: far less scrolling.
+  const phone = useMediaQuery("(max-width: 760px)");
   const [near, setNear] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
@@ -83,6 +86,8 @@ export function Experience() {
               <div className={styles.stage} aria-hidden="true" />
             )}
           </>
+        ) : phone ? (
+          <RoleAccordion />
         ) : (
           <RoleList />
         )}

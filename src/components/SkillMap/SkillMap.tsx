@@ -4,6 +4,7 @@ import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { FlowBoundary } from "../flow/FlowBoundary";
 import { Words } from "../Words";
 import { SkillGrid } from "./SkillGrid";
+import { SkillTabs } from "./SkillTabs";
 import styles from "./SkillMap.module.css";
 
 /* React Flow loads only when the network view is actually shown. */
@@ -13,6 +14,7 @@ type View = "network" | "grid";
 
 export function SkillMap() {
   const wide = useMediaQuery("(min-width: 1024px)");
+  const phone = useMediaQuery("(max-width: 760px)");
   const [chosen, setChosen] = useState<View | null>(null);
   const [near, setNear] = useState(false);
   const ref = useRef<HTMLElement>(null);
@@ -86,6 +88,8 @@ export function SkillMap() {
               <div className={styles.loading} aria-hidden="true" />
             )}
           </div>
+        ) : phone ? (
+          <SkillTabs />
         ) : (
           <SkillGrid />
         )}

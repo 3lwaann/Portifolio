@@ -258,3 +258,149 @@
     line-height: 1.5;
   }
 }
+
+/* ---------- Phones: tap-to-open role list ---------- */
+.acc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.accItem + .accItem {
+  border-top: 1px solid var(--line);
+}
+
+.accItem {
+  transition: background-color 350ms var(--ease);
+}
+
+.accItem[data-open] {
+  background: color-mix(in srgb, var(--c) 5%, #fff);
+}
+
+.accHeading {
+  margin: 0;
+  font: inherit;
+}
+
+.accBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.accBtn .mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+
+.accWho {
+  flex: 1;
+  min-width: 0;
+}
+
+.accTitle {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.accMeta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.accBtn .now {
+  align-self: center;
+}
+
+.accChev {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: transform 400ms var(--ease);
+}
+
+.accItem[data-open] .accChev {
+  transform: rotate(180deg);
+  color: var(--c);
+}
+
+/* Height opens with the grid-rows trick; the content hides once closed. */
+.accPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease);
+}
+
+.accItem[data-open] .accPanel {
+  grid-template-rows: 1fr;
+}
+
+.accInner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 14px 0 64px;
+  visibility: hidden;
+  transition:
+    padding-bottom 420ms var(--ease),
+    visibility 0s linear 420ms;
+}
+
+.accItem[data-open] .accInner {
+  padding-bottom: 16px;
+  visibility: visible;
+  transition:
+    padding-bottom 420ms var(--ease),
+    visibility 0s;
+}
+
+.accLine {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.accInner .keys {
+  margin-top: 10px;
+}
+
+.accInner .projects {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 12px;
+}
+
+@media (max-width: 380px) {
+  .accInner {
+    padding-left: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accItem,
+  .accChev,
+  .accPanel,
+  .accInner,
+  .accItem[data-open] .accInner {
+    transition: none;
+  }
+}
