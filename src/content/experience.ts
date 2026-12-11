@@ -159,7 +159,7 @@ export const roles: readonly Role[] = [
           "Tested whether upload day and time relate to video performance. Cleaned corrupted text fields and presented the findings in a deck.",
       },
       {
-        name: "Digital Management App",
+        name: "Digital Medication Tracker",
         stack: "Python · Streamlit",
         summary: "Built an app to track personal medication intake and inventory.",
       },
