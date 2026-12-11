@@ -1,7 +1,21 @@
-import { Handle, Position, ReactFlow, useNodesState, type Node, type NodeProps } from "@xyflow/react";
+import {
+  Handle,
+  Position,
+  ReactFlow,
+  useNodesState,
+  type Node,
+  type NodeProps,
+} from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { Pause, Play, Sparkles } from "lucide-react";
-import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { Pause, Play } from "lucide-react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type CSSProperties,
+} from "react";
 import { skillDomains, type SkillDomain } from "../../content/skills";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { edgeTypes, type FlowEdgeType } from "../flow/FlowEdge";
@@ -11,71 +25,84 @@ import styles from "./SkillMap.module.css";
 type CoreNode = Node<Record<string, never>, "core">;
 type DomainNode = Node<{ domain: SkillDomain; active: boolean }, "domain">;
 
-/** Lets the core node (rendered by React Flow) advance the spotlight. */
-const CoreContext = createContext<{ pulse: number; advance: () => void }>({ pulse: 0, advance: () => {} });
+/** What the core node (rendered by React Flow) needs: the lit area's colour,
+ *  how many times the light has moved (one quarter turn each), and a way to
+ *  move it on. */
+const CoreContext = createContext<{
+  color: string;
+  turn: number;
+  advance: () => void;
+}>({
+  color: "#1f5fd0",
+  turn: 0,
+  advance: () => {},
+});
 
 const RX = 470;
 const RY = 215;
-const angleOf = (i: number) => -Math.PI / 2 + (i * 2 * Math.PI) / skillDomains.length;
+const angleOf = (i: number) =>
+  -Math.PI / 2 + (i * 2 * Math.PI) / skillDomains.length;
 
 /** Which side of the core a link leaves from, and which side of the card it enters. */
 function sides(i: number) {
   const a = angleOf(i);
   const cx = Math.cos(a);
   const cy = Math.sin(a);
-  if (Math.abs(cx) > 0.55) return cx > 0 ? { s: "sr", t: "tl" } : { s: "sl", t: "tr" };
+  if (Math.abs(cx) > 0.55)
+    return cx > 0 ? { s: "sr", t: "tl" } : { s: "sl", t: "tr" };
   return cy < 0 ? { s: "st", t: "tb" } : { s: "sb", t: "tt" };
 }
 
-/* Seven arcs, one per area colour, around a 54px-radius ring. */
-const CIRC = 2 * Math.PI * 54;
-const ARC = CIRC / skillDomains.length;
+/**
+ * The hub is the map's own mark: the diamond that opens every area card,
+ * drawn large as a cut gem. It wears the colour of the lit area, turns a
+ * quarter turn each time the light moves, and sends one diamond echo out.
+ */
+/* Crown facets clockwise from the top left. */
+const FACETS = [
+  "50,4 50,30 30,50 4,50",
+  "50,4 96,50 70,50 50,30",
+  "96,50 50,96 50,70 70,50",
+  "50,96 4,50 30,50 50,70",
+];
 
 function CoreNodeView() {
-  const { pulse, advance } = useContext(CoreContext);
+  const { color, turn, advance } = useContext(CoreContext);
   return (
-    <div className={styles.core}>
+    <div
+      className={styles.core}
+      style={{ "--c": color, "--turn": turn } as CSSProperties}
+    >
       <Handle id="st" type="source" position={Position.Top} />
       <Handle id="sr" type="source" position={Position.Right} />
       <Handle id="sb" type="source" position={Position.Bottom} />
       <Handle id="sl" type="source" position={Position.Left} />
       {/* A mouse nicety: the diagram is hidden from assistive tech, which
-          gets the same skills as a list, so the core stays out of the tab order. */}
-      <button type="button" className={`${styles.coreBtn} nodrag`} onClick={advance} tabIndex={-1}>
-        <span key={pulse} className={styles.burst} aria-hidden="true" />
-        <span className={styles.ripple} aria-hidden="true" />
-        <span className={`${styles.ripple} ${styles.ripple2}`} aria-hidden="true" />
-        <svg viewBox="0 0 120 120" className={styles.coreSvg} aria-hidden="true">
-          <g className={styles.spinSlow}>
-            {skillDomains.map((d, i) => (
-              <circle
-                key={d.id}
-                cx="60"
-                cy="60"
-                r="54"
-                fill="none"
-                stroke={d.color}
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeDasharray={`${ARC - 7} ${CIRC - ARC + 7}`}
-                strokeDashoffset={-i * ARC}
-              />
-            ))}
-          </g>
-          <g className={styles.spinFast}>
-            <circle cx="60" cy="60" r="43" fill="none" stroke="#a7b0bd" strokeWidth="1.5" strokeDasharray="2 6" />
-          </g>
-          <circle cx="60" cy="60" r="33" fill="url(#coreFill)" />
-          <defs>
-            <radialGradient id="coreFill" cx="35%" cy="30%" r="80%">
-              <stop offset="0%" stopColor="#4f86ea" />
-              <stop offset="100%" stopColor="#1f5fd0" />
-            </radialGradient>
-          </defs>
+          gets the same skills as a list, so the hub stays out of the tab order. */}
+      <button
+        type="button"
+        className={`${styles.coreBtn} nodrag`}
+        onClick={advance}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        <span key={turn} className={styles.echo} />
+        <svg viewBox="0 0 100 100" className={styles.gem}>
+          {/* Each facet takes the shade of where it lands, so the light stays
+              on the top left while the gem turns under it. */}
+          {FACETS.map((points, k) => (
+            <polygon
+              key={points}
+              className={styles[`shade${(k + turn) % 4}`]}
+              points={points}
+            />
+          ))}
+          <polygon className={styles.table} points="50,30 70,50 50,70 30,50" />
         </svg>
-        <Sparkles className={styles.coreIcon} aria-hidden="true" />
+        <svg key={`g${turn}`} viewBox="0 0 100 100" className={styles.glint}>
+          <polyline points="11,45 45,11" />
+        </svg>
       </button>
-      <span className={styles.coreLabel}>Click to explore</span>
     </div>
   );
 }
@@ -83,7 +110,11 @@ function CoreNodeView() {
 function DomainNodeView({ data }: NodeProps<DomainNode>) {
   const { domain, active } = data;
   return (
-    <div className={styles.node} data-active={active || undefined} style={{ "--c": domain.color } as CSSProperties}>
+    <div
+      className={styles.node}
+      data-active={active || undefined}
+      style={{ "--c": domain.color } as CSSProperties}
+    >
       <Handle id="tt" type="target" position={Position.Top} />
       <Handle id="tr" type="target" position={Position.Right} />
       <Handle id="tb" type="target" position={Position.Bottom} />
@@ -104,7 +135,13 @@ function DomainNodeView({ data }: NodeProps<DomainNode>) {
 const nodeTypes = { core: CoreNodeView, domain: DomainNodeView };
 
 function layout(): (CoreNode | DomainNode)[] {
-  const core: CoreNode = { id: "core", type: "core", position: { x: 0, y: 0 }, data: {}, draggable: false };
+  const core: CoreNode = {
+    id: "core",
+    type: "core",
+    position: { x: 0, y: 0 },
+    data: {},
+    draggable: false,
+  };
   const domains: DomainNode[] = skillDomains.map((domain, i) => ({
     id: domain.id,
     type: "domain",
@@ -117,7 +154,7 @@ function layout(): (CoreNode | DomainNode)[] {
 const NODES = layout();
 
 /**
- * Skill map network: an animated core in the middle (click it to move the
+ * Skill map network: a diamond hub in the middle (click it to move the
  * spotlight), seven colour-coded areas around it, and curved links. The
  * spotlight also moves on its own; hovering takes over, and the pause button
  * stops all of it. The layout is fixed: no dragging, panning or zooming.
@@ -134,18 +171,28 @@ export default function SkillNetwork() {
   // The spotlight wanders on its own unless someone is hovering an area.
   useEffect(() => {
     if (hovered || still) return;
-    const t = window.setInterval(() => setSpot((s) => (s + 1) % skillDomains.length), 2600);
+    const t = window.setInterval(
+      () => setSpot((s) => (s + 1) % skillDomains.length),
+      2600,
+    );
     return () => window.clearInterval(t);
   }, [hovered, pulse, still]);
 
   const activeId = hovered ?? skillDomains[spot]?.id ?? null;
+  const activeColor =
+    skillDomains.find((d) => d.id === activeId)?.color ?? "#1f5fd0";
+
+  // Count each move of the light, so the hub turns a quarter turn per move.
+  const [turn, setTurn] = useState({ id: activeId, n: 0 });
+  if (turn.id !== activeId) setTurn({ id: activeId, n: turn.n + 1 });
 
   const viewNodes = useMemo(
     () =>
-      nodes.map((n) => (n.type === "domain" ? { ...n, data: { ...n.data, active: n.id === activeId } } : n)) as (
-        | CoreNode
-        | DomainNode
-      )[],
+      nodes.map((n) =>
+        n.type === "domain"
+          ? { ...n, data: { ...n.data, active: n.id === activeId } }
+          : n,
+      ) as (CoreNode | DomainNode)[],
     [nodes, activeId],
   );
 
@@ -174,19 +221,23 @@ export default function SkillNetwork() {
 
   const core = useMemo(
     () => ({
-      pulse,
+      color: activeColor,
+      turn: turn.n,
       advance: () => {
         setHovered(null);
         setSpot((s) => (s + 1) % skillDomains.length);
         setPulse((p) => p + 1);
       },
     }),
-    [pulse],
+    [activeColor, turn.n],
   );
 
   return (
     <CoreContext.Provider value={core}>
-      <div className={`${styles.flow} ${flow.canvas}`} data-paused={paused || undefined}>
+      <div
+        className={`${styles.flow} ${flow.canvas}`}
+        data-paused={paused || undefined}
+      >
         <div className={styles.flow} aria-hidden="true">
           <ReactFlow
             nodes={viewNodes}
@@ -226,8 +277,17 @@ export default function SkillNetwork() {
         </ul>
 
         {!reduceMotion && (
-          <button type="button" className={flow.control} aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
-            {paused ? <Play className="icon" aria-hidden="true" /> : <Pause className="icon" aria-hidden="true" />}
+          <button
+            type="button"
+            className={flow.control}
+            aria-pressed={paused}
+            onClick={() => setPaused((p) => !p)}
+          >
+            {paused ? (
+              <Play className="icon" aria-hidden="true" />
+            ) : (
+              <Pause className="icon" aria-hidden="true" />
+            )}
             {paused ? "Play motion" : "Pause motion"}
           </button>
         )}

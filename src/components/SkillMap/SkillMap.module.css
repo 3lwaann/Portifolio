@@ -21,7 +21,9 @@
   font-size: var(--t-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
 }
 
 .switch button[aria-pressed="true"] {
@@ -44,10 +46,13 @@
   border: 1px solid var(--line);
   overflow: hidden;
   background:
-    radial-gradient(circle at 1px 1px, #dfe4ec 1px, transparent 1.6px) 0 0 / 22px 22px,
+    radial-gradient(circle at 1px 1px, #dfe4ec 1px, transparent 1.6px) 0 0 /
+      22px 22px,
     radial-gradient(ellipse 60% 55% at 50% 50%, #eef3fd, transparent 70%),
     #fbfcfe;
-  box-shadow: 0 1px 2px rgba(15, 26, 42, 0.04), 0 24px 48px -32px rgba(15, 26, 42, 0.25);
+  box-shadow:
+    0 1px 2px rgba(15, 26, 42, 0.04),
+    0 24px 48px -32px rgba(15, 26, 42, 0.25);
 }
 
 .flow,
@@ -56,134 +61,127 @@
   inset: 0;
 }
 
-/* ---------- The animated core ---------- */
+/* ---------- The hub: the areas' diamond, as a cut gem ---------- */
 .core {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  --c: var(--accent);
+  --turn: 0;
+  position: relative;
+  width: 92px;
+  height: 92px;
 }
 
 .coreBtn {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 120px;
-  height: 120px;
+  position: absolute;
+  inset: 0;
+  display: block;
   padding: 0;
   border: 0;
-  border-radius: 50%;
   background: none;
   cursor: pointer;
   transition: transform 300ms var(--ease);
-}
-
-.coreBtn:active {
-  transform: scale(0.92);
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (hover: hover) {
-  .coreBtn:hover .spinSlow {
-    animation-duration: 6s;
+  .coreBtn:hover {
+    transform: scale(1.06);
   }
 }
 
-.coreSvg {
+.coreBtn:active {
+  transform: scale(0.94);
+}
+
+.gem {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
+  filter: drop-shadow(
+    0 12px 14px color-mix(in srgb, var(--c) 32%, transparent)
+  );
+  transform: rotate(calc(var(--turn) * 90deg));
+  transition:
+    transform 900ms cubic-bezier(0.34, 1.32, 0.5, 1),
+    filter 700ms var(--ease);
 }
 
-.spinSlow,
-.spinFast {
-  transform-origin: 60px 60px;
-  transform-box: view-box;
+/* Lit from the top left: four crown facets and the flat table on top. */
+.gem polygon {
+  stroke: color-mix(in srgb, var(--c) 55%, #fff);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  transition:
+    fill 700ms var(--ease),
+    stroke 700ms var(--ease);
 }
 
-.spinSlow {
-  animation: spin 18s linear infinite;
+.shade0 {
+  fill: color-mix(in srgb, var(--c) 60%, #fff);
 }
 
-.spinFast {
-  animation: spin 10s linear infinite reverse;
+.shade1 {
+  fill: color-mix(in srgb, var(--c) 85%, #fff);
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+.shade2 {
+  fill: color-mix(in srgb, var(--c) 76%, #000);
 }
 
-.coreIcon {
-  position: relative;
-  width: 26px;
-  height: 26px;
-  color: #fff;
-  animation: breathe 2.4s ease-in-out infinite;
+.shade3 {
+  fill: var(--c);
 }
 
-@keyframes breathe {
-  50% {
-    transform: scale(1.14) rotate(8deg);
-  }
+.table {
+  fill: color-mix(in srgb, var(--c) 38%, #fff);
 }
 
-.ripple,
-.burst {
+/* A glint on the lit edge, back once the gem settles. */
+.glint {
   position: absolute;
-  inset: 27px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
+  animation: glint 450ms var(--ease) 700ms both;
 }
 
-.ripple {
-  animation: ripple 3s var(--ease) infinite;
+.glint polyline {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
-.ripple2 {
-  animation-delay: 1.5s;
-}
-
-@keyframes ripple {
-  0% {
-    transform: scale(1);
-    opacity: 0.45;
-  }
-  70%,
-  100% {
-    transform: scale(2.2);
+@keyframes glint {
+  from {
     opacity: 0;
   }
 }
 
-/* One strong burst per click (re-mounted by key). */
-.burst {
-  border-width: 3px;
-  animation: burst 700ms var(--ease) forwards;
+/* One diamond echo per move of the light (re-mounted by key). */
+.echo {
+  position: absolute;
+  inset: 16px;
+  border: 2px solid var(--c);
+  border-radius: 6px;
+  transform: rotate(45deg);
+  opacity: 0;
+  pointer-events: none;
+  animation: echo 1100ms var(--ease);
 }
 
-@keyframes burst {
+@keyframes echo {
   from {
-    transform: scale(1);
-    opacity: 0.8;
+    transform: rotate(45deg) scale(1);
+    opacity: 0.55;
   }
   to {
-    transform: scale(2.8);
+    transform: rotate(45deg) scale(2.1);
     opacity: 0;
   }
-}
-
-.coreLabel {
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 650;
-  white-space: nowrap;
 }
 
 /* ---------- Area nodes: tinted, compact, chips ---------- */
@@ -244,30 +242,15 @@
   color: var(--ink);
 }
 
-/* Paused: the core holds still (a click still moves the spotlight). */
-.flow[data-paused] .spinSlow,
-.flow[data-paused] .spinFast,
-.flow[data-paused] .coreIcon {
-  animation-play-state: paused;
-}
-
-.flow[data-paused] .ripple {
-  animation: none;
-  opacity: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .spinSlow,
-  .spinFast,
-  .coreIcon,
-  .ripple,
-  .burst {
-    animation: none;
+  .gem,
+  .gem polygon {
+    transition: none;
   }
 
-  .ripple,
-  .burst {
-    opacity: 0;
+  .echo,
+  .glint {
+    animation: none;
   }
 }
 
@@ -283,9 +266,15 @@
   padding: var(--s-5);
   border-radius: var(--radius);
   /* The area's colour washes down from the top instead of a stripe. */
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, #fff), color-mix(in srgb, var(--c) 4%, #fff) 72px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--c) 12%, #fff),
+    color-mix(in srgb, var(--c) 4%, #fff) 72px
+  );
   border: 1px solid color-mix(in srgb, var(--c) 26%, #fff);
-  transition: transform 450ms var(--ease), box-shadow 450ms var(--ease);
+  transition:
+    transform 450ms var(--ease),
+    box-shadow 450ms var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -341,7 +330,6 @@
   border-radius: 2px;
   background: var(--c);
 }
-
 
 /* Phone: the seven areas become ruled rows instead of a stack of cards. */
 @media (max-width: 560px) {
