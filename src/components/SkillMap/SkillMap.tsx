@@ -1,4 +1,4 @@
-import { LayoutGrid, MousePointer2, Network, Sparkles } from "lucide-react";
+import { LayoutGrid, Network, Sparkles } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { FlowBoundary } from "../flow/FlowBoundary";
@@ -58,18 +58,9 @@ export function SkillMap() {
           </p>
         </div>
 
-        {/* One bar above the diagram: the hint on the left, the view switch
-            on the right, both lined up with the diagram's edges. */}
+        {/* The view switch, lined up with the diagram's right edge. */}
         {wide && (
-          <div className="section-bar">
-            {view === "network" ? (
-              <p className="hint-pill">
-                <MousePointer2 className="icon" aria-hidden="true" />
-                Click the centre to move the spotlight, or hover an area to trace it.
-              </p>
-            ) : (
-              <span />
-            )}
+          <div className="section-bar section-bar-end">
             <div className={styles.switch} role="group" aria-label="Skill map view">
               <button type="button" aria-pressed={view === "network"} onClick={() => setChosen("network")}>
                 <Network className="icon" aria-hidden="true" />

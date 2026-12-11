@@ -144,6 +144,10 @@ button {
   margin-bottom: var(--s-4);
 }
 
+.section-bar-end {
+  justify-content: flex-end;
+}
+
 .section-bar > .hint-pill {
   margin: 0;
 }
