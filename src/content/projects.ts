@@ -13,7 +13,8 @@ export interface Project {
   summary: string;
   tags: readonly string[];
   links: readonly ProjectLink[];
-  shot: { src: string; width: number; height: number };
+  /** Screens of the app, 1200 x 750, shown in the revolving carousel. */
+  shots: readonly { src: string; label: string }[];
   group: "apps" | "bootcamp";
 }
 
@@ -31,7 +32,11 @@ export const projects: readonly Project[] = [
       "Compares banks and fintechs over time, starting with BENEFIT and National Bank of Bahrain from their audited statements (FY2020 to FY2025). Every ratio shows its formula, and the research brief links each finding to the rows behind it.",
     tags: ["JavaScript", "Financial ratios", "CSV import"],
     links: [{ label: "Open the app", href: "https://bank-phi-sooty.vercel.app/", kind: "open" }],
-    shot: { src: "/images/projects/bank.webp", width: 1200, height: 750 },
+    shots: [
+      { src: "/images/projects/bank.webp", label: "Latest period comparison" },
+      { src: "/images/projects/bank-trends.webp", label: "Ratio trends" },
+      { src: "/images/projects/bank-brief.webp", label: "Research brief" },
+    ],
   },
   {
     id: "gold",
@@ -45,7 +50,11 @@ export const projects: readonly Project[] = [
       { label: "Open the app", href: "https://gold-ashen-ten.vercel.app/", kind: "open" },
       { label: "Code", href: "https://github.com/3lwaann/Gold", kind: "code" },
     ],
-    shot: { src: "/images/projects/gold.webp", width: 1200, height: 750 },
+    shots: [
+      { src: "/images/projects/gold.webp", label: "Price and melt value" },
+      { src: "/images/projects/gold-macro.webp", label: "Macro indicators and news" },
+      { src: "/images/projects/gold-correlation.webp", label: "Gold against the real yield" },
+    ],
   },
   {
     id: "jobtrak",
@@ -56,7 +65,10 @@ export const projects: readonly Project[] = [
       "Tracks every job application in one place, shows how many applications it takes to land an interview, and checks a resume against each job before you apply.",
     tags: ["Next.js", "Application tracking", "Resume matching"],
     links: [{ label: "Open the app", href: "https://jobtrak.space/", kind: "open" }],
-    shot: { src: "/images/projects/jobtrak.webp", width: 1200, height: 750 },
+    shots: [
+      { src: "/images/projects/jobtrak.webp", label: "Sign in" },
+      { src: "/images/projects/jobtrak-features.webp", label: "What it tracks" },
+    ],
   },
   {
     id: "youtube",
@@ -78,7 +90,11 @@ export const projects: readonly Project[] = [
         kind: "code",
       },
     ],
-    shot: { src: "/images/projects/youtube.webp", width: 1200, height: 750 },
+    shots: [
+      { src: "/images/projects/youtube.webp", label: "Views by day and time of day" },
+      { src: "/images/projects/youtube-days.webp", label: "Views and interactions by day" },
+      { src: "/images/projects/youtube-hours.webp", label: "Views by publish hour" },
+    ],
   },
   {
     id: "medication",
@@ -92,6 +108,9 @@ export const projects: readonly Project[] = [
       { label: "Open the app", href: "https://digitalmedicationtracker--ali-nadeer-ezbayel.streamlit.app/", kind: "open" },
       { label: "Code", href: "https://github.com/AliNadeer1/digital_medication_tracker--ali-nadeer-ezbayel", kind: "code" },
     ],
-    shot: { src: "/images/projects/medication.webp", width: 1200, height: 750 },
+    shots: [
+      { src: "/images/projects/medication.webp", label: "Home page" },
+      { src: "/images/projects/medication-add.webp", label: "Add a medication" },
+    ],
   },
 ];
