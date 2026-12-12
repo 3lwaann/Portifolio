@@ -12,9 +12,9 @@ import {
   createContext,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useState,
-  type CSSProperties,
 } from "react";
 import { skillDomains, type SkillDomain } from "../../content/skills";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
@@ -25,15 +25,13 @@ import styles from "./SkillMap.module.css";
 type CoreNode = Node<Record<string, never>, "core">;
 type DomainNode = Node<{ domain: SkillDomain; active: boolean }, "domain">;
 
-/** What the core node (rendered by React Flow) needs: the lit area's colour,
- *  how many times the light has moved (one quarter turn each), and a way to
- *  move it on. */
-const CoreContext = createContext<{
-  color: string;
-  turn: number;
-  advance: () => void;
-}>({
-  color: "#1f5fd0",
+/** Colour means state here: the lit area and its link are blue, the rest neutral. */
+const LIT = "#1f5fd0";
+const UNLIT = "#a3afc0";
+
+/** What the core node (rendered by React Flow) needs: how many times the
+ *  light has moved (each move replays the chip's sheen), and a way to move it on. */
+const CoreContext = createContext<{ turn: number; advance: () => void }>({
   turn: 0,
   advance: () => {},
 });
@@ -53,26 +51,23 @@ function sides(i: number) {
   return cy < 0 ? { s: "st", t: "tb" } : { s: "sb", t: "tt" };
 }
 
-/**
- * The hub is the map's own mark: the diamond that opens every area card,
- * drawn large as a cut gem. It wears the colour of the lit area, turns a
- * quarter turn each time the light moves, and sends one diamond echo out.
- */
-/* Crown facets clockwise from the top left. */
-const FACETS = [
-  "50,4 50,30 30,50 4,50",
-  "50,4 96,50 70,50 50,30",
-  "96,50 50,96 50,70 70,50",
-  "50,96 4,50 30,50 50,70",
-];
+/* The contact pads of a card chip: three columns, the outer two split into
+   three pads each, the middle one holding the centre pad. */
+const CHIP_LINES = "M40 2V90M80 2V90M2 32H40M2 60H40M80 32H118M80 60H118M60 2V24M60 68V90";
 
+/**
+ * The hub is a payment card's chip in brushed champagne gold, the one warm
+ * object on the map. Each time the light moves, a sheen crosses the chip
+ * and one blue outline pulses out from it, as if it had just been read.
+ */
 function CoreNodeView() {
-  const { color, turn, advance } = useContext(CoreContext);
+  const { turn, advance } = useContext(CoreContext);
+  const uid = useId().replace(/:/g, "");
+  const metal = `chip-metal-${uid}`;
+  const shine = `chip-shine-${uid}`;
+  const clip = `chip-clip-${uid}`;
   return (
-    <div
-      className={styles.core}
-      style={{ "--c": color, "--turn": turn } as CSSProperties}
-    >
+    <div className={styles.core}>
       <Handle id="st" type="source" position={Position.Top} />
       <Handle id="sr" type="source" position={Position.Right} />
       <Handle id="sb" type="source" position={Position.Bottom} />
@@ -87,20 +82,36 @@ function CoreNodeView() {
         aria-hidden="true"
       >
         <span key={turn} className={styles.echo} />
-        <svg viewBox="0 0 100 100" className={styles.gem}>
-          {/* Each facet takes the shade of where it lands, so the light stays
-              on the top left while the gem turns under it. */}
-          {FACETS.map((points, k) => (
-            <polygon
-              key={points}
-              className={styles[`shade${(k + turn) % 4}`]}
-              points={points}
-            />
-          ))}
-          <polygon className={styles.table} points="50,30 70,50 50,70 30,50" />
-        </svg>
-        <svg key={`g${turn}`} viewBox="0 0 100 100" className={styles.glint}>
-          <polyline points="11,45 45,11" />
+        <svg viewBox="0 0 120 92" className={styles.chip}>
+          <defs>
+            <linearGradient id={metal} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#f7ead0" />
+              <stop offset="0.35" stopColor="#dcbd84" />
+              <stop offset="0.6" stopColor="#f0dcae" />
+              <stop offset="1" stopColor="#b8925a" />
+            </linearGradient>
+            <linearGradient id={shine} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#fff" stopOpacity="0" />
+              <stop offset="0.5" stopColor="#fff" stopOpacity="0.75" />
+              <stop offset="1" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
+            <clipPath id={clip}>
+              <rect x="2" y="2" width="116" height="88" rx="16" />
+            </clipPath>
+          </defs>
+          <rect className={styles.plate} x="2" y="2" width="116" height="88" rx="16" fill={`url(#${metal})`} />
+          <g clipPath={`url(#${clip})`}>
+            {/* Each engraved line is a dark cut with a lit edge just under it. */}
+            <g className={styles.lineLit} transform="translate(0 1)">
+              <path d={CHIP_LINES} />
+              <rect x="47" y="24" width="26" height="44" rx="7" />
+            </g>
+            <g className={styles.lineCut}>
+              <path d={CHIP_LINES} />
+              <rect x="47" y="24" width="26" height="44" rx="7" />
+            </g>
+            <rect key={turn} className={styles.sheen} x="-50" y="-10" width="34" height="112" fill={`url(#${shine})`} />
+          </g>
         </svg>
       </button>
     </div>
@@ -110,17 +121,13 @@ function CoreNodeView() {
 function DomainNodeView({ data }: NodeProps<DomainNode>) {
   const { domain, active } = data;
   return (
-    <div
-      className={styles.node}
-      data-active={active || undefined}
-      style={{ "--c": domain.color } as CSSProperties}
-    >
+    <div className={styles.node} data-active={active || undefined}>
       <Handle id="tt" type="target" position={Position.Top} />
       <Handle id="tr" type="target" position={Position.Right} />
       <Handle id="tb" type="target" position={Position.Bottom} />
       <Handle id="tl" type="target" position={Position.Left} />
       <p className={styles.nodeTitle}>
-        <span className={styles.diamond} aria-hidden="true" />
+        <span className={styles.pad} aria-hidden="true" />
         {domain.label}
       </p>
       <ul className={styles.nodeChips}>
@@ -154,8 +161,8 @@ function layout(): (CoreNode | DomainNode)[] {
 const NODES = layout();
 
 /**
- * Skill map network: a diamond hub in the middle (click it to move the
- * spotlight), seven colour-coded areas around it, and curved links. The
+ * Skill map network: a card chip in the middle (click it to move the
+ * spotlight), seven areas around it, and curved links; blue marks the lit one. The
  * spotlight also moves on its own; hovering takes over, and the pause button
  * stops all of it. The layout is fixed: no dragging, panning or zooming.
  */
@@ -179,10 +186,8 @@ export default function SkillNetwork() {
   }, [hovered, pulse, still]);
 
   const activeId = hovered ?? skillDomains[spot]?.id ?? null;
-  const activeColor =
-    skillDomains.find((d) => d.id === activeId)?.color ?? "#1f5fd0";
 
-  // Count each move of the light, so the hub turns a quarter turn per move.
+  // Count each move of the light, so the chip's sheen replays on each one.
   const [turn, setTurn] = useState({ id: activeId, n: 0 });
   if (turn.id !== activeId) setTurn({ id: activeId, n: turn.n + 1 });
 
@@ -208,7 +213,7 @@ export default function SkillNetwork() {
           sourceHandle: s,
           targetHandle: t,
           data: {
-            color: d.color,
+            color: d.id === activeId ? LIT : UNLIT,
             shape: "curve",
             active: d.id === activeId,
             dimmed: Boolean(hovered) && hovered !== d.id,
@@ -221,7 +226,6 @@ export default function SkillNetwork() {
 
   const core = useMemo(
     () => ({
-      color: activeColor,
       turn: turn.n,
       advance: () => {
         setHovered(null);
@@ -229,7 +233,7 @@ export default function SkillNetwork() {
         setPulse((p) => p + 1);
       },
     }),
-    [activeColor, turn.n],
+    [turn.n],
   );
 
   return (

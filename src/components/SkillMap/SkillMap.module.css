@@ -61,13 +61,11 @@
   inset: 0;
 }
 
-/* ---------- The hub: the areas' diamond, as a cut gem ---------- */
+/* ---------- The hub: a payment card's chip ---------- */
 .core {
-  --c: var(--accent);
-  --turn: 0;
   position: relative;
-  width: 92px;
-  height: 92px;
+  width: 112px;
+  height: 86px;
 }
 
 .coreBtn {
@@ -84,90 +82,66 @@
 
 @media (hover: hover) {
   .coreBtn:hover {
-    transform: scale(1.06);
+    transform: scale(1.05);
   }
 }
 
 .coreBtn:active {
-  transform: scale(0.94);
+  transform: scale(0.95);
 }
 
-.gem {
+.chip {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(
-    0 12px 14px color-mix(in srgb, var(--c) 32%, transparent)
-  );
-  transform: rotate(calc(var(--turn) * 90deg));
-  transition:
-    transform 900ms cubic-bezier(0.34, 1.32, 0.5, 1),
-    filter 700ms var(--ease);
+  filter: drop-shadow(0 1px 1px rgba(110, 80, 30, 0.35))
+    drop-shadow(0 14px 16px rgba(110, 80, 30, 0.22));
 }
 
-/* Lit from the top left: four crown facets and the flat table on top. */
-.gem polygon {
-  stroke: color-mix(in srgb, var(--c) 55%, #fff);
-  stroke-width: 0.6;
-  stroke-linejoin: round;
-  transition:
-    fill 700ms var(--ease),
-    stroke 700ms var(--ease);
+.plate {
+  stroke: #a9844b;
+  stroke-width: 1;
 }
 
-.shade0 {
-  fill: color-mix(in srgb, var(--c) 60%, #fff);
-}
-
-.shade1 {
-  fill: color-mix(in srgb, var(--c) 85%, #fff);
-}
-
-.shade2 {
-  fill: color-mix(in srgb, var(--c) 76%, #000);
-}
-
-.shade3 {
-  fill: var(--c);
-}
-
-.table {
-  fill: color-mix(in srgb, var(--c) 38%, #fff);
-}
-
-/* A glint on the lit edge, back once the gem settles. */
-.glint {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  animation: glint 450ms var(--ease) 700ms both;
-}
-
-.glint polyline {
+.lineCut,
+.lineLit {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.9);
   stroke-width: 1.6;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-@keyframes glint {
+.lineCut {
+  stroke: rgba(120, 86, 34, 0.62);
+}
+
+.lineLit {
+  stroke: rgba(255, 249, 232, 0.7);
+}
+
+/* One sheen across the chip per move of the light (re-mounted by key). */
+.sheen {
+  transform: skewX(-18deg);
+  animation: sheen 1000ms cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+@keyframes sheen {
   from {
-    opacity: 0;
+    transform: skewX(-18deg) translateX(0);
+  }
+  to {
+    transform: skewX(-18deg) translateX(200px);
   }
 }
 
-/* One diamond echo per move of the light (re-mounted by key). */
+/* ...and one blue outline pulsing out from it, as if it had been read. */
 .echo {
   position: absolute;
-  inset: 16px;
-  border: 2px solid var(--c);
-  border-radius: 6px;
-  transform: rotate(45deg);
+  inset: 1px;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
   opacity: 0;
   pointer-events: none;
   animation: echo 1100ms var(--ease);
@@ -175,35 +149,37 @@
 
 @keyframes echo {
   from {
-    transform: rotate(45deg) scale(1);
-    opacity: 0.55;
+    transform: scale(1);
+    opacity: 0.5;
   }
   to {
-    transform: rotate(45deg) scale(2.1);
+    transform: scale(1.55);
     opacity: 0;
   }
 }
 
-/* ---------- Area nodes: tinted, compact, chips ---------- */
+/* ---------- Area nodes: white, neutral; blue only on the lit one ---------- */
 .node {
   width: 250px;
   padding: 11px 13px 13px;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--c) 5%, #fff);
-  border: 1px solid color-mix(in srgb, var(--c) 24%, #fff);
-  box-shadow: 0 10px 24px -18px color-mix(in srgb, var(--c) 60%, transparent);
+  background: #fff;
+  border: 1px solid #e2e7ee;
+  box-shadow:
+    0 1px 2px rgba(15, 26, 42, 0.04),
+    0 12px 24px -20px rgba(15, 26, 42, 0.35);
   transition:
     transform 350ms var(--ease),
     box-shadow 350ms var(--ease),
-    border-color 350ms var(--ease),
-    background-color 350ms var(--ease);
+    border-color 350ms var(--ease);
 }
 
 .node[data-active] {
   transform: translateY(-4px) scale(1.03);
-  background: color-mix(in srgb, var(--c) 9%, #fff);
-  border-color: color-mix(in srgb, var(--c) 55%, #fff);
-  box-shadow: 0 18px 34px -16px color-mix(in srgb, var(--c) 75%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent),
+    0 18px 34px -18px rgba(31, 95, 208, 0.5);
 }
 
 .nodeTitle {
@@ -213,16 +189,30 @@
   margin-bottom: 8px;
   font-size: 12.5px;
   font-weight: 700;
-  color: color-mix(in srgb, var(--c) 80%, #0f1a2a);
+  color: var(--ink);
+  transition: color 350ms var(--ease);
 }
 
-.diamond {
+.node[data-active] .nodeTitle {
+  color: var(--accent);
+}
+
+/* A small contact pad marks each area: slate at rest, blue when lit. */
+.pad {
   flex: none;
-  width: 8px;
-  height: 8px;
-  background: var(--c);
-  transform: rotate(45deg);
-  border-radius: 1px;
+  width: 9px;
+  height: 7px;
+  border-radius: 2px;
+  background: #b4bfcd;
+  transition: background-color 350ms var(--ease);
+}
+
+.node[data-active] .pad {
+  background: var(--accent);
+}
+
+.tab[aria-selected="true"] .pad {
+  background: #fff;
 }
 
 .nodeChips {
@@ -235,21 +225,16 @@
 .nodeChips li {
   padding: 2px 8px;
   border-radius: 999px;
-  background: #fff;
-  border: 1px solid color-mix(in srgb, var(--c) 20%, #fff);
+  background: #f4f6f9;
+  border: 1px solid #e8ecf1;
   font-size: 11px;
   font-weight: 500;
-  color: var(--ink);
+  color: #2b3a4f;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gem,
-  .gem polygon {
-    transition: none;
-  }
-
   .echo,
-  .glint {
+  .sheen {
     animation: none;
   }
 }
@@ -265,22 +250,19 @@
   margin-bottom: var(--s-4);
   padding: var(--s-5);
   border-radius: var(--radius);
-  /* The area's colour washes down from the top instead of a stripe. */
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--c) 12%, #fff),
-    color-mix(in srgb, var(--c) 4%, #fff) 72px
-  );
-  border: 1px solid color-mix(in srgb, var(--c) 26%, #fff);
+  background: #fff;
+  border: 1px solid #e2e7ee;
   transition:
     transform 450ms var(--ease),
-    box-shadow 450ms var(--ease);
+    box-shadow 450ms var(--ease),
+    border-color 450ms var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    transform: perspective(800px) rotateX(3deg) rotateY(-4deg) translateY(-3px);
-    box-shadow: 0 16px 30px -20px color-mix(in srgb, var(--c) 70%, transparent);
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 40%, #fff);
+    box-shadow: 0 16px 30px -22px rgba(31, 95, 208, 0.55);
   }
 }
 
@@ -299,9 +281,9 @@
 
 .square {
   width: 9px;
-  height: 9px;
+  height: 7px;
   border-radius: 2px;
-  background: var(--c);
+  background: var(--accent);
 }
 
 .chips {
@@ -311,24 +293,16 @@
   gap: var(--s-2);
 }
 
-.chip {
+.skill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--c) 22%, #fff);
-  background: #fff;
+  border: 1px solid #e8ecf1;
+  background: #f4f6f9;
+  color: #2b3a4f;
   font-size: var(--t-xs);
   font-weight: 500;
-}
-
-.dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--c);
 }
 
 /* Phone: the seven areas become ruled rows instead of a stack of cards. */
@@ -362,15 +336,9 @@
     gap: 6px;
   }
 
-  .chip {
+  .skill {
     padding: 5px 11px;
-    border: 0;
-    background: color-mix(in srgb, var(--c) 9%, #fff);
     font-size: 13.5px;
-  }
-
-  .dot {
-    display: none;
   }
 }
 
@@ -402,10 +370,12 @@
     color 300ms var(--ease);
 }
 
+/* The chosen area matches the Network/Grid switch: solid blue, white text. */
 .tab[aria-selected="true"] {
-  border-color: color-mix(in srgb, var(--c) 45%, #fff);
-  background: color-mix(in srgb, var(--c) 10%, #fff);
-  color: color-mix(in srgb, var(--c) 80%, #000);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 18px -12px rgba(31, 95, 208, 0.8);
 }
 
 .tabPanels {
@@ -416,9 +386,9 @@
 .tabPanel {
   grid-area: 1 / 1;
   padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--c) 24%, #fff);
+  border: 1px solid #e2e7ee;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--c) 5%, #fff);
+  background: #fff;
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);
@@ -438,7 +408,7 @@
     visibility 0s;
 }
 
-.tabPanel .chip {
+.tabPanel .skill {
   font-size: 13.5px;
   padding: 6px 12px;
 }

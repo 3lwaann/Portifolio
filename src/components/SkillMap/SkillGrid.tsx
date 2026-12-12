@@ -11,7 +11,7 @@ export function SkillGrid() {
           key={d.id}
           className={styles.card}
           aria-label={d.label}
-          style={{ "--c": d.color, "--reveal-delay": `${i * 50}ms` } as CSSProperties}
+          style={{ "--reveal-delay": `${i * 50}ms` } as CSSProperties}
           data-reveal=""
         >
           <div className={styles.cardHead}>
@@ -20,8 +20,7 @@ export function SkillGrid() {
           </div>
           <ul className={styles.chips}>
             {d.items.map((item) => (
-              <li key={item} className={styles.chip}>
-                <span className={styles.dot} aria-hidden="true" />
+              <li key={item} className={styles.skill}>
                 {item}
               </li>
             ))}
