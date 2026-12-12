@@ -3,13 +3,7 @@
 .stage {
   position: relative;
   height: 770px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
   overflow: hidden;
-  background:
-    radial-gradient(circle at 1px 1px, #dfe4ec 1px, transparent 1.6px) 0 0 / 22px 22px,
-    linear-gradient(180deg, #fbfcfe, #f6f8fb);
-  box-shadow: 0 1px 2px rgba(15, 26, 42, 0.04), 0 24px 48px -32px rgba(15, 26, 42, 0.25);
 }
 
 .flowLayer {
@@ -31,30 +25,19 @@
   position: relative;
   padding: 16px 18px 18px;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--c) 4%, #fff);
-  border: 1px solid color-mix(in srgb, var(--c) 22%, #fff);
-  box-shadow: 0 12px 26px -20px color-mix(in srgb, var(--c) 60%, transparent);
+  background: #fff;
+  border: 1px solid #e2e7ee;
+  box-shadow: 0 1px 2px rgba(15, 26, 42, 0.04);
   transition:
     transform 350ms var(--ease),
     box-shadow 350ms var(--ease),
     border-color 350ms var(--ease);
 }
 
-.card::before {
-  content: "";
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  top: -1px;
-  height: 3px;
-  border-radius: 0 0 3px 3px;
-  background: var(--c);
-}
-
 .card[data-active] {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--c) 45%, #fff);
-  box-shadow: 0 20px 36px -20px color-mix(in srgb, var(--c) 75%, transparent);
+  box-shadow: 0 18px 32px -22px rgba(15, 26, 42, 0.35);
 }
 
 .cardHead {
@@ -134,10 +117,8 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid color-mix(in srgb, var(--c) 18%, #fff);
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
 }
 
 .projectName {
@@ -245,7 +226,7 @@
 }
 
 .list .card {
-  background: color-mix(in srgb, var(--c) 4%, #fff);
+  background: #fff;
 }
 
 @media (max-width: 560px) {
@@ -279,7 +260,7 @@
 }
 
 .accItem[data-open] {
-  background: color-mix(in srgb, var(--c) 5%, #fff);
+  background: #fff;
 }
 
 .accHeading {
@@ -319,6 +300,10 @@
   font-size: 15px;
   font-weight: 650;
   line-height: 1.25;
+}
+
+.metaDates {
+  display: block;
 }
 
 .accMeta {

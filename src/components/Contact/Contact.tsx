@@ -1,25 +1,21 @@
-import { Mail, Send } from "lucide-react";
+import { Mail } from "lucide-react";
 import { useRef, useState, type PointerEvent } from "react";
 import { profile } from "../../content/profile";
 import { LinkedinIcon, MailIcon, PhoneIcon } from "../Icons";
-import { Words } from "../Words";
 import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
     <section id="contact" className={`section ${styles.section}`} aria-labelledby="contact-title">
       <div className={`container ${styles.grid}`}>
-        <div data-reveal="">
+        <div>
           <div className="section-title-wrap">
-            <span className="section-icon" aria-hidden="true">
-              <Send className="icon" />
-            </span>
             <h2 id="contact-title" className="section-title">
-              <Words text="Let's talk" />
+              Contact
             </h2>
           </div>
-          <p className={`${styles.lede} words-lede`}>
-            <Words text={`${profile.target} Email me and I'll send my CV with the full details.`} />
+          <p className={styles.lede}>
+            {profile.target} Email me and I'll send my CV with the full details.
           </p>
           <a className={`btn btn-primary ${styles.cta}`} href={profile.cvRequestHref}>
             <Mail className="icon" aria-hidden="true" />
@@ -117,7 +113,6 @@ function BusinessCard() {
       onPointerMove={onMove}
       onPointerLeave={reset}
       onPointerCancel={reset}
-      data-reveal=""
     >
       <div ref={card} className={styles.card}>
         <div className={styles.cardTop}>

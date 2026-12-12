@@ -2,7 +2,6 @@ import { LayoutGrid, Network } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { FlowBoundary } from "../flow/FlowBoundary";
-import { Words } from "../Words";
 import { SkillGrid } from "./SkillGrid";
 import { SkillTabs } from "./SkillTabs";
 import styles from "./SkillMap.module.css";
@@ -48,10 +47,10 @@ export function SkillMap() {
       <div className="container">
         {/* Title and sub-header on the left, the view switch on the right,
             both sitting on one baseline above the board. */}
-        <div className={styles.head} data-reveal="">
+        <div className={styles.head}>
           <div className={styles.headText}>
             <h2 id="skills-title" className="section-title">
-              <Words text="Skills" />
+              Skills
             </h2>
             <p className={styles.sub}>
               Seven areas I work across, from research and analysis to the tools and systems behind them.

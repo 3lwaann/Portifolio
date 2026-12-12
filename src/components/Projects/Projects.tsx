@@ -1,8 +1,7 @@
-import { ChevronRight, FolderGit2 } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { projects, type Project } from "../../content/projects";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
-import { Words } from "../Words";
 import { ProjectCarousel } from "./ProjectCarousel";
 import { ProjectDetails } from "./ProjectDetails";
 import { ProjectSheet } from "./ProjectSheet";
@@ -43,7 +42,7 @@ function ProjectExplorer() {
   };
 
   return (
-    <div className={styles.explorer} data-reveal="">
+    <div className={styles.explorer}>
       <div className={styles.side}>
         <p className={styles.count}>{projects.length} projects</p>
         <div className={styles.tabs} role="tablist" aria-label="Projects" onKeyDown={onKeyDown}>
@@ -107,7 +106,7 @@ function ProjectRows() {
   return (
     <>
       {GROUPS.map(({ g, items }) => (
-        <div key={g} className={styles.rowGroup} data-reveal="">
+        <div key={g} className={styles.rowGroup}>
           <h3 className={styles.rowGroupTitle}>{GROUP_LABEL[g]}</h3>
           <ul className={styles.rows}>
             {items.map((p) => (
@@ -151,17 +150,14 @@ export function Projects() {
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
-        <div className="section-head" data-reveal="">
+        <div className="section-head">
           <div className="section-title-wrap">
-            <span className="section-icon" aria-hidden="true">
-              <FolderGit2 className="icon" />
-            </span>
             <h2 id="projects-title" className="section-title">
-              <Words text="Projects" />
+              Projects
             </h2>
           </div>
-          <p className="section-lede words-lede">
-            <Words text="Apps and analyses I built, turning financial and public data into clear answers." />
+          <p className="section-lede">
+            Apps and analyses I built, turning financial and public data into clear answers.
           </p>
         </div>
 

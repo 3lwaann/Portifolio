@@ -40,10 +40,14 @@ function useCurrentSection(): string | null {
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [past, setPast] = useState(false);
   const current = useCurrentSection();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setPast(window.scrollY > 260);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -51,7 +55,11 @@ export function Header() {
 
   return (
     <>
-      <header className={styles.header} data-scrolled={scrolled || undefined}>
+      <header
+        className={styles.header}
+        data-scrolled={scrolled || undefined}
+        data-past={past || undefined}
+      >
         <span className={styles.progress} aria-hidden="true" />
         <div className={`container ${styles.bar}`}>
           <a href="#top" className={styles.name}>

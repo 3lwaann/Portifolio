@@ -45,7 +45,8 @@ export function RoleAccordion() {
                 <span className={styles.accWho}>
                   <span className={styles.accTitle}>{role.title}</span>
                   <span className={`${styles.accMeta} tnum`}>
-                    {role.short} · {formatDates(role)}
+                    {role.short}
+                    <span className={styles.metaDates}>{formatDates(role)}</span>
                   </span>
                 </span>
                 {role.end === "Present" && <span className={styles.now}>Now</span>}

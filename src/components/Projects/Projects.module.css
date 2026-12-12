@@ -20,6 +20,7 @@
 }
 
 .count {
+  display: none;
   padding: 0 var(--s-3);
   font-size: var(--t-xs);
   font-weight: 600;
@@ -35,9 +36,9 @@
 .group {
   display: block;
   padding: var(--s-5) var(--s-3) var(--s-2);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  color: var(--muted);
+  font-size: var(--t-sm);
+  font-weight: 650;
+  color: var(--ink);
 }
 
 .tab {
@@ -573,9 +574,9 @@
 
 .rowGroupTitle {
   margin-bottom: var(--s-2);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  color: var(--muted);
+  font-size: var(--t-base);
+  font-weight: 650;
+  color: var(--ink);
 }
 
 .rows {

@@ -4,7 +4,6 @@ import "@fontsource-variable/inter/wght.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import { App } from "./App";
-import { startReveal } from "./reveal";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root");
@@ -19,4 +18,3 @@ const app = (
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
 
-requestAnimationFrame(() => startReveal());

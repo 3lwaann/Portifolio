@@ -6,13 +6,12 @@ import styles from "./SkillMap.module.css";
 export function SkillGrid() {
   return (
     <div className={styles.grid}>
-      {skillDomains.map((d, i) => (
+      {skillDomains.map((d) => (
         <section
           key={d.id}
           className={styles.card}
           aria-label={d.label}
-          style={{ "--c": d.color, "--reveal-delay": `${i * 50}ms` } as CSSProperties}
-          data-reveal=""
+          style={{ "--c": d.color } as CSSProperties}
         >
           <div className={styles.cardHead}>
             <h3 className={styles.cardTitle}>{d.label}</h3>

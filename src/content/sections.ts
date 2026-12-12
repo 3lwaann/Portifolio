@@ -21,4 +21,4 @@ export const education: readonly EducationItem[] = [
   },
 ];
 
-export const languages = "Arabic (native) · English (fluent)";
+export const languages = "Arabic (native), English (fluent)";

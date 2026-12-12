@@ -1,4 +1,3 @@
-import { ArrowUp } from "lucide-react";
 import { profile } from "../content/profile";
 import styles from "./Footer.module.css";
 
@@ -14,7 +13,6 @@ export function Footer() {
           </a>
           <a href="#top" className={styles.top}>
             Back to top
-            <ArrowUp className="icon" aria-hidden="true" />
           </a>
         </nav>
       </div>

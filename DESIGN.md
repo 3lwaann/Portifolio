@@ -51,3 +51,17 @@ Every stat shows a figure, a label, and where/when. No count-ups; values are in 
 - Detector findings accepted as intended: "nested-cards" on the diagram frames (nodes on a canvas), and "side-tab" on the Experience card's inset top cap (a colour cap, not a side bar).
 
 - **Phone navigation**: no hamburger. The top bar keeps the name and an "Ask for my CV" pill; a fixed bottom tab bar (Experience, Skills, Report, Education, Projects, Contact, icon + label, 60px, safe-area aware) marks the current section in blue with a short top rule.
+
+## No AI-slop indicators (2026-12-12)
+
+The owner asked for every common "AI design" tell to be gone, and to stay gone:
+- No scroll fade-ins or word-by-word heading reveals; content is simply there.
+- No dots between words (" · "): use commas, "and", or a line break.
+- No arrows or external-link glyphs on buttons and links; no sparkle icons; no hidden section icons.
+- No pills or hint chips above headings; no eyebrows (group labels are plain headings in ink).
+- No tinted/cream card backgrounds and no coloured top or left stripes; role cards are white with a hairline border.
+- No icon tiles in rows, no boxes around single figures (Report figures are plain type on a rule; topics a ruled list).
+- No pulsing or breathing dots/glows, no blurry glow behind content.
+- No made-up stats (every figure is CV-backed), no "quiet" or "real" in copy, no two-word slogan headings ("Contact", not "Let's talk").
+
+Phone landing (≤860px): one dark ink cover: the huge name in white, the title in #9ec0ff, then the bio in a narrow left column beside the cut-out portrait, which stands on a hairline ground line carrying a white "Email me for my CV" button and an icon-only LinkedIn button. The stat rows follow in the same ink. On phones the header bar is ink too, and its name only appears once you scroll past the cover.

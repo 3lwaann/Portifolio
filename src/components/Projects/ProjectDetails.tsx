@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import type { Project } from "../../content/projects";
 import { GithubIcon } from "../Icons";
 import styles from "./Projects.module.css";
@@ -14,7 +13,7 @@ export function ProjectDetails({ p, titleId }: { p: Project; titleId?: string })
           </h3>
           <p className={styles.kind}>
             {p.kind}
-            {p.group === "bootcamp" && <span className={styles.ga}> · General Assembly bootcamp</span>}
+            {p.group === "bootcamp" && <span className={styles.ga}>, General Assembly bootcamp</span>}
           </p>
         </div>
         <div className={styles.links}>
@@ -28,7 +27,6 @@ export function ProjectDetails({ p, titleId }: { p: Project; titleId?: string })
             >
               {l.kind === "code" && <GithubIcon />}
               {l.label}
-              {l.kind === "open" && <ArrowUpRight className="icon" aria-hidden="true" />}
               <span className="visually-hidden"> for {p.name} (opens in a new tab)</span>
             </a>
           ))}

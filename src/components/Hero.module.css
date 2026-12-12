@@ -31,7 +31,9 @@
 .title,
 .bio,
 .actions,
-.focus {
+.title,
+.bio,
+.actions {
   grid-column: 1;
 }
 
@@ -56,34 +58,6 @@
   flex-wrap: wrap;
   gap: var(--s-3);
   margin-top: var(--s-6);
-}
-
-
-.focus {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  margin-top: var(--s-6);
-  padding-top: var(--s-5);
-  border-top: 1px solid var(--line);
-  font-size: var(--t-sm);
-  font-weight: 500;
-}
-
-.focus li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  padding: 7px 14px 7px 11px;
-  border-radius: 999px;
-  background: var(--surface);
-}
-
-.focus :global(.icon) {
-  width: 16px;
-  height: 16px;
-  color: var(--accent);
 }
 
 /* Portrait: spans the whole text block, so its top meets the top of the
@@ -180,10 +154,6 @@
   border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.statIcon {
-  display: none;
-}
-
 .value {
   font-size: clamp(2.75rem, 1rem + 3.6vw, 4.75rem);
   font-weight: 700;
@@ -208,104 +178,67 @@
   color: #a9b5c8;
 }
 
-/* ---------- Tablet and phone ----------
-   The name, huge, on white. Under it a full-bleed blue band: title and
-   buttons on the left, and the cut-out portrait standing on the band's
-   bottom edge at the right, running off the screen edge. The bio follows on
-   white. */
+/* ---------- Tablet and phone: a dark cover ----------
+   The whole first screen is one navy page in the stat band's ink: the name
+   huge in white, the title in light blue, then the bio in a narrow column
+   beside the cut-out portrait, which stands on a hairline "ground". The two
+   buttons sit on that line, and the stat rows carry on below in the same
+   ink, so the cover and the figures read as one piece. */
 @media (max-width: 860px) {
   .hero {
-    padding-block: var(--s-5) var(--s-7);
+    padding-block: var(--s-5) 0;
+    background: var(--ink);
+    color: #fff;
   }
 
   .grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     column-gap: var(--s-3);
-  }
-
-  /* The band, behind rows 2 and 3, bleeding to both screen edges. */
-  .grid::before {
-    content: "";
-    grid-column: 1 / -1;
-    grid-row: 2 / 4;
-    align-self: stretch;
-    margin-inline: calc(-1 * var(--gutter));
-    background: var(--accent);
   }
 
   .name {
     grid-column: 1 / -1;
     grid-row: 1;
     max-width: none;
-    margin-bottom: var(--s-5);
-    font-size: clamp(2.75rem, 18.6vw, 5.5rem);
+    font-size: clamp(3rem, 17.6vw, 5.5rem);
     line-height: 0.9;
-  }
-
-  .title,
-  .actions {
-    position: relative;
-    z-index: 1;
+    color: #fff;
   }
 
   .title {
     grid-column: 1 / -1;
     grid-row: 2;
-    justify-self: start;
-    max-width: 11em;
-    margin-top: 28px;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: #fff;
+    margin-top: var(--s-4);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #9ec0ff;
+  }
+
+  .bio {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: end;
+    margin: var(--s-5) 0 0;
+    padding-bottom: var(--s-4);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: #c8d3e3;
   }
 
   .figure {
     display: contents;
   }
 
-  .actions {
-    grid-column: 1;
-    grid-row: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 22px;
-    margin-bottom: 28px;
-  }
-
-  .actions :global(.btn) {
-    min-height: 50px;
-    padding-inline: 20px;
-    white-space: nowrap;
-  }
-
-  .actions :global(.btn):focus-visible {
-    outline-color: #fff;
-  }
-
-  .actions :global(.btn-primary) {
-    background: var(--ink);
-    color: #fff;
-  }
-
-  /* LinkedIn as an outline button on the band. */
-  .actions :global(.btn-secondary) {
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.6);
-    color: #fff;
-  }
-
-  /* The portrait stands on the band's bottom edge, its right side off screen. */
   .frame {
     position: relative;
     inset: auto;
     grid-column: 2;
-    grid-row: 2 / 4;
+    grid-row: 3;
     align-self: end;
     justify-self: end;
-    margin-right: calc(-1 * var(--gutter));
+    margin: var(--s-5) calc(-1 * var(--gutter)) 0 0;
     border-radius: 0;
     overflow: visible;
     background: none;
@@ -316,20 +249,58 @@
   .frame img {
     width: auto;
     max-width: none;
-    height: clamp(200px, 55vw, 272px);
+    height: clamp(220px, 58vw, 320px);
     object-fit: contain;
     object-position: 100% 100%;
   }
 
-  .bio {
+  /* The ground line the portrait stands on, with the buttons on it. */
+  .actions {
     grid-column: 1 / -1;
     grid-row: 4;
-    margin-top: var(--s-6);
-    font-size: var(--t-base);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-3);
+    margin: 0 calc(-1 * var(--gutter));
+    padding: var(--s-4) var(--gutter) var(--s-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
 
-  .focus {
-    display: none;
+  .actions :global(.btn) {
+    min-height: 52px;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .actions :global(.btn):focus-visible {
+    outline-color: #fff;
+  }
+
+  .actions :global(.btn-primary) {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .actions :global(.btn-secondary) {
+    width: 52px;
+    padding: 0;
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+  }
+
+  /* LinkedIn as an icon button: the word stays for screen readers. */
+  .liText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .band {
+    padding-block: var(--s-2) var(--s-7);
   }
 
   .stats {
@@ -338,13 +309,18 @@
 
   .stat {
     display: grid;
-    grid-template-columns: 8.75rem minmax(0, 1fr);
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: var(--s-3);
     padding: var(--s-4) 0;
   }
 
   .stat + .stat {
     border-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .stat:first-child {
+    padding-top: var(--s-5);
   }
 
   .value {
@@ -355,5 +331,11 @@
   .label {
     margin-top: 0;
     font-size: var(--t-sm);
+  }
+}
+
+@media (max-width: 360px) {
+  .bio {
+    font-size: 0.875rem;
   }
 }

@@ -150,17 +150,17 @@ export const roles: readonly Role[] = [
     startAt: [2026, 11],
     logo: { src: "/images/logos/general-assembly.png", width: 158, height: 160 },
     monogram: "GA",
-    bullets: ["Hands-on data science training, building data analysis skills in Python through real projects."],
+    bullets: ["Hands-on data science training, building data analysis skills in Python through project work."],
     projects: [
       {
         name: "YouTube Trending Videos Analysis",
-        stack: "Python · data cleaning · EDA",
+        stack: "Python, data cleaning, EDA",
         summary:
           "Tested whether upload day and time relate to video performance. Cleaned corrupted text fields and presented the findings in a deck.",
       },
       {
         name: "Digital Medication Tracker",
-        stack: "Python · Streamlit",
+        stack: "Python, Streamlit",
         summary: "Built an app to track personal medication intake and inventory.",
       },
     ],

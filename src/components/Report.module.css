@@ -29,46 +29,33 @@
   font-size: var(--t-sm);
 }
 
-.rolePart {
-  white-space: nowrap;
-}
-
+/* The two figures: plain type on a top rule, no boxes. */
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-3);
+  gap: var(--s-5);
   margin-top: var(--s-6);
 }
 
 .fact {
-  padding: var(--s-4);
-  border-radius: var(--radius);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-
-.fact :global(.icon) {
-  color: var(--accent);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line-strong, #cfd6e0);
 }
 
 .fact dt {
-  margin-top: var(--s-3);
-  font-size: var(--t-xl);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-size: clamp(2.25rem, 1.6rem + 1.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .fact dd {
-  margin-top: var(--s-1);
-  font-size: var(--t-xs);
+  margin-top: var(--s-2);
+  font-size: var(--t-sm);
   color: var(--muted);
   line-height: 1.35;
 }
 
-/* Open content on the section's grey, not a card: the topic tiles are the
-   only boxes here, matching the fact tiles on the left. */
 .body {
   display: grid;
   gap: var(--s-6);
@@ -82,53 +69,25 @@
 }
 
 .draftsTitle {
-  font-size: var(--t-xs);
-  font-weight: 600;
-  color: var(--muted);
-  margin-bottom: var(--s-3);
+  font-size: var(--t-base);
+  font-weight: 650;
+  color: var(--ink);
+  margin-bottom: var(--s-2);
 }
 
+/* The topics: a ruled two-column list, like an index. */
 .drafts {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-3);
+  column-gap: var(--s-6);
 }
 
 .topic {
-  display: flex;
-  align-items: center;
-  gap: var(--s-3);
-  padding: var(--s-3) var(--s-4);
-  border-radius: var(--radius);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  font-weight: 600;
-  font-size: var(--t-sm);
-  transition:
-    transform var(--dur) var(--ease),
-    border-color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
-}
-
-.topicIcon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .topic:hover,
-  .fact:hover {
-    transform: perspective(700px) rotateX(4deg) rotateY(-5deg) translateY(-4px);
-    border-color: rgba(31, 95, 208, 0.35);
-    box-shadow: 0 12px 24px -16px rgba(31, 95, 208, 0.45);
-  }
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--t-base);
+  font-weight: 500;
 }
 
 .cta {
@@ -152,37 +111,6 @@
 }
 
 @media (max-width: 560px) {
-  .facts {
-    grid-template-columns: 1fr;
-  }
-
-  .fact {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
-    align-items: center;
-    column-gap: var(--s-3);
-  }
-
-  .fact dt {
-    margin-top: 0;
-    font-size: var(--t-lg);
-  }
-
-  .fact dd {
-    margin-top: 0;
-  }
-
-  .drafts {
-    grid-template-columns: 1fr;
-  }
-
-  .summary {
-    font-size: var(--t-base);
-  }
-}
-
-/* Phone: two facts side by side, topics as a compact two-column set. */
-@media (max-width: 560px) {
   .grid {
     gap: var(--s-5);
   }
@@ -192,57 +120,18 @@
   }
 
   .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: var(--s-5);
   }
 
-  .fact {
-    display: block;
-    padding: var(--s-3) var(--s-4);
-  }
-
-  /* The figures speak for themselves on a phone; the icons only add height. */
-  .fact :global(.icon) {
-    display: none;
-  }
-
-  .fact dt {
-    margin-top: 0;
-    font-size: 1.75rem;
-  }
-
-  .fact dd {
-    margin-top: 2px;
-  }
-
-  .body {
-    gap: var(--s-5);
+  .summary {
+    font-size: var(--t-base);
   }
 
   .drafts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-2);
+    column-gap: var(--s-4);
   }
 
   .topic {
-    gap: var(--s-2);
-    padding: 10px;
-    font-size: 13.5px;
-    line-height: 1.3;
-  }
-
-  .topicIcon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-  }
-
-  .topicIcon :global(.icon) {
-    width: 16px;
-    height: 16px;
-  }
-
-  .cta :global(.btn) {
-    width: 100%;
+    font-size: var(--t-sm);
   }
 }

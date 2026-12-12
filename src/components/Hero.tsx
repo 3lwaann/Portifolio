@@ -1,10 +1,7 @@
-import { BarChart3, DatabaseZap, FileSearch, Mail, Network } from "lucide-react";
-import type { CSSProperties } from "react";
+import { Mail } from "lucide-react";
 import { highlights, profile } from "../content/profile";
 import { LinkedinIcon } from "./Icons";
 import styles from "./Hero.module.css";
-
-const statIcons = [BarChart3, Network, DatabaseZap];
 
 export function Hero() {
   return (
@@ -25,24 +22,9 @@ export function Hero() {
               </a>
               <a className="btn btn-secondary" href={profile.linkedinHref} target="_blank" rel="noopener noreferrer">
                 <LinkedinIcon />
-                LinkedIn
+                <span className={styles.liText}>LinkedIn</span>
               </a>
             </div>
-
-            <ul className={styles.focus} aria-label="Focus areas">
-              <li>
-                <FileSearch className="icon" aria-hidden="true" />
-                Market and sector research
-              </li>
-              <li>
-                <BarChart3 className="icon" aria-hidden="true" />
-                Data analysis and reporting
-              </li>
-              <li>
-                <Network className="icon" aria-hidden="true" />
-                Project coordination
-              </li>
-            </ul>
           </div>
 
           <figure className={styles.figure}>
@@ -64,24 +46,13 @@ export function Hero() {
 
       <section className={styles.band} aria-label="Highlights">
         <dl className={`container ${styles.stats}`}>
-          {highlights.map((h, i) => {
-            const Icon = statIcons[i] ?? BarChart3;
-            return (
-              <div
-                key={h.label}
-                className={styles.stat}
-                data-reveal=""
-                style={{ "--reveal-delay": `${i * 70}ms` } as CSSProperties}
-              >
-                <span className={styles.statIcon} aria-hidden="true">
-                  <Icon className="icon" />
-                </span>
-                <dt className={`${styles.value} tnum`}>{h.value}</dt>
-                <dd className={styles.label}>{h.label}</dd>
-                <dd className={styles.source}>{h.source}</dd>
-              </div>
-            );
-          })}
+          {highlights.map((h) => (
+            <div key={h.label} className={styles.stat}>
+              <dt className={`${styles.value} tnum`}>{h.value}</dt>
+              <dd className={styles.label}>{h.label}</dd>
+              <dd className={styles.source}>{h.source}</dd>
+            </div>
+          ))}
         </dl>
       </section>
     </>
