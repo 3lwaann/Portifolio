@@ -7,6 +7,10 @@ export type FlowEdgeData = {
   shape?: "curve" | "step";
   active?: boolean;
   dimmed?: boolean;
+  /** Corner radius for "step" links (default 18). */
+  radius?: number;
+  /** Draw a small dot where the link meets each end, like a circuit pad. */
+  terminals?: boolean;
   /** Seconds for the travelling dot to run the length of the link. */
   speed?: number;
 };
@@ -23,13 +27,19 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const color = data?.color ?? "#1f5fd0";
   const [path] =
     data?.shape === "step"
-      ? getSmoothStepPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, borderRadius: 18 })
+      ? getSmoothStepPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, borderRadius: data?.radius ?? 18 })
       : getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, curvature: 0.35 });
 
   return (
     <g className={styles.edge} data-active={data?.active || undefined} data-dimmed={data?.dimmed || undefined} style={{ color }}>
       <path d={path} className={styles.edgeGlow} fill="none" />
       <path id={`p-${id}`} d={path} className={styles.edgeLine} fill="none" />
+      {data?.terminals && (
+        <>
+          <circle cx={sourceX} cy={sourceY} r={2.5} className={styles.edgePin} />
+          <circle cx={targetX} cy={targetY} r={3} className={styles.edgePin} />
+        </>
+      )}
       {data?.active && (
         <circle r={3.5} className={styles.edgeDot}>
           <animateMotion dur={`${data?.speed ?? 3}s`} repeatCount="indefinite" path={path} />

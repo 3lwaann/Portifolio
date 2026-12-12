@@ -134,3 +134,37 @@
     display: none;
   }
 }
+
+/* ---------- Dark circuit canvas (the Skill map): solid glowing traces ---------- */
+.edgePin {
+  fill: currentColor;
+}
+
+.dark .edgeGlow {
+  stroke-width: 6;
+  opacity: 0.16;
+}
+
+.dark .edgeLine {
+  stroke-dasharray: none;
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.dark .edge[data-active] .edgeGlow {
+  stroke-width: 10;
+  opacity: 0.35;
+}
+
+.dark .edge[data-active] .edgeLine {
+  stroke-width: 2.4;
+  opacity: 1;
+}
+
+.dark .edgeDot {
+  stroke: #0a1424;
+}
+
+.dark .edge[data-dimmed] {
+  opacity: 0.35;
+}

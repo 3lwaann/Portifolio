@@ -33,8 +33,14 @@ const CoreContext = createContext<{ active: number; turn: number; advance: () =>
   advance: () => {},
 });
 
-/* Resting bar heights (out of 40): an uneven skyline, so the hub reads as a chart. */
-const REST = [22, 15, 26, 12, 19, 24, 16];
+/* The hub's hexagons (pointy top) and the circuit pins around it. */
+const HEX_OUTER = "66.0,18.0 107.6,42.0 107.6,90.0 66.0,114.0 24.4,90.0 24.4,42.0";
+const HEX_FACE = "66.0,25.0 101.5,45.5 101.5,86.5 66.0,107.0 30.5,86.5 30.5,45.5";
+const HEX_INNER = "66.0,42.0 86.8,54.0 86.8,78.0 66.0,90.0 45.2,78.0 45.2,54.0";
+const HEX_CORE = "66.0,59.0 72.1,62.5 72.1,69.5 66.0,73.0 59.9,69.5 59.9,62.5";
+const PINS: readonly (readonly [number, number, number, number])[] = [
+  [78.9, 17.7, 82.0, 6.1], [101.4, 30.6, 109.8, 22.2], [114.3, 53.1, 125.9, 50.0], [114.3, 78.9, 125.9, 82.0], [101.4, 101.4, 109.8, 109.8], [78.9, 114.3, 82.0, 125.9], [53.1, 114.3, 50.0, 125.9], [30.6, 101.4, 22.2, 109.8], [17.7, 78.9, 6.1, 82.0], [17.7, 53.1, 6.1, 50.0], [30.6, 30.6, 22.2, 22.2], [53.1, 17.7, 50.0, 6.1],
+];
 
 const RX = 470;
 const RY = 215;
@@ -52,14 +58,14 @@ function sides(i: number) {
 }
 
 /**
- * The hub is a small navy chart tile, in the ink of the page's stat band:
- * one bar per area in that area's colour. The lit area's bar rises and the
- * others settle, so the hub always says which area is in the spotlight.
+ * The hub is a glowing hexagon on the circuit board, with pins running out
+ * of it. It glows in the lit area's colour and sends one hexagon pulse out
+ * each time the light moves.
  */
 function CoreNodeView() {
   const { active, turn, advance } = useContext(CoreContext);
   return (
-    <div className={styles.core}>
+    <div className={styles.core} style={{ "--c": skillDomains[active]?.color } as CSSProperties}>
       <Handle id="st" type="source" position={Position.Top} />
       <Handle id="sr" type="source" position={Position.Right} />
       <Handle id="sb" type="source" position={Position.Bottom} />
@@ -72,19 +78,28 @@ function CoreNodeView() {
         onClick={advance}
         tabIndex={-1}
         aria-hidden="true"
-        style={{ "--c": skillDomains[active]?.color } as CSSProperties}
       >
-        <span key={turn} className={styles.echo} />
-        <span className={styles.bars}>
-          {skillDomains.map((d, i) => (
-            <span
-              key={d.id}
-              className={styles.bar}
-              data-lit={i === active || undefined}
-              style={{ "--c": d.color, "--h": i === active ? 40 : REST[i] } as CSSProperties}
-            />
-          ))}
-        </span>
+        <svg viewBox="0 0 132 132" className={styles.hex}>
+          <defs>
+            <linearGradient id="hex-face" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#173158" />
+              <stop offset="1" stopColor="#0b1a31" />
+            </linearGradient>
+          </defs>
+          <g className={styles.pins}>
+            {PINS.map(([x1, y1, x2, y2]) => (
+              <g key={`${x1}-${y1}`}>
+                <line x1={x1} y1={y1} x2={x2} y2={y2} />
+                <circle cx={x2} cy={y2} r={1.8} />
+              </g>
+            ))}
+          </g>
+          <polygon key={turn} className={styles.hexEcho} points={HEX_OUTER} />
+          <polygon className={styles.hexRim} points={HEX_OUTER} />
+          <polygon className={styles.hexFace} points={HEX_FACE} fill="url(#hex-face)" />
+          <polygon className={styles.hexInner} points={HEX_INNER} />
+          <polygon className={styles.hexCore} points={HEX_CORE} />
+        </svg>
       </button>
     </div>
   );
@@ -137,8 +152,9 @@ function layout(): (CoreNode | DomainNode)[] {
 const NODES = layout();
 
 /**
- * Skill map network: a navy chart tile in the middle (click it to move the
- * spotlight), seven colour-marked areas around it, and curved links. The
+ * Skill map network, drawn as a circuit board: a glowing hexagon in the
+ * middle (click it to move the spotlight), seven areas around it, and
+ * right-angled traces in each area's colour. The
  * spotlight also moves on its own; hovering takes over, and the pause button
  * stops all of it. The layout is fixed: no dragging, panning or zooming.
  */
@@ -190,7 +206,9 @@ export default function SkillNetwork() {
           targetHandle: t,
           data: {
             color: d.color,
-            shape: "curve",
+            shape: "step",
+            radius: 8,
+            terminals: true,
             active: d.id === activeId,
             dimmed: Boolean(hovered) && hovered !== d.id,
             speed: 2.2 + (i % 3) * 0.5,
@@ -216,7 +234,7 @@ export default function SkillNetwork() {
   return (
     <CoreContext.Provider value={core}>
       <div
-        className={`${styles.flow} ${flow.canvas}`}
+        className={`${styles.flow} ${flow.canvas} ${flow.dark}`}
         data-paused={paused || undefined}
       >
         <div className={styles.flow} aria-hidden="true">
