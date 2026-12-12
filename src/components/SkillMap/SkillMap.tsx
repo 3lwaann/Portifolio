@@ -1,4 +1,4 @@
-import { LayoutGrid, Network, Sparkles } from "lucide-react";
+import { LayoutGrid, Network } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { FlowBoundary } from "../flow/FlowBoundary";
@@ -46,24 +46,19 @@ export function SkillMap() {
   return (
     <section ref={ref} id="skills" className={`section ${styles.section}`} aria-labelledby="skills-title">
       <div className="container">
-        <div className="section-head" data-reveal="">
-          <div className="section-title-wrap">
-            <span className="section-icon" aria-hidden="true">
-              <Sparkles className="icon" />
-            </span>
+        {/* Title and sub-header on the left, the view switch on the right,
+            both sitting on one baseline above the board. */}
+        <div className={styles.head} data-reveal="">
+          <div className={styles.headText}>
             <h2 id="skills-title" className="section-title">
-              <Words text="Skill map" />
+              <Words text="Skills" />
             </h2>
+            <p className={styles.sub}>
+              Seven areas I work across, from research and analysis to the tools and systems behind them.
+            </p>
           </div>
-          <p className="section-lede words-lede">
-            <Words text="What I bring to a team: research and analysis first, backed by the tools to deliver them." />
-          </p>
-        </div>
-
-        {/* The view switch, lined up with the diagram's right edge. */}
-        {wide && (
-          <div className="section-bar section-bar-end">
-            <div className={styles.switch} role="group" aria-label="Skill map view">
+          {wide && (
+            <div className={styles.switch} role="group" aria-label="Skills view">
               <button type="button" aria-pressed={view === "network"} onClick={() => setChosen("network")}>
                 <Network className="icon" aria-hidden="true" />
                 Network
@@ -73,8 +68,8 @@ export function SkillMap() {
                 Grid
               </button>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
         {view === "network" ? (
           <div className={styles.stage}>

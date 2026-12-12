@@ -5,6 +5,7 @@ import {
   useNodesState,
   type Node,
   type NodeProps,
+  type ReactFlowInstance,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { Pause, Play } from "lucide-react";
@@ -13,6 +14,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
 } from "react";
@@ -167,6 +169,21 @@ export default function SkillNetwork() {
   const [paused, setPaused] = useState(false);
   const still = paused || reduceMotion;
 
+  // Fit the whole map to the board, and again whenever the board changes
+  // size (a window resize, or the board settling after it scrolls in), so
+  // the map never sits shrunk in the middle of a big empty board.
+  const board = useRef<HTMLDivElement>(null);
+  const instance = useRef<ReactFlowInstance<CoreNode | DomainNode, FlowEdgeType> | null>(null);
+  useEffect(() => {
+    const el = board.current;
+    if (!el || !("ResizeObserver" in window)) return;
+    const ro = new ResizeObserver(() => {
+      void instance.current?.fitView({ padding: "36px" });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   // The spotlight wanders on its own unless someone is hovering an area.
   useEffect(() => {
     if (hovered || still) return;
@@ -237,7 +254,7 @@ export default function SkillNetwork() {
         className={`${styles.flow} ${flow.canvas} ${flow.dark}`}
         data-paused={paused || undefined}
       >
-        <div className={styles.flow} aria-hidden="true">
+        <div ref={board} className={styles.flow} aria-hidden="true">
           <ReactFlow
             nodes={viewNodes}
             edges={edges}
@@ -246,6 +263,9 @@ export default function SkillNetwork() {
             onNodesChange={onNodesChange as never}
             onNodeMouseEnter={(_, n) => n.type === "domain" && setHovered(n.id)}
             onNodeMouseLeave={() => setHovered(null)}
+            onInit={(rf) => {
+              instance.current = rf;
+            }}
             nodeOrigin={[0.5, 0.5]}
             fitView
             fitViewOptions={{ padding: "36px" }}
