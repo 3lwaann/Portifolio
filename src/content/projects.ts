@@ -62,12 +62,13 @@ export const projects: readonly Project[] = [
     name: "JobTrak",
     kind: "Job search tracker",
     summary:
-      "Tracks every job application in one place, shows how many applications it takes to land an interview, and checks a resume against each job before you apply.",
+      "Tracks every job application in one place and shows how many applications it takes to land an interview. Before you apply, it checks how well you fit the job, points out what's weak and gives you a tailored resume to download.",
     tags: ["Next.js", "Application tracking", "Resume matching"],
     links: [{ label: "Open the app", href: "https://jobtrak.space/", kind: "open" }],
     shots: [
-      { src: "/images/projects/jobtrak.webp", label: "Sign in" },
-      { src: "/images/projects/jobtrak-features.webp", label: "What it tracks" },
+      { src: "/images/projects/jobtrak-home.webp", label: "The search at a glance" },
+      { src: "/images/projects/jobtrak-tracker.webp", label: "Every application in one list" },
+      { src: "/images/projects/jobtrak-analyze.webp", label: "Fit check and tailored resume" },
     ],
   },
   {
