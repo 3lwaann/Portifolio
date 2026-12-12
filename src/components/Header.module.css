@@ -148,26 +148,69 @@
     height: 16px;
   }
 
+  /* A floating frosted-glass capsule above the bottom edge. */
   .tabbar {
     display: block;
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
     z-index: 90;
-    padding-bottom: env(safe-area-inset-bottom);
-    background: rgba(255, 255, 255, 0.92);
-    -webkit-backdrop-filter: saturate(1.6) blur(14px);
-    backdrop-filter: saturate(1.6) blur(14px);
-    border-top: 1px solid var(--line);
+    max-width: 440px;
+    margin-inline: auto;
+    padding: 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.7);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    box-shadow:
+      0 0 0 1px rgba(15, 26, 42, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 14px 34px -14px rgba(15, 26, 42, 0.4);
+  }
+
+  .track {
+    position: relative;
   }
 
   .tabbar ul {
+    position: relative;
     list-style: none;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     margin: 0;
-    padding: 0 4px;
+    padding: 0;
+  }
+
+  /* The highlight behind the current tab. Its two edges move on their own
+     springy timings, the leading edge first, so it stretches towards the new
+     tab and then snaps round it. */
+  .glide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--i) * 100% / 6);
+    right: calc((5 - var(--i)) * 100% / 6);
+    border-radius: 999px;
+    background: rgba(31, 95, 208, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(31, 95, 208, 0.1);
+    opacity: 0;
+    transition:
+      left 420ms cubic-bezier(0.34, 1.4, 0.64, 1) 70ms,
+      right 320ms cubic-bezier(0.34, 1.4, 0.64, 1),
+      opacity 200ms var(--ease);
+  }
+
+  .glide[data-dir="l"] {
+    transition:
+      left 320ms cubic-bezier(0.34, 1.4, 0.64, 1),
+      right 420ms cubic-bezier(0.34, 1.4, 0.64, 1) 70ms,
+      opacity 200ms var(--ease);
+  }
+
+  .glide[data-on] {
+    opacity: 1;
   }
 
   .tabbar a {
@@ -176,61 +219,60 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    min-height: 60px;
-    color: var(--muted);
-    font-size: 11px;
+    gap: 3px;
+    min-height: 54px;
+    border-radius: 999px;
+    color: #4a5566;
+    font-size: 10.5px;
     font-weight: 600;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
-    transition: color var(--dur) var(--ease);
+    transition:
+      color var(--dur) var(--ease),
+      transform 160ms var(--ease);
+  }
+
+  .tabbar a:active {
+    transform: scale(0.9);
   }
 
   .tabbar :global(.icon) {
-    width: 22px;
-    height: 22px;
-    transition: transform var(--dur) var(--ease);
-  }
-
-  .tabbar a:active :global(.icon) {
-    transform: scale(0.88);
+    width: 21px;
+    height: 21px;
   }
 
   .tabbar a[aria-current] {
     color: var(--accent);
   }
 
-  /* A short bar on the top edge marks the section you are in. */
-  .tabbar a::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    width: 28px;
-    height: 3px;
-    margin-left: -14px;
-    border-radius: 0 0 3px 3px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transition: transform var(--dur) var(--ease);
-  }
-
-  .tabbar a[aria-current]::before {
-    transform: scaleX(1);
-  }
-
   /* Room at the bottom of the page, so the bar never covers the footer. */
   :global(body) {
-    padding-bottom: calc(61px + env(safe-area-inset-bottom));
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+/* The narrowest phones: icons only (the names stay for screen readers). */
+@media (max-width: 359px) {
+  .tabLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tabbar a {
+    min-height: 46px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tabbar a,
-  .tabbar :global(.icon),
-  .tabbar a::before {
+  .glide,
+  .glide[data-dir="l"] {
     transition: none;
   }
 }
