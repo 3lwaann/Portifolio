@@ -135,36 +135,102 @@
   }
 }
 
-/* ---------- Dark circuit canvas (the Skill map): solid glowing traces ---------- */
+/* ---------- Dark circuit canvas (the Skill map): glowing traces ---------- */
 .edgePin {
   fill: currentColor;
 }
 
+/* The pad where a trace meets a card: a ring, like a via on a board. */
+.edgeVia {
+  fill: #0a1424;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.edgeCase {
+  stroke: #0a1424;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
 .dark .edgeGlow {
-  stroke-width: 6;
-  opacity: 0.16;
+  stroke-width: 9;
+  opacity: 0.14;
 }
 
 .dark .edgeLine {
   stroke-dasharray: none;
-  stroke-width: 1.5;
-  opacity: 0.6;
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+
+/* Light packets running out from the hub along every trace. */
+.edgePacket {
+  stroke: color-mix(in srgb, currentColor 45%, #fff);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 7 93;
+  opacity: 0.75;
+  animation: packet 3.2s linear infinite;
+}
+
+.edge[data-active] .edgePacket {
+  stroke-width: 2.8;
+  stroke-dasharray: 9 41;
+  opacity: 1;
+  animation-duration: 1.6s;
+}
+
+@keyframes packet {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.canvas[data-paused] .edgePacket {
+  animation-play-state: paused;
 }
 
 .dark .edge[data-active] .edgeGlow {
-  stroke-width: 10;
-  opacity: 0.35;
+  stroke-width: 14;
+  opacity: 0.3;
 }
 
 .dark .edge[data-active] .edgeLine {
-  stroke-width: 2.4;
+  stroke-width: 2.2;
   opacity: 1;
 }
 
-.dark .edgeDot {
-  stroke: #0a1424;
+.dark .edge[data-dimmed] {
+  opacity: 0.3;
 }
 
-.dark .edge[data-dimmed] {
-  opacity: 0.35;
+/* Controls on the dark board: dark glass, not a white pill. */
+.dark .control {
+  border-color: rgba(160, 190, 235, 0.18);
+  background: rgba(16, 32, 56, 0.85);
+  color: #d5e0ef;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.6);
+}
+
+@media (hover: hover) {
+  .dark .control:hover {
+    background: rgba(30, 56, 96, 0.95);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edgePacket {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Solid traces have no dashes to flow; the packets carry the motion. */
+.dark .edge[data-active] .edgeLine {
+  animation: none;
 }

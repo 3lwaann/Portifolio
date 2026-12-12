@@ -8,7 +8,7 @@ import {
   type ReactFlowInstance,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { Pause, Play } from "lucide-react";
+import { Move, Pause, Play, RotateCcw } from "lucide-react";
 import {
   createContext,
   useContext,
@@ -49,15 +49,26 @@ const RY = 215;
 const angleOf = (i: number) =>
   -Math.PI / 2 + (i * 2 * Math.PI) / skillDomains.length;
 
-/** Which side of the core a link leaves from, and which side of the card it enters. */
-function sides(i: number) {
-  const a = angleOf(i);
-  const cx = Math.cos(a);
-  const cy = Math.sin(a);
-  if (Math.abs(cx) > 0.55)
+/**
+ * Which side of the core a link leaves from, and which side of the card it
+ * enters, worked out from where the card is now, so a link re-routes as a
+ * card is dragged around. Offsets are scaled by the layout's radii, so the
+ * starting layout routes exactly as designed.
+ */
+function sides(dx: number, dy: number) {
+  const cx = dx / RX;
+  const cy = dy / RY;
+  const len = Math.hypot(cx, cy) || 1;
+  if (Math.abs(cx / len) > 0.55)
     return cx > 0 ? { s: "sr", t: "tl" } : { s: "sl", t: "tr" };
   return cy < 0 ? { s: "st", t: "tb" } : { s: "sb", t: "tt" };
 }
+
+/* Cards can be dragged anywhere inside this box (centre positions). */
+const EXTENT: [[number, number], [number, number]] = [
+  [-RX - 120, -RY - 90],
+  [RX + 120, RY + 90],
+];
 
 /**
  * The hub is a glowing hexagon on the circuit board, with pins running out
@@ -96,6 +107,7 @@ function CoreNodeView() {
               </g>
             ))}
           </g>
+          <circle className={styles.hexOrbit} cx={66} cy={66} r={58} />
           <polygon key={turn} className={styles.hexEcho} points={HEX_OUTER} />
           <polygon className={styles.hexRim} points={HEX_OUTER} />
           <polygon className={styles.hexFace} points={HEX_FACE} fill="url(#hex-face)" />
@@ -158,11 +170,17 @@ const NODES = layout();
  * middle (click it to move the spotlight), seven areas around it, and
  * right-angled traces in each area's colour. The
  * spotlight also moves on its own; hovering takes over, and the pause button
- * stops all of it. The layout is fixed: no dragging, panning or zooming.
+ * stops all of it. Cards can be dragged (links re-route to follow) and put
+ * back with Reset layout; the board itself never pans or zooms.
  */
 export default function SkillNetwork() {
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const [nodes, , onNodesChange] = useNodesState(NODES);
+  const [nodes, setNodes, onNodesChange] = useNodesState(NODES);
+  const [dragging, setDragging] = useState<string | null>(null);
+  const moved = nodes.some((n, i) => {
+    const o = NODES[i];
+    return !o || n.position.x !== o.position.x || n.position.y !== o.position.y;
+  });
   const [hovered, setHovered] = useState<string | null>(null);
   const [spot, setSpot] = useState(0);
   const [pulse, setPulse] = useState(0);
@@ -194,7 +212,8 @@ export default function SkillNetwork() {
     return () => window.clearInterval(t);
   }, [hovered, pulse, still]);
 
-  const activeId = hovered ?? skillDomains[spot]?.id ?? null;
+  // A card being dragged is the one in the spotlight.
+  const activeId = dragging ?? hovered ?? skillDomains[spot]?.id ?? null;
 
   // Count each move of the light, so the hub's pulse replays on each one.
   const [turn, setTurn] = useState({ id: activeId, n: 0 });
@@ -213,7 +232,8 @@ export default function SkillNetwork() {
   const edges: FlowEdgeType[] = useMemo(
     () =>
       skillDomains.map((d, i) => {
-        const { s, t } = sides(i);
+        const at = nodes.find((n) => n.id === d.id)?.position ?? { x: 0, y: 0 };
+        const { s, t } = sides(at.x, at.y);
         return {
           id: `s-${d.id}`,
           type: "flow",
@@ -226,13 +246,15 @@ export default function SkillNetwork() {
             shape: "step",
             radius: 8,
             terminals: true,
+            packets: true,
             active: d.id === activeId,
-            dimmed: Boolean(hovered) && hovered !== d.id,
+            dimmed: Boolean(dragging ?? hovered) && (dragging ?? hovered) !== d.id,
             speed: 2.2 + (i % 3) * 0.5,
+            delay: i * 0.45,
           },
         };
       }),
-    [activeId, hovered],
+    [activeId, hovered, dragging, nodes],
   );
 
   const core = useMemo(
@@ -263,6 +285,8 @@ export default function SkillNetwork() {
             onNodesChange={onNodesChange as never}
             onNodeMouseEnter={(_, n) => n.type === "domain" && setHovered(n.id)}
             onNodeMouseLeave={() => setHovered(null)}
+            onNodeDragStart={(_, n) => n.type === "domain" && setDragging(n.id)}
+            onNodeDragStop={() => setDragging(null)}
             onInit={(rf) => {
               instance.current = rf;
             }}
@@ -271,7 +295,8 @@ export default function SkillNetwork() {
             fitViewOptions={{ padding: "36px" }}
             minZoom={0.5}
             maxZoom={1.5}
-            nodesDraggable={false}
+            nodesDraggable
+            nodeExtent={EXTENT}
             nodesConnectable={false}
             nodesFocusable={false}
             edgesFocusable={false}
@@ -295,21 +320,43 @@ export default function SkillNetwork() {
           ))}
         </ul>
 
-        {!reduceMotion && (
-          <button
-            type="button"
-            className={flow.control}
-            aria-pressed={paused}
-            onClick={() => setPaused((p) => !p)}
-          >
-            {paused ? (
-              <Play className="icon" aria-hidden="true" />
-            ) : (
-              <Pause className="icon" aria-hidden="true" />
-            )}
-            {paused ? "Play motion" : "Pause motion"}
-          </button>
-        )}
+        <div className={styles.controls}>
+          {moved ? (
+            <button
+              type="button"
+              className={`${flow.control} ${styles.controlBtn}`}
+              onClick={() => {
+                setNodes(NODES);
+                window.requestAnimationFrame(() => {
+                  void instance.current?.fitView({ padding: "36px", duration: 400 });
+                });
+              }}
+            >
+              <RotateCcw className="icon" aria-hidden="true" />
+              Reset layout
+            </button>
+          ) : (
+            <p className={styles.dragHint} aria-hidden="true">
+              <Move className="icon" />
+              Drag the cards to move them
+            </p>
+          )}
+          {!reduceMotion && (
+            <button
+              type="button"
+              className={`${flow.control} ${styles.controlBtn}`}
+              aria-pressed={paused}
+              onClick={() => setPaused((p) => !p)}
+            >
+              {paused ? (
+                <Play className="icon" aria-hidden="true" />
+              ) : (
+                <Pause className="icon" aria-hidden="true" />
+              )}
+              {paused ? "Play motion" : "Pause motion"}
+            </button>
+          )}
+        </div>
       </div>
     </CoreContext.Provider>
   );

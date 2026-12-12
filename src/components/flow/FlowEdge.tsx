@@ -13,6 +13,11 @@ export type FlowEdgeData = {
   terminals?: boolean;
   /** Seconds for the travelling dot to run the length of the link. */
   speed?: number;
+  /** Circuit style: a dark channel round the line and light packets running
+   *  out along every link (faster and doubled on the active one). */
+  packets?: boolean;
+  /** Seconds to offset this link's packets, so links don't pulse in step. */
+  delay?: number;
 };
 
 export type FlowEdgeType = Edge<FlowEdgeData, "flow">;
@@ -33,14 +38,24 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   return (
     <g className={styles.edge} data-active={data?.active || undefined} data-dimmed={data?.dimmed || undefined} style={{ color }}>
       <path d={path} className={styles.edgeGlow} fill="none" />
+      {data?.packets && <path d={path} className={styles.edgeCase} fill="none" />}
       <path id={`p-${id}`} d={path} className={styles.edgeLine} fill="none" />
+      {data?.packets && (
+        <path
+          d={path}
+          pathLength={100}
+          className={styles.edgePacket}
+          fill="none"
+          style={{ animationDelay: `${-(data.delay ?? 0)}s` }}
+        />
+      )}
       {data?.terminals && (
         <>
           <circle cx={sourceX} cy={sourceY} r={2.5} className={styles.edgePin} />
-          <circle cx={targetX} cy={targetY} r={3} className={styles.edgePin} />
+          <circle cx={targetX} cy={targetY} r={3.5} className={styles.edgeVia} />
         </>
       )}
-      {data?.active && (
+      {data?.active && !data.packets && (
         <circle r={3.5} className={styles.edgeDot}>
           <animateMotion dur={`${data?.speed ?? 3}s`} repeatCount="indefinite" path={path} />
         </circle>
