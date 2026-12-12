@@ -43,7 +43,7 @@ export function Hero() {
         </div>
       </section>
 
-      <section className={styles.band} aria-label="Highlights">
+      <section className={styles.band} aria-label="Highlights" data-surface="dark">
         <dl className={`container ${styles.stats}`}>
           {highlights.map((h) => (
             <div key={h.label} className={styles.stat}>

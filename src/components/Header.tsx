@@ -1,16 +1,11 @@
-import { Briefcase, FileText, FolderGit2, GraduationCap, Mail, Network } from "lucide-react";
-import { useEffect, useState, type CSSProperties } from "react";
+import { Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+import { sections } from "../content/nav";
 import { profile } from "../content/profile";
+import { TabBar } from "./TabBar/TabBar";
 import styles from "./Header.module.css";
 
-const links = [
-  { id: "experience", label: "Experience", Icon: Briefcase },
-  { id: "skills", label: "Skills", Icon: Network },
-  { id: "report", label: "Report", Icon: FileText },
-  { id: "education", label: "Education", Icon: GraduationCap },
-  { id: "projects", label: "Projects", Icon: FolderGit2 },
-  { id: "contact", label: "Contact", Icon: Mail },
-] as const;
+const links = sections;
 
 /** Which section is under the header, for aria-current in the nav. */
 function useCurrentSection(): string | null {
@@ -46,28 +41,6 @@ function useCurrentSection(): string | null {
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const current = useCurrentSection();
-
-  // A tapped tab holds the highlight while the page scrolls to it, so the
-  // highlight goes straight there instead of passing every section between.
-  const [pinned, setPinned] = useState<string | null>(null);
-  useEffect(() => {
-    if (!pinned) return;
-    const release = () => setPinned(null);
-    const t = window.setTimeout(release, 1200);
-    window.addEventListener("scrollend", release, { once: true });
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener("scrollend", release);
-    };
-  }, [pinned]);
-  const shown = pinned ?? current;
-  const index = links.findIndex((l) => l.id === shown);
-
-  // Where the highlight sits, and which way it last moved: the leading edge
-  // goes first and the trailing edge follows, so it stretches, then snaps.
-  const [glide, setGlide] = useState({ at: Math.max(0, index), dir: "r", on: index >= 0 });
-  if (index >= 0 && index !== glide.at) setGlide({ at: index, dir: index > glide.at ? "r" : "l", on: true });
-  else if (index >= 0 !== glide.on) setGlide({ ...glide, on: index >= 0 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -107,31 +80,7 @@ export function Header() {
 
       {/* Outside <header>: its backdrop-filter would otherwise become the
           containing block for this fixed bar. */}
-      <nav aria-label="Sections" className={styles.tabbar}>
-        <div className={styles.track}>
-          <span
-            className={styles.glide}
-            aria-hidden="true"
-            data-dir={glide.dir}
-            data-on={glide.on || undefined}
-            style={{ "--i": glide.at } as CSSProperties}
-          />
-          <ul>
-            {links.map(({ id, label, Icon }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  aria-current={shown === id ? "true" : undefined}
-                  onClick={() => setPinned(id)}
-                >
-                  <Icon className="icon" aria-hidden="true" />
-                  <span className={styles.tabLabel}>{label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
+      <TabBar current={current} />
     </>
   );
 }

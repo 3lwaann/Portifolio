@@ -1,0 +1,306 @@
+/* The phone section bar, in the manner of Liquid Glass (see TabBar.tsx). */
+
+/* The angle of the light along the glass's rim; it turns as the page scrolls. */
+@property --spec {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 120deg;
+}
+
+.bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .bar {
+    --spring: cubic-bezier(0.3, 1.45, 0.55, 1);
+    display: block;
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 90;
+    max-width: 440px;
+    margin-inline: auto;
+    padding: 4px;
+    border-radius: 999px;
+    isolation: isolate;
+    /* Clear glass: a light tint over a strong blur that lifts the colours
+       behind it, so the page shows through instead of a grey slab. */
+    background: rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(14px) saturate(210%) brightness(1.06);
+    backdrop-filter: blur(14px) saturate(210%) brightness(1.06);
+    box-shadow:
+      0 14px 34px -12px rgba(15, 26, 42, 0.32),
+      0 3px 10px -4px rgba(15, 26, 42, 0.16);
+    transition:
+      background-color 450ms ease,
+      box-shadow 450ms ease;
+  }
+
+  /* The rim: a 1px edge lit from one side, brightest where the light hits. */
+  .bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      var(--spec),
+      rgba(255, 255, 255, 0.95),
+      rgba(255, 255, 255, 0.3) 28%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.3) 72%,
+      rgba(255, 255, 255, 0.9)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* Light inside the glass: brighter along the top, a touch of shade at the
+     bottom, as in a thick lens. */
+  .bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 42%, rgba(15, 26, 42, 0.035));
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.9),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.35);
+  }
+
+  /* Over dark sections: dark glass with light labels. */
+  .bar[data-tone="dark"] {
+    background: rgba(34, 48, 74, 0.36);
+    box-shadow:
+      0 14px 34px -12px rgba(0, 0, 0, 0.55),
+      0 3px 10px -4px rgba(0, 0, 0, 0.3);
+  }
+
+  .bar[data-tone="dark"]::after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 45%);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.35),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .track {
+    position: relative;
+    z-index: 1;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .list {
+    position: relative;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    border-radius: 999px;
+    color: #354153;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 300ms ease;
+  }
+
+  .item :global(.icon) {
+    width: 22px;
+    height: 22px;
+    transition: transform 420ms var(--spring);
+  }
+
+  .item[aria-current] {
+    color: var(--accent);
+  }
+
+  /* While dragging, the tab under the bead swells, as if seen through it. */
+  .item[data-near] :global(.icon) {
+    transform: translateY(-1px) scale(1.24);
+  }
+
+  .item:active :global(.icon) {
+    transform: scale(0.88);
+  }
+
+  .bar[data-tone="dark"] .item {
+    color: #e2e9f3;
+  }
+
+  .bar[data-tone="dark"] .item[aria-current] {
+    color: #a9c8ff;
+  }
+
+  /* ---------- The bead ---------- */
+  .bead {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--i) * 100% / 6);
+    right: calc((5 - var(--i)) * 100% / 6);
+    opacity: 0;
+    transition:
+      left 480ms var(--spring) 60ms,
+      right 360ms var(--spring),
+      opacity 250ms ease,
+      transform 380ms var(--spring);
+  }
+
+  .bead[data-dir="l"] {
+    transition:
+      left 360ms var(--spring),
+      right 480ms var(--spring) 60ms,
+      opacity 250ms ease,
+      transform 380ms var(--spring);
+  }
+
+  .bead[data-on] {
+    opacity: 1;
+  }
+
+  /* Under a finger it follows the finger directly, one tab wide. */
+  .bead[data-dragging] {
+    left: clamp(0px, calc(var(--x) * 1px - 100% / 12), calc(100% * 5 / 6));
+    right: clamp(0px, calc(100% - var(--x) * 1px - 100% / 12), calc(100% * 5 / 6));
+    transition:
+      opacity 250ms ease,
+      transform 380ms var(--spring);
+  }
+
+  /* Pressed: the bead lifts off the bar, a little larger than its slot. */
+  .bead[data-pressed] {
+    transform: scale(1.12, 1.18);
+  }
+
+  .lens {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(232, 239, 250, 0.62));
+    box-shadow:
+      inset 0 1px 1px #fff,
+      inset 0 -1px 2px rgba(15, 26, 42, 0.07),
+      0 0 0 0.5px rgba(15, 26, 42, 0.1),
+      0 4px 12px -4px rgba(15, 26, 42, 0.28);
+    transition:
+      background 300ms ease,
+      box-shadow 300ms ease;
+    /* Thinner while it flies, then a wobble as it lands. */
+    animation: jelly 720ms ease-out both;
+  }
+
+  .bead[data-pressed] .lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(232, 239, 250, 0.28));
+    box-shadow:
+      inset 0 1px 1px #fff,
+      inset 0 -1px 2px rgba(15, 26, 42, 0.06),
+      0 0 0 0.5px rgba(15, 26, 42, 0.12),
+      0 10px 24px -8px rgba(15, 26, 42, 0.38);
+  }
+
+  .bar[data-tone="dark"] .lens {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.12));
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+      0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  }
+
+  @keyframes jelly {
+    0% {
+      transform: scale(1, 0.86);
+    }
+    45% {
+      transform: scale(1.05, 1.06);
+    }
+    70% {
+      transform: scale(0.98, 0.98);
+    }
+    100% {
+      transform: scale(1, 1);
+    }
+  }
+
+  /* Room at the bottom of the page, so the bar never covers the footer. */
+  :global(body) {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+/* The rim light turns as the page scrolls, where browsers can do that. */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 760px) {
+    .bar::before {
+      animation: spec linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes spec {
+  from {
+    --spec: 100deg;
+  }
+  to {
+    --spec: 460deg;
+  }
+}
+
+/* The narrowest phones: icons only (the names stay for screen readers). */
+@media (max-width: 359px) {
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .item {
+    min-height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bead,
+  .bead[data-dir="l"],
+  .bead[data-dragging],
+  .item,
+  .item :global(.icon),
+  .lens {
+    transition: none;
+  }
+
+  .lens,
+  .bar::before {
+    animation: none;
+  }
+
+  .bead[data-pressed] {
+    transform: none;
+  }
+}
