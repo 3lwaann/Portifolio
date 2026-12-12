@@ -44,16 +44,16 @@ export const projects: readonly Project[] = [
     name: "Gold Research Observatory",
     kind: "Gold market dashboard",
     summary:
-      "Live gold prices in USD and BHD, melt value by karat and U.S. macro indicators from FRED on one page, with gold news and a comparison chart that measures correlation. Every panel names its data source.",
+      "A live dashboard in five tabs: today's gold price in USD or BHD with 24K to 18K prices and history, a My gold tracker that shows the profit or loss on each purchase, U.S. macro indicators from FRED with a correlation chart, and gold news. Every panel names its data source.",
     tags: ["Next.js", "TypeScript", "FRED data", "Recharts"],
     links: [
       { label: "Open the app", href: "https://gold-ashen-ten.vercel.app/", kind: "open" },
       { label: "Code", href: "https://github.com/3lwaann/Gold", kind: "code" },
     ],
     shots: [
-      { src: "/images/projects/gold.webp", label: "Price and melt value" },
-      { src: "/images/projects/gold-macro.webp", label: "Macro indicators and news" },
-      { src: "/images/projects/gold-correlation.webp", label: "Gold against the real yield" },
+      { src: "/images/projects/gold-overview.webp", label: "Price today and history" },
+      { src: "/images/projects/gold-markets.webp", label: "Macro indicators and correlation" },
+      { src: "/images/projects/gold-news.webp", label: "Gold news by topic" },
     ],
   },
   {
