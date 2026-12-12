@@ -1,9 +1,9 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { skillDomains } from "../../content/skills";
 import styles from "./SkillMap.module.css";
 
 /**
- * Phones: the seven areas as pill buttons (the chosen one solid blue), its skills shown
+ * Phones: the seven areas as pill buttons (the chosen one solid in its colour), its skills shown
  * underneath at a time. Every panel shares one cell, so the box keeps the
  * height of the fullest area and nothing below jumps when you switch.
  */
@@ -49,6 +49,7 @@ export function SkillTabs() {
             aria-controls={`skill-panel-${d.id}`}
             tabIndex={i === active ? 0 : -1}
             className={styles.tab}
+            style={{ "--c": d.color } as CSSProperties}
             onClick={() => select(i)}
           >
             <span className={styles.pad} aria-hidden="true" />
@@ -65,6 +66,7 @@ export function SkillTabs() {
             role="tabpanel"
             aria-labelledby={`skill-tab-${d.id}`}
             className={styles.tabPanel}
+            style={{ "--c": d.color } as CSSProperties}
             data-active={i === active || undefined}
             inert={i !== active}
           >

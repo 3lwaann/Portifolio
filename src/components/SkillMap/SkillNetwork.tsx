@@ -12,9 +12,9 @@ import {
   createContext,
   useContext,
   useEffect,
-  useId,
   useMemo,
   useState,
+  type CSSProperties,
 } from "react";
 import { skillDomains, type SkillDomain } from "../../content/skills";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
@@ -25,16 +25,16 @@ import styles from "./SkillMap.module.css";
 type CoreNode = Node<Record<string, never>, "core">;
 type DomainNode = Node<{ domain: SkillDomain; active: boolean }, "domain">;
 
-/** Colour means state here: the lit area and its link are blue, the rest neutral. */
-const LIT = "#1f5fd0";
-const UNLIT = "#a3afc0";
-
-/** What the core node (rendered by React Flow) needs: how many times the
- *  light has moved (each move replays the chip's sheen), and a way to move it on. */
-const CoreContext = createContext<{ turn: number; advance: () => void }>({
+/** What the core node needs: which area is lit, a count of moves (each
+ *  replays the hub's pulse), and a way to move the light on. */
+const CoreContext = createContext<{ active: number; turn: number; advance: () => void }>({
+  active: 0,
   turn: 0,
   advance: () => {},
 });
+
+/* Resting bar heights (out of 40): an uneven skyline, so the hub reads as a chart. */
+const REST = [22, 15, 26, 12, 19, 24, 16];
 
 const RX = 470;
 const RY = 215;
@@ -51,21 +51,13 @@ function sides(i: number) {
   return cy < 0 ? { s: "st", t: "tb" } : { s: "sb", t: "tt" };
 }
 
-/* The contact pads of a card chip: three columns, the outer two split into
-   three pads each, the middle one holding the centre pad. */
-const CHIP_LINES = "M40 2V90M80 2V90M2 32H40M2 60H40M80 32H118M80 60H118M60 2V24M60 68V90";
-
 /**
- * The hub is a payment card's chip in brushed champagne gold, the one warm
- * object on the map. Each time the light moves, a sheen crosses the chip
- * and one blue outline pulses out from it, as if it had just been read.
+ * The hub is a small navy chart tile, in the ink of the page's stat band:
+ * one bar per area in that area's colour. The lit area's bar rises and the
+ * others settle, so the hub always says which area is in the spotlight.
  */
 function CoreNodeView() {
-  const { turn, advance } = useContext(CoreContext);
-  const uid = useId().replace(/:/g, "");
-  const metal = `chip-metal-${uid}`;
-  const shine = `chip-shine-${uid}`;
-  const clip = `chip-clip-${uid}`;
+  const { active, turn, advance } = useContext(CoreContext);
   return (
     <div className={styles.core}>
       <Handle id="st" type="source" position={Position.Top} />
@@ -80,39 +72,19 @@ function CoreNodeView() {
         onClick={advance}
         tabIndex={-1}
         aria-hidden="true"
+        style={{ "--c": skillDomains[active]?.color } as CSSProperties}
       >
         <span key={turn} className={styles.echo} />
-        <svg viewBox="0 0 120 92" className={styles.chip}>
-          <defs>
-            <linearGradient id={metal} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#f7ead0" />
-              <stop offset="0.35" stopColor="#dcbd84" />
-              <stop offset="0.6" stopColor="#f0dcae" />
-              <stop offset="1" stopColor="#b8925a" />
-            </linearGradient>
-            <linearGradient id={shine} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#fff" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#fff" stopOpacity="0.75" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-            <clipPath id={clip}>
-              <rect x="2" y="2" width="116" height="88" rx="16" />
-            </clipPath>
-          </defs>
-          <rect className={styles.plate} x="2" y="2" width="116" height="88" rx="16" fill={`url(#${metal})`} />
-          <g clipPath={`url(#${clip})`}>
-            {/* Each engraved line is a dark cut with a lit edge just under it. */}
-            <g className={styles.lineLit} transform="translate(0 1)">
-              <path d={CHIP_LINES} />
-              <rect x="47" y="24" width="26" height="44" rx="7" />
-            </g>
-            <g className={styles.lineCut}>
-              <path d={CHIP_LINES} />
-              <rect x="47" y="24" width="26" height="44" rx="7" />
-            </g>
-            <rect key={turn} className={styles.sheen} x="-50" y="-10" width="34" height="112" fill={`url(#${shine})`} />
-          </g>
-        </svg>
+        <span className={styles.bars}>
+          {skillDomains.map((d, i) => (
+            <span
+              key={d.id}
+              className={styles.bar}
+              data-lit={i === active || undefined}
+              style={{ "--c": d.color, "--h": i === active ? 40 : REST[i] } as CSSProperties}
+            />
+          ))}
+        </span>
       </button>
     </div>
   );
@@ -121,7 +93,11 @@ function CoreNodeView() {
 function DomainNodeView({ data }: NodeProps<DomainNode>) {
   const { domain, active } = data;
   return (
-    <div className={styles.node} data-active={active || undefined}>
+    <div
+      className={styles.node}
+      data-active={active || undefined}
+      style={{ "--c": domain.color } as CSSProperties}
+    >
       <Handle id="tt" type="target" position={Position.Top} />
       <Handle id="tr" type="target" position={Position.Right} />
       <Handle id="tb" type="target" position={Position.Bottom} />
@@ -161,8 +137,8 @@ function layout(): (CoreNode | DomainNode)[] {
 const NODES = layout();
 
 /**
- * Skill map network: a card chip in the middle (click it to move the
- * spotlight), seven areas around it, and curved links; blue marks the lit one. The
+ * Skill map network: a navy chart tile in the middle (click it to move the
+ * spotlight), seven colour-marked areas around it, and curved links. The
  * spotlight also moves on its own; hovering takes over, and the pause button
  * stops all of it. The layout is fixed: no dragging, panning or zooming.
  */
@@ -187,7 +163,7 @@ export default function SkillNetwork() {
 
   const activeId = hovered ?? skillDomains[spot]?.id ?? null;
 
-  // Count each move of the light, so the chip's sheen replays on each one.
+  // Count each move of the light, so the hub's pulse replays on each one.
   const [turn, setTurn] = useState({ id: activeId, n: 0 });
   if (turn.id !== activeId) setTurn({ id: activeId, n: turn.n + 1 });
 
@@ -213,7 +189,7 @@ export default function SkillNetwork() {
           sourceHandle: s,
           targetHandle: t,
           data: {
-            color: d.id === activeId ? LIT : UNLIT,
+            color: d.color,
             shape: "curve",
             active: d.id === activeId,
             dimmed: Boolean(hovered) && hovered !== d.id,
@@ -226,6 +202,7 @@ export default function SkillNetwork() {
 
   const core = useMemo(
     () => ({
+      active: Math.max(0, skillDomains.findIndex((d) => d.id === activeId)),
       turn: turn.n,
       advance: () => {
         setHovered(null);
@@ -233,7 +210,7 @@ export default function SkillNetwork() {
         setPulse((p) => p + 1);
       },
     }),
-    [turn.n],
+    [activeId, turn.n],
   );
 
   return (

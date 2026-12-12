@@ -11,7 +11,7 @@ export function SkillGrid() {
           key={d.id}
           className={styles.card}
           aria-label={d.label}
-          style={{ "--reveal-delay": `${i * 50}ms` } as CSSProperties}
+          style={{ "--c": d.color, "--reveal-delay": `${i * 50}ms` } as CSSProperties}
           data-reveal=""
         >
           <div className={styles.cardHead}>
