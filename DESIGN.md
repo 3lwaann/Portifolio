@@ -21,7 +21,7 @@ Inter Variable, self-hosted. Display 40–56px, weight 650, tracking −0.04em. 
 
 ## Layout (L2)
 
-Edge to edge: 1360px max with a 20–56px gutter, so the page uses the full width (direction taken from alasmawi.dev, in this site's own white/blue theme). Spacing 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128. Sections 44px apart on phones (≤560px, where section heads sit 24px above their content and the lede 12px under the title), 64–128px on desktop. On phones every long section folds into one tap-driven view so the page stays near 9 screens tall. Section heads: a very large title (48–112px, weight 700, -0.04em, no icon) on the left, the lede on the right sitting on its baseline, optional actions (the Skill map view switch) under the lede; everything stacks under 820px.
+Edge to edge: 1360px max with a 20–56px gutter, so the page uses the full width (direction taken from alasmawi.dev, in this site's own white/blue theme). Spacing 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128. Sections 44px apart on phones (≤560px, where section heads sit 24px above their content and the lede 12px under the title), 64–128px on desktop. On phones every long section folds into one tap-driven view so the page stays near 9 screens tall. Section heads: a very large title (48–112px, weight 700, -0.04em, no icon) on the left, the sub-header directly under the title sitting on its baseline, optional actions (the Skill map view switch) under the lede; everything stacks under 820px.
 
 ## Data
 

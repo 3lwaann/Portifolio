@@ -110,13 +110,14 @@ button {
   border-top: 1px solid var(--line);
 }
 
-/* Section heads: a very large title on the left, the lede on the right
-   sitting on the title's baseline, optional actions under the lede. */
+/* Section heads (all but the Report): a very large title with its
+   sub-header directly under it on the left; optional actions on the right,
+   on the same bottom line. Matches the Skills head. */
 .section-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-  column-gap: var(--s-8);
-  margin-bottom: var(--s-7);
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--s-7);
+  margin-bottom: var(--s-6);
   align-items: end;
 }
 
@@ -125,12 +126,13 @@ button {
   grid-row: 1;
 }
 
-/* Bottom-aligned with the title, so the lede's last line sits on the
-   title's baseline. */
 .section-head > .section-lede {
-  grid-column: 2;
-  grid-row: 1;
-  margin: 0 0 0.35rem;
+  grid-column: 1;
+  grid-row: 2;
+  margin: var(--s-3) 0 0;
+  max-width: 44ch;
+  font-size: var(--t-md);
+  line-height: 1.45;
 }
 
 /* The strip between a section head and its diagram: hint on the left,
@@ -154,9 +156,8 @@ button {
 
 .section-actions {
   grid-column: 2;
-  grid-row: 2;
-  justify-self: start;
-  margin-top: var(--s-5);
+  grid-row: 1 / span 2;
+  align-self: end;
 }
 
 .section-title-wrap {
@@ -218,10 +219,6 @@ button {
   .section-actions {
     grid-column: 1;
     grid-row: auto;
-  }
-
-  .section-head > .section-lede {
-    margin-top: var(--s-5);
   }
 
   .section-actions {
