@@ -118,29 +118,6 @@
   display: none;
 }
 
-/* Tablet and phone: the bar is ink, continuous with the dark cover. The
-   name in it stays hidden while the cover's own huge name is on screen. */
-@media (max-width: 760px) {
-  .header {
-    background: var(--ink);
-  }
-
-  .header[data-scrolled] {
-    border-bottom-color: rgba(255, 255, 255, 0.08);
-  }
-
-  .header .name,
-  .header .name:hover {
-    color: #fff;
-    opacity: 0;
-    transition: opacity var(--dur) var(--ease);
-  }
-
-  .header[data-past] .name {
-    opacity: 1;
-  }
-}
-
 @media (max-width: 760px) {
   .desktopNav {
     display: none;
@@ -153,8 +130,7 @@
     min-height: 40px;
     padding: 0 14px 0 12px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: transparent;
+    background: var(--accent);
     color: #fff;
     font-size: var(--t-xs);
     font-weight: 600;

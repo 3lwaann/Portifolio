@@ -178,31 +178,27 @@
   color: #a9b5c8;
 }
 
-/* ---------- Tablet and phone: a dark cover ----------
-   The whole first screen is one navy page in the stat band's ink: the name
-   huge in white, the title in light blue, then the bio in a narrow column
-   beside the cut-out portrait, which stands on a hairline "ground". The two
-   buttons sit on that line, and the stat rows carry on below in the same
-   ink, so the cover and the figures read as one piece. */
+/* ---------- Tablet and phone: a white profile ----------
+   The name, big, then the title in blue. Under it the photo (a rounded
+   portrait) and the bio side by side, both starting on the same line, so
+   there is no empty space. The two buttons span the width under them, and
+   the stat band follows. */
 @media (max-width: 860px) {
   .hero {
-    padding-block: var(--s-5) 0;
-    background: var(--ink);
-    color: #fff;
+    padding-block: var(--s-6) var(--s-7);
   }
 
   .grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    column-gap: var(--s-3);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    column-gap: var(--s-4);
   }
 
   .name {
     grid-column: 1 / -1;
     grid-row: 1;
     max-width: none;
-    font-size: clamp(3rem, 17.6vw, 5.5rem);
-    line-height: 0.9;
-    color: #fff;
+    font-size: clamp(2.75rem, 15vw, 5rem);
+    line-height: 0.92;
   }
 
   .title {
@@ -210,21 +206,7 @@
     grid-row: 2;
     margin-top: var(--s-4);
     font-size: 1.125rem;
-    font-weight: 600;
     letter-spacing: -0.01em;
-    color: #9ec0ff;
-  }
-
-  .bio {
-    grid-column: 1;
-    grid-row: 3;
-    align-self: end;
-    margin: var(--s-5) 0 0;
-    padding-bottom: var(--s-4);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    letter-spacing: 0;
-    color: #c8d3e3;
   }
 
   .figure {
@@ -234,36 +216,38 @@
   .frame {
     position: relative;
     inset: auto;
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 3;
-    align-self: end;
-    justify-self: end;
-    margin: var(--s-5) calc(-1 * var(--gutter)) 0 0;
-    border-radius: 0;
-    overflow: visible;
-    background: none;
-    box-shadow: none;
+    align-self: start;
+    margin-top: var(--s-5);
+    aspect-ratio: 4 / 5;
+    border-radius: 18px;
+    box-shadow: 0 14px 30px -22px rgba(15, 26, 42, 0.45);
     animation: none;
   }
 
   .frame img {
-    width: auto;
-    max-width: none;
-    height: clamp(220px, 58vw, 320px);
-    object-fit: contain;
-    object-position: 100% 100%;
+    object-position: 50% 16%;
   }
 
-  /* The ground line the portrait stands on, with the buttons on it. */
+  .bio {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    margin-top: var(--s-5);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--ink-soft, #3a4658);
+  }
+
   .actions {
     grid-column: 1 / -1;
     grid-row: 4;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--s-3);
-    margin: 0 calc(-1 * var(--gutter));
-    padding: var(--s-4) var(--gutter) var(--s-6);
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    margin-top: var(--s-6);
   }
 
   .actions :global(.btn) {
@@ -272,21 +256,9 @@
     white-space: nowrap;
   }
 
-  .actions :global(.btn):focus-visible {
-    outline-color: #fff;
-  }
-
-  .actions :global(.btn-primary) {
-    background: #fff;
-    color: var(--ink);
-  }
-
   .actions :global(.btn-secondary) {
     width: 52px;
     padding: 0;
-    background: transparent;
-    border-color: rgba(255, 255, 255, 0.35);
-    color: #fff;
   }
 
   /* LinkedIn as an icon button: the word stays for screen readers. */
@@ -297,10 +269,6 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-
-  .band {
-    padding-block: var(--s-2) var(--s-7);
   }
 
   .stats {
@@ -314,13 +282,17 @@
     padding: var(--s-4) 0;
   }
 
+  .stat:first-child {
+    padding-top: 0;
+  }
+
+  .stat:last-child {
+    padding-bottom: 0;
+  }
+
   .stat + .stat {
     border-left: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .stat:first-child {
-    padding-top: var(--s-5);
   }
 
   .value {

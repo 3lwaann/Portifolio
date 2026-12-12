@@ -30,7 +30,6 @@ export function Hero() {
           <figure className={styles.figure}>
             <div className={styles.frame}>
               <picture>
-                <source media="(max-width: 860px)" srcSet={profile.portraitCutout} width={543} height={520} />
                 <img
                   src={profile.portrait}
                   width={760}

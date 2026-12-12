@@ -64,4 +64,4 @@ The owner asked for every common "AI design" tell to be gone, and to stay gone:
 - No pulsing or breathing dots/glows, no blurry glow behind content.
 - No made-up stats (every figure is CV-backed), no "quiet" or "real" in copy, no two-word slogan headings ("Contact", not "Let's talk").
 
-Phone landing (≤860px): one dark ink cover: the huge name in white, the title in #9ec0ff, then the bio in a narrow left column beside the cut-out portrait, which stands on a hairline ground line carrying a white "Email me for my CV" button and an icon-only LinkedIn button. The stat rows follow in the same ink. On phones the header bar is ink too, and its name only appears once you scroll past the cover.
+Phone landing (≤860px): white, like the rest of the site (the dark cover was tried and rejected on a real iPhone: empty hole above the bio, pasted-on cut-out, empty dark header). The name big, the title in blue, then a rounded 4:5 portrait (the regular photo) beside the bio, both top-aligned, then a full-width blue "Email me for my CV" button with an icon-only LinkedIn button. The header is the normal white bar with the name and "Ask for my CV". The ink stat band follows.
