@@ -297,6 +297,11 @@
   .bullets {
     font-size: var(--t-sm);
   }
+
+  /* Phones: two bullets per role, to keep the page short. */
+  .bullets li:nth-child(n + 3) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

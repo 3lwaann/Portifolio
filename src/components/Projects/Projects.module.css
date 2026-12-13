@@ -42,7 +42,7 @@
   object-position: top left;
 }
 
-.shot[aria-pressed="true"] .shotFrame {
+.shot[aria-selected="true"] .shotFrame {
   border-color: var(--accent);
   box-shadow: 0 0 0 1px var(--accent), 0 18px 30px -22px rgba(31, 95, 208, 0.55);
 }
@@ -68,7 +68,7 @@
   line-height: 1.3;
 }
 
-.shot[aria-pressed="true"] .shotName {
+.shot[aria-selected="true"] .shotName {
   color: var(--accent);
 }
 
@@ -99,128 +99,20 @@
   }
 }
 
-/* Projects: one explorer panel after alasmawi.dev/v1's repository panel, in
-   this site's white and blue. Project tabs on the left, the chosen project on
-   the right: its screens revolving on a 3D stage, then its details. */
+/* The chosen project: no box. Screens on the left (8 columns), details on
+   the right (4), on the shared grid. */
 .explorer {
   display: grid;
-  grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--bg);
-  overflow: hidden;
-  box-shadow: 0 40px 70px -60px rgba(15, 26, 42, 0.45);
-}
-
-/* ---- Project tabs ---- */
-.side {
-  grid-area: 1 / 1;
-  padding: var(--s-5) var(--s-3);
-  background: var(--surface);
-  border-right: 1px solid var(--line);
-}
-
-.count {
-  display: none;
-  padding: 0 var(--s-3);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.group {
-  display: block;
-  padding: var(--s-5) var(--s-3) var(--s-2);
-  font-size: var(--t-sm);
-  font-weight: 650;
-  color: var(--ink);
-}
-
-.tab {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-3);
-  width: 100%;
-  padding: 12px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color var(--dur) var(--ease),
-    border-color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
-}
-
-.tab[aria-selected="true"] {
-  background: var(--bg);
-  border-color: var(--line);
-  box-shadow: 0 10px 22px -18px rgba(15, 26, 42, 0.5);
-}
-
-.dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin-top: 7px;
-  border-radius: 50%;
-  background: #b8c1ce;
-  transition:
-    background-color var(--dur) var(--ease),
-    transform 400ms var(--ease);
-}
-
-.tab[aria-selected="true"] .dot {
-  background: var(--accent);
-  transform: scale(1.3);
-}
-
-.tabText {
-  min-width: 0;
-}
-
-.tabName {
-  display: block;
-  font-size: var(--t-sm);
-  font-weight: 600;
-  line-height: 1.3;
-  transition: color var(--dur) var(--ease);
-}
-
-.tab[aria-selected="true"] .tabName {
-  color: var(--accent);
-}
-
-.tabKind {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--t-xs);
-  line-height: 1.35;
-  color: var(--muted);
-}
-
-@media (hover: hover) {
-  .tab:not([aria-selected="true"]):hover {
-    background: rgba(15, 26, 42, 0.045);
-  }
+  /* The side screens of the carousel stop at the content edges. */
+  overflow-x: clip;
 }
 
 /* ---- The chosen project ----
    Every panel sits in the same cell, so the box keeps the height of the
    tallest and nothing below moves when you switch. */
 .panel {
-  grid-area: 1 / 2;
+  grid-area: 1 / 1;
   min-width: 0;
-  padding: var(--s-6);
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
@@ -879,4 +771,31 @@
   .dotBtn span {
     transition: none;
   }
+}
+
+/* Under the screens: name, kind and links in the left five columns, the
+   summary and tools from column 7, on the shared grid. */
+.panel .details {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  margin-top: var(--s-6);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.panel .titleRow {
+  grid-column: 1 / span 5;
+  grid-row: 1 / span 2;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.panel .summary,
+.panel .tags {
+  grid-column: 7 / -1;
+}
+
+.panel .summary {
+  margin-top: 0;
 }

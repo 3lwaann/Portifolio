@@ -23,21 +23,6 @@ export interface Role {
 /** Oldest first, for the timeline. Wording follows the CV (cv/cv.html). */
 export const roles: readonly Role[] = [
   {
-    id: "injaz-company",
-    title: "Finance Officer",
-    org: "INJAZ Bahrain Company Program",
-    short: "INJAZ Company Program",
-    place: "Bahrain",
-    start: "Nov 2021",
-    end: "May 2022",
-    startAt: [2021, 11],
-    logo: { src: "/images/logos/injaz.svg", width: 187, height: 80, dark: true },
-    monogram: "IN",
-    bullets: [
-      "Served as Finance Officer for my school's INJAZ company team, tracking 50+ investor records and co-managing the budget over a seven-month program.",
-    ],
-  },
-  {
     id: "afs",
     title: "Client Onboarding Intern",
     org: "Arab Financial Services",
@@ -172,7 +157,7 @@ export const roles: readonly Role[] = [
  * line joining the cards reads as a timeline. (Nadher Media and Polytechnic
  * both start in Jul 2024; Nadher Media ran longer, so it comes first.)
  */
-const DISPLAY_ORDER = ["ga", "injaz-events", "bfb", "nm", "poly", "afs", "injaz-company"] as const;
+const DISPLAY_ORDER = ["ga", "injaz-events", "bfb", "nm", "poly", "afs"] as const;
 
 export const experienceRoles: readonly Role[] = DISPLAY_ORDER.map((id) => {
   const role = roles.find((r) => r.id === id);

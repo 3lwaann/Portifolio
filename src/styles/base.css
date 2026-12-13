@@ -109,26 +109,6 @@ button {
 /* A soft panel: a light grey rounded block inset from the page edge, for
    alternating sections. The container inside is narrowed by the inset, so
    its content lines up exactly with the content of plain sections. */
-.section-panel {
-  margin-inline: var(--panel-inset);
-  border-radius: var(--panel-radius);
-  background: var(--surface);
-}
-
-.section-panel > .container {
-  max-width: calc(var(--max) + 2 * var(--gutter) - 2 * var(--panel-inset));
-  padding-inline: calc(var(--gutter) - var(--panel-inset));
-}
-
-.section-panel + .section-panel {
-  margin-top: var(--panel-inset);
-}
-
-/* The last panel ends the page: leave a gap before the footer. */
-main > .section-panel:last-child {
-  margin-bottom: var(--panel-inset);
-}
-
 /* Section heads: one 12-column grid. The title takes the left five
    columns; the intro line sits on the right from column 7, its last line
    level with the title's baseline; actions, if any, close the row. */

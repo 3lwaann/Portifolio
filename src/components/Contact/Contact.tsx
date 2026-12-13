@@ -6,20 +6,21 @@ import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
-    <section id="contact" className="section section-panel" aria-labelledby="contact-title">
-      {/* One wide panel: the statement and button on the left; the card and
-          the contact list stacked on the right, both fully in view. */}
+    <section id="contact" className="section" aria-labelledby="contact-title">
+      {/* A closing statement across the page (after therishithakor.com):
+          the question in ink, the answer in grey. Under it, the button and
+          target on the left; the card and the contact list on the right. */}
       <div className={`container ${styles.grid}`}>
+        <h2 id="contact-title" className={styles.statement}>
+          Hiring for research or data analysis?
+          <span className={styles.answer}> Email me and I'll send my CV.</span>
+        </h2>
         <div className={styles.intro}>
-          <div className="section-title-wrap">
-            <h2 id="contact-title" className="section-title">
-              Contact
-            </h2>
-          </div>
-          <p className={styles.lede}>
-            {profile.target} Email me and I'll send my CV with the full details.
-          </p>
-          <a className={`btn btn-primary ${styles.cta}`} href={profile.cvRequestHref}>
+          <p className={styles.lede}>{profile.target}</p>
+          <a
+            className={`btn btn-primary ${styles.cta}`}
+            href={profile.cvRequestHref}
+          >
             <Mail className="icon" aria-hidden="true" />
             Email me for my CV
           </a>
@@ -67,7 +68,9 @@ function ContactList() {
           {status === "copied" ? "Copied" : "Copy"}
         </button>
         <span className={styles.status} role="status">
-          {status === "failed" ? "Couldn't copy. The address is selected, copy it manually." : ""}
+          {status === "failed"
+            ? "Couldn't copy. The address is selected, copy it manually."
+            : ""}
         </span>
       </li>
       <li className={styles.row}>
@@ -78,7 +81,11 @@ function ContactList() {
       </li>
       <li className={styles.row}>
         <LinkedinIcon />
-        <a href={profile.linkedinHref} target="_blank" rel="noopener noreferrer">
+        <a
+          href={profile.linkedinHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {profile.linkedinDisplay}
         </a>
       </li>

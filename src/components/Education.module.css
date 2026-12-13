@@ -105,6 +105,11 @@
   color: var(--muted);
 }
 
+.note + .note {
+  margin-top: 0;
+  padding-top: var(--s-2);
+}
+
 .note :global(.icon) {
   flex: none;
   width: 16px;

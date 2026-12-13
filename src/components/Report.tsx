@@ -9,7 +9,7 @@ const facts = [
 /** The one featured piece of work. Nothing from the report is reproduced. */
 export function Report() {
   return (
-    <section id="report" className="section section-panel" aria-labelledby="report-title">
+    <section id="report" className="section" aria-labelledby="report-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.intro}>
           <div className={`section-title-wrap ${styles.titleWrap}`}>

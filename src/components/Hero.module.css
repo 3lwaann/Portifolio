@@ -1,46 +1,39 @@
-/* Hero, after the Orvante reference (MotionSites): a soft blue studio-paper
-   panel the same colour as the portrait's backdrop, so the photo needs no
-   frame. It bleeds off the panel's top, right and bottom edges and its left
-   edge feathers into the paper. Text on the shared 12-column grid, left
-   seven columns. */
+/* Hero (2026-12-14, after 3D Jack Portfolio on MotionSites and
+   therishithakor.com): open white page, no panel. Grid rows:
+   1 the name, 2 title / bio / buttons (bottom left) with the cut-out
+   portrait standing on the floor at the right, 3 the figures strip. */
 .hero {
-  --paper: #e3eaf4;
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  margin-top: var(--panel-inset);
-  background: var(--paper);
-  padding-block: clamp(2.5rem, 1rem + 4vw, 5rem) clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
+  padding-top: clamp(1.5rem, 0.5rem + 2.5vw, 3rem);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
   column-gap: var(--grid-gap);
-  align-items: start;
 }
 
-.text {
-  display: contents;
-}
-
+/* ---------- The name ---------- */
 .name {
-  grid-column: 1 / span 7;
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
   grid-row: 1;
-  max-width: 10.5ch;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 1rem + 5.4vw, 6.5rem);
+  font-size: clamp(3.5rem, 0.6rem + 6.6vw, 6.5rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 
 /* Each word rises out of its own mask, staggered 110ms. */
 .mask {
   display: inline-block;
   overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
   vertical-align: top;
 }
 
@@ -49,15 +42,17 @@
   animation: lineUp 1000ms var(--ease) both;
 }
 
-.title,
-.bio,
-.actions,
-.stats {
-  grid-column: 1 / span 7;
+/* ---------- Title, bio, buttons ---------- */
+.intro {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / span 6;
+  grid-row: 2;
+  align-self: start;
+  padding-block: var(--s-6) var(--s-7);
 }
 
 .title {
-  margin-top: var(--s-6);
   font-size: var(--t-lg);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -65,11 +60,12 @@
 }
 
 .bio {
-  margin-top: var(--s-4);
-  max-width: 36em;
+  margin-top: var(--s-3);
+  max-width: 34em;
   font-size: var(--t-md);
   line-height: 1.55;
   letter-spacing: -0.01em;
+  color: var(--ink-soft, #3a4658);
 }
 
 .actions {
@@ -79,66 +75,95 @@
   margin-top: var(--s-6);
 }
 
-/* Portrait: reserves the right five columns, but the photo itself is
-   placed against the panel so it can run off three edges. */
+/* ---------- The cut-out portrait ----------
+   Stands on the floor (the strip's top rule) at the right end of the
+   content width, behind the end of the name. The cut-out is cropped flat
+   at the top and the right, so both edges fade out. */
 .figure {
-  grid-column: 8 / -1;
-  grid-row: 1 / span 5;
-  min-height: 420px;
+  grid-column: 7 / -1;
+  grid-row: 1 / span 2;
+  align-self: end;
+  justify-self: end;
   margin: 0;
+  line-height: 0;
 }
 
-.frame {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 50%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%);
-  mask-image: linear-gradient(to right, transparent 0, #000 26%);
-}
-
-.frame picture {
+.figure picture {
   display: contents;
 }
 
-/* Taller than the frame so the slow scroll drift never shows an edge. */
-.frame img {
-  position: absolute;
-  top: -12%;
-  left: 0;
+.figure img {
   display: block;
-  width: 100%;
-  height: 112%;
-  object-fit: cover;
-  object-position: 50% 30%;
+  width: auto;
+  height: clamp(340px, 16rem + 12vw, 460px);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, #000 9%),
+    linear-gradient(to left, transparent 0, #000 14%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 9%),
+    linear-gradient(to left, transparent 0, #000 14%);
+  mask-composite: intersect;
+  animation: stand 1100ms var(--ease) 350ms both;
 }
 
-/* ---------- Load-in: the name rises line by line, the rest follows,
-   the photo settles out of a light blur. All of it ends fully visible. ---- */
-.text > :not(.name) {
+/* ---------- Figures strip under the floor ---------- */
+.stats {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  margin: 0;
+  padding-block: var(--s-5) var(--s-6);
+  border-top: 1px solid var(--ink);
+  background: var(--bg);
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--s-4);
+  align-items: baseline;
+}
+
+.value {
+  grid-row: 1 / span 2;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.1rem + 1.2vw, 2.375rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.label {
+  font-size: var(--t-sm);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.source {
+  margin-top: var(--s-1);
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+
+/* ---------- Load-in: the name, then the words, then the portrait ---------- */
+.intro,
+.stats {
   animation: rise 700ms var(--ease) both;
 }
 
-.text > :nth-child(2) { animation-delay: 260ms; }
-.text > :nth-child(3) { animation-delay: 320ms; }
-.text > :nth-child(4) { animation-delay: 380ms; }
-.text > :nth-child(5) { animation-delay: 440ms; }
-
-.frame {
-  animation: settle 1300ms var(--ease) 80ms both;
+.intro {
+  animation-delay: 260ms;
 }
 
-/* The photo drifts down at a fraction of the scroll, so the hero has depth
-   as you leave it. Browsers without scroll timelines keep it still. */
-@supports (animation-timeline: scroll()) {
-  .frame img {
-    animation: drift linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 100vh;
-  }
+.stats {
+  animation-delay: 420ms;
 }
 
 @keyframes lineUp {
@@ -149,82 +174,44 @@
   from { opacity: 0; transform: translateY(14px); }
 }
 
-@keyframes settle {
-  from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
-}
-
-@keyframes drift {
-  to { transform: translateY(10%); }
+@keyframes stand {
+  from { opacity: 0; transform: translateY(30px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .word,
-  .text > *,
-  .frame,
-  .frame img {
+  .intro,
+  .stats,
+  .figure img {
     animation: none;
   }
 }
 
-/* ---------- Highlights: three plain figures on a top rule ---------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  margin: var(--s-8) 0 0;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--ink);
-}
-
-.value {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.2rem + 2.2vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1;
-  color: var(--ink);
-}
-
-.label {
-  margin-top: var(--s-3);
-  font-size: var(--t-sm);
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.source {
-  margin-top: var(--s-2);
-  font-size: var(--t-xs);
-  color: var(--muted);
-}
-
 /* ---------- Tablet and phone: a white profile ----------
-   The name, big, then the title in blue. Under it the photo (a rounded
-   portrait) and the bio side by side, both starting on the same line, so
-   there is no empty space. The two buttons span the width under them, then
-   the three figures as ruled rows. */
+   The name, big, then the title in blue. Under it the rounded photo and
+   the bio side by side, the two buttons, then the figures as ruled rows. */
 @media (max-width: 860px) {
   .hero {
-    padding-block: var(--s-6) var(--s-7);
+    padding-top: var(--s-6);
   }
 
   .grid {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    grid-template-rows: none;
     column-gap: var(--s-4);
   }
 
   .name {
     grid-column: 1 / -1;
     grid-row: 1;
-    max-width: none;
+    white-space: normal;
     font-size: clamp(2.75rem, 15vw, 5rem);
     line-height: 0.92;
+  }
+
+  .intro {
+    display: contents;
+    animation: none;
   }
 
   .title {
@@ -236,28 +223,24 @@
   }
 
   .figure {
-    display: contents;
-  }
-
-  .frame {
-    position: relative;
-    inset: auto;
     grid-column: 1;
     grid-row: 3;
     align-self: start;
-    margin-top: var(--s-5);
+    justify-self: stretch;
+    margin: var(--s-5) 0 0;
     aspect-ratio: 4 / 5;
-    z-index: auto;
     border-radius: 18px;
-    -webkit-mask-image: none;
-    mask-image: none;
-    animation: none;
+    overflow: hidden;
+    background: var(--surface);
   }
 
-  .frame img {
-    position: static;
+  .figure img {
+    width: 100%;
     height: 100%;
+    object-fit: cover;
     object-position: 50% 16%;
+    -webkit-mask-image: none;
+    mask-image: none;
     animation: none;
   }
 
@@ -269,7 +252,6 @@
     font-size: 0.9375rem;
     line-height: 1.5;
     letter-spacing: 0;
-    color: var(--ink-soft, #3a4658);
   }
 
   .actions {
@@ -307,12 +289,15 @@
     grid-row: 5;
     grid-template-columns: 1fr;
     margin-top: var(--s-7);
+    padding: 0;
+    border-top: 0;
+    animation: none;
   }
 
   .stat {
-    display: grid;
     grid-template-columns: 7rem minmax(0, 1fr);
     column-gap: var(--s-3);
+    align-items: start;
     padding: var(--s-4) 0;
     border-top: 1px solid var(--line);
   }
@@ -322,13 +307,7 @@
   }
 
   .value {
-    grid-row: 1 / span 2;
     font-size: 2.125rem;
-  }
-
-  .label {
-    margin-top: 0;
-    font-size: var(--t-sm);
   }
 }
 

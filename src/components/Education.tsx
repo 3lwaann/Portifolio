@@ -67,7 +67,11 @@ export function Education() {
                 </div>
                 <h3 className={styles.title}>{e.qualification}</h3>
                 <p className={styles.school}>{e.school}</p>
-                {e.note && <p className={styles.note}>{e.note}</p>}
+                {e.notes?.map((n) => (
+                  <p key={n} className={styles.note}>
+                    {n}
+                  </p>
+                ))}
               </li>
             );
           })}

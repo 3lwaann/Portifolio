@@ -20,6 +20,22 @@
   align-items: start;
 }
 
+/* The closing statement: display type across nine columns, two lines. */
+.statement {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1rem + 3.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.answer {
+  display: block;
+  color: #7b8595; /* 3.9:1 on white, large text */
+}
+
 .intro {
   grid-column: 1 / span 5;
 }
@@ -31,7 +47,7 @@
 }
 
 .lede {
-  margin-top: var(--s-5);
+  margin-top: 0;
   margin-bottom: var(--s-6);
   color: var(--muted);
   font-size: var(--t-md);
@@ -233,6 +249,7 @@
     gap: var(--s-7);
   }
 
+  .statement,
   .intro,
   .side {
     grid-column: 1;

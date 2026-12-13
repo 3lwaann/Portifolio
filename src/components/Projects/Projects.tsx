@@ -17,9 +17,8 @@ const GROUPS = (["apps", "bootcamp"] as const).map((g) => ({
 }));
 
 /**
- * Desktop and tablet: a compact project explorer, after the repository panel
- * on alasmawi.dev/v1. The projects are tabs down the left; the chosen one
- * fills the right with its screens revolving in a carousel, then its details.
+ * Desktop and tablet: the projects as a row of screens (the tabs); the chosen
+ * one opens below with its screens revolving in a carousel beside its details.
  */
 function ProjectExplorer() {
   const [active, setActive] = useState(0);
@@ -49,78 +48,46 @@ function ProjectExplorer() {
 
   return (
     <>
-      {/* A look inside: the first real screen of every project in one row,
-          like a contact sheet. Choosing one opens it in the explorer below. */}
-      <ul className={styles.inside} aria-label="A look inside each project">
+      {/* The projects as a contact sheet of their first real screen: a real
+          tab list. The chosen one opens below, screens left, details right. */}
+      <div
+        className={styles.inside}
+        role="tablist"
+        aria-label="Projects"
+        onKeyDown={onKeyDown}
+      >
         {projects.map((p, i) => (
-          <li key={p.id}>
-            <button
-              type="button"
-              className={styles.shot}
-              aria-pressed={i === active}
-              aria-controls={`project-panel-${p.id}`}
-              onClick={() => {
-                setActive(i);
-                tabs.current[i]?.focus({ preventScroll: true });
-              }}
-            >
-              <span className={styles.shotFrame}>
-                <img
-                  src={p.shots[0]?.src}
-                  width={1200}
-                  height={750}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
-              <span className={styles.shotName}>{p.name}</span>
-              <span className={styles.shotKind}>{p.kind}</span>
-            </button>
-          </li>
+          <button
+            key={p.id}
+            ref={(el) => {
+              tabs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`project-tab-${p.id}`}
+            aria-selected={i === active}
+            aria-controls={`project-panel-${p.id}`}
+            tabIndex={i === active ? 0 : -1}
+            className={styles.shot}
+            onClick={() => select(i)}
+          >
+            <span className={styles.shotFrame}>
+              <img
+                src={p.shots[0]?.src}
+                width={1200}
+                height={750}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span className={styles.shotName}>{p.name}</span>
+            <span className={styles.shotKind}>{p.kind}</span>
+          </button>
         ))}
-      </ul>
+      </div>
 
       <div className={styles.explorer}>
-        <div className={styles.side}>
-          <p className={styles.count}>{projects.length} projects</p>
-          <div
-            className={styles.tabs}
-            role="tablist"
-            aria-label="Projects"
-            onKeyDown={onKeyDown}
-          >
-            {projects.map((p, i) => (
-              <div key={p.id} className={styles.tabWrap} role="presentation">
-                {(i === 0 || projects[i - 1]?.group !== p.group) && (
-                  <span className={styles.group} aria-hidden="true">
-                    {GROUP_LABEL[p.group]}
-                  </span>
-                )}
-                <button
-                  ref={(el) => {
-                    tabs.current[i] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`project-tab-${p.id}`}
-                  aria-selected={i === active}
-                  aria-controls={`project-panel-${p.id}`}
-                  tabIndex={i === active ? 0 : -1}
-                  className={styles.tab}
-                  onClick={() => select(i)}
-                >
-                  <span className={styles.dot} aria-hidden="true" />
-                  <span className={styles.tabText}>
-                    <span className={styles.tabName}>{p.name}</span>
-                    <span className={styles.tabKind}>{p.kind}</span>
-                  </span>
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {projects.map((p, i) => (
           <div
             key={p.id}
@@ -208,11 +175,7 @@ function ProjectRows() {
 export function Projects() {
   const phone = useMediaQuery("(max-width: 760px)");
   return (
-    <section
-      id="projects"
-      className="section section-panel"
-      aria-labelledby="projects-title"
-    >
+    <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
         <div className="section-head">
           <div className="section-title-wrap">
