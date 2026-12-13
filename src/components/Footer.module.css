@@ -102,8 +102,17 @@
   }
 }
 
+/* Phones: the tab bar and Contact already carry these links. */
 @media (max-width: 760px) {
   .col {
-    grid-column: 1 / -1;
+    display: none;
+  }
+
+  .cols {
+    padding-block: var(--s-5);
+  }
+
+  .footer {
+    margin-top: var(--s-6);
   }
 }

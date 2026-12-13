@@ -276,3 +276,14 @@
     margin-bottom: var(--s-5);
   }
 }
+
+/* Phones: the card repeats the contact list, so it is left out. */
+@media (max-width: 760px) {
+  .cardWrap {
+    display: none;
+  }
+
+  .grid {
+    gap: var(--s-5);
+  }
+}

@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { experienceRoles, formatDates } from "../../content/experience";
 import { RoleMark } from "./RoleDetail";
@@ -16,6 +17,17 @@ export function ExperienceTimeline() {
   const [active, setActive] = useState(0);
   const [fill, setFill] = useState(0);
   const [ready, setReady] = useState(false);
+  // Phones: each role opens on tap (the latest starts open). Desktop ignores it.
+  const [open, setOpen] = useState<ReadonlySet<string>>(
+    () => new Set([experienceRoles[0]?.id ?? ""]),
+  );
+  const toggle = (id: string) =>
+    setOpen((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const listRef = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -87,8 +99,25 @@ export function ExperienceTimeline() {
               className={styles.role}
               data-active={i === active || undefined}
               data-past={i < active || undefined}
+              data-open={open.has(r.id) || undefined}
             >
               <span className={styles.marker} aria-hidden="true" />
+              <button
+                type="button"
+                className={styles.toggle}
+                aria-expanded={open.has(r.id)}
+                aria-controls={`role-body-${r.id}`}
+                onClick={() => toggle(r.id)}
+              >
+                <span className="visually-hidden">
+                  {r.title}, {r.org}:{" "}
+                  {open.has(r.id) ? "hide details" : "show details"}
+                </span>
+                <ChevronDown
+                  className={`icon ${styles.chevron}`}
+                  aria-hidden="true"
+                />
+              </button>
               <p className={`${styles.dates} tnum`}>{formatDates(r)}</p>
               <div className={styles.head}>
                 <RoleMark role={r} />
@@ -99,21 +128,23 @@ export function ExperienceTimeline() {
                   </p>
                 </div>
               </div>
-              <ul className={styles.bullets}>
-                {r.bullets.slice(0, 3).map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-              {r.projects && r.projects.length > 0 && (
-                <ul className={styles.projects} aria-label="Projects">
-                  {r.projects.map((p) => (
-                    <li key={p.name}>
-                      <span className={styles.projectName}>{p.name}</span>
-                      <span className={styles.projectStack}>{p.stack}</span>
-                    </li>
+              <div id={`role-body-${r.id}`} className={styles.body}>
+                <ul className={styles.bullets}>
+                  {r.bullets.slice(0, 3).map((b) => (
+                    <li key={b}>{b}</li>
                   ))}
                 </ul>
-              )}
+                {r.projects && r.projects.length > 0 && (
+                  <ul className={styles.projects} aria-label="Projects">
+                    {r.projects.map((p) => (
+                      <li key={p.name}>
+                        <span className={styles.projectName}>{p.name}</span>
+                        <span className={styles.projectStack}>{p.stack}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </li>
           ))}
         </ol>

@@ -237,6 +237,11 @@
   transform: scale(1.15);
 }
 
+/* The tap target for phones; hidden on larger screens. */
+.toggle {
+  display: none;
+}
+
 @keyframes yearIn {
   from { transform: translateY(100%); }
 }
@@ -298,9 +303,85 @@
     font-size: var(--t-sm);
   }
 
-  /* Phones: two bullets per role, to keep the page short. */
   .bullets li:nth-child(n + 3) {
     display: none;
+  }
+}
+
+/* Phones: each role is a compact row (dates, logo, title, organisation)
+   that opens on tap to its bullets and projects. The whole row is the
+   button; a chevron turns when open. */
+@media (max-width: 760px) {
+  .roles {
+    gap: var(--s-4);
+  }
+
+  .toggle {
+    position: absolute;
+    inset: -6px -4px -6px calc(-1 * var(--s-6));
+    z-index: 1;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .chevron {
+    position: absolute;
+    top: 8px;
+    right: 4px;
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    transition: transform 300ms var(--ease);
+  }
+
+  .role[data-open] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .dates {
+    padding-right: 28px;
+  }
+
+  .head {
+    gap: var(--s-3);
+    margin-top: var(--s-1);
+  }
+
+  .head .mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .title {
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .org {
+    margin-top: 0;
+    font-size: var(--t-xs);
+  }
+
+  .role:not([data-open]) .body {
+    display: none;
+  }
+
+  .bullets {
+    margin-top: var(--s-3);
   }
 }
 

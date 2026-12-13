@@ -111,6 +111,21 @@
   }
 }
 
+@media (max-width: 760px) {
+  /* Phones: the summary, figures and link carry it; the topic list and
+     the publisher note are left for larger screens. */
+  .drafts,
+  .draftsTitle,
+  .note {
+    display: none;
+  }
+
+  .cta {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
 @media (max-width: 560px) {
   .grid {
     gap: var(--s-5);
