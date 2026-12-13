@@ -5,7 +5,7 @@
    field with a faint dot grid. */
 .stage {
   position: relative;
-  height: 672px;
+  height: 520px;
   overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid #e2e7ee;
@@ -26,6 +26,13 @@
 
 .nodeWrapWide {
   width: 1292px;
+}
+
+/* In the diagram the cards stay compact: no keyword chips (the phone list
+   and the tablet list keep them). */
+.nodeWrap .keys,
+.nodeWrapWide .keys {
+  display: none;
 }
 
 /* ---------- Role card (flow node and phone list) ---------- */
@@ -68,15 +75,10 @@
   line-height: 1.25;
 }
 
-/* Organisation on the left, dates on the right, on one line (the dates
-   drop below only if the line runs out of room). */
+/* Organisation and dates on one left-aligned line. */
 .cardMeta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  column-gap: 12px;
   margin-top: 3px;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.35;
   color: var(--muted);
 }

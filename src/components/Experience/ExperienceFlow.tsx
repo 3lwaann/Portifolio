@@ -29,11 +29,11 @@ const nodeTypes = { role: RoleNodeView };
    down to the start of the next. Card widths are set in Experience.module.css
    (.nodeWrap 392px, .nodeWrapWide 1292px = three columns with 58px gaps),
    so at full size the cards fill the board's width inside its 28px padding.
-   Rows sit 44px apart, just room for the links. */
+   Rows sit 36px apart, just room for the links. */
 const PER_ROW = 3;
 const COL = 450;
-const ROW = 230;
-const WIDE_ROW = 200;
+const ROW = 168;
+const WIDE_ROW = 162;
 const FIRST_COL_CENTRE = 196;
 const position = (j: number) => ({ x: (j % PER_ROW) * COL, y: WIDE_ROW + Math.floor(j / PER_ROW) * ROW });
 
