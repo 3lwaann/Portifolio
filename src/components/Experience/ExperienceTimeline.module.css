@@ -1,0 +1,313 @@
+/* Pinned year timeline (after Rishi Thakor's "My story"). Left five
+   columns: the year of the role in the middle of the screen, pinned under
+   the header. Right: the roles on a rail that fills down to the active one. */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  align-items: start;
+}
+
+.aside {
+  grid-column: 1 / span 5;
+  position: sticky;
+  top: calc(50vh - 7rem);
+  padding-block: var(--s-4);
+}
+
+.yearMask {
+  overflow: clip;
+  padding-bottom: 0.06em;
+}
+
+.year {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 2rem + 7vw, 9rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  animation: yearIn 700ms var(--ease) both;
+}
+
+.range {
+  margin-top: var(--s-4);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+
+.countNow {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.bar {
+  position: relative;
+  width: min(12rem, 40%);
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.barFill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 500ms var(--ease);
+}
+
+/* ---------- Roles on the rail ---------- */
+.rolesWrap {
+  grid-column: 7 / -1;
+  position: relative;
+  padding-left: var(--s-7);
+}
+
+.rail {
+  position: absolute;
+  top: 10px;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: var(--line);
+}
+
+.railFill {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  background: var(--ink);
+  transition: height 500ms var(--ease);
+}
+
+.roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-8);
+}
+
+.role {
+  position: relative;
+  transition: color 300ms var(--ease);
+}
+
+.marker {
+  position: absolute;
+  top: 4px;
+  left: calc(-1 * var(--s-7));
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line-ui);
+  transition:
+    background-color 300ms var(--ease),
+    border-color 300ms var(--ease),
+    transform 300ms var(--ease);
+}
+
+.dates {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+}
+
+/* Logo tile, or a monogram when there is no logo. */
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.mark img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+.mark[data-dark] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.mark[data-mono] {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.org {
+  margin-top: var(--s-1);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+
+.bullets {
+  margin: var(--s-4) 0 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-base);
+  line-height: 1.55;
+}
+
+.bullets li::marker {
+  color: var(--line-ui);
+}
+
+.projects {
+  list-style: none;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.projects li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-3);
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+  font-size: var(--t-sm);
+}
+
+.projectName {
+  font-weight: 600;
+}
+
+.projectStack {
+  color: var(--muted);
+}
+
+/* Once JavaScript runs: the active role in full ink, the rest muted. Muted
+   is #5a6576, 5.9:1 on white, so faded text stays readable. */
+.rolesWrap[data-ready] .role:not([data-active]) {
+  color: var(--muted);
+}
+
+.rolesWrap[data-ready] .role:not([data-active]) .bullets,
+.rolesWrap[data-ready] .role:not([data-active]) .projects {
+  color: var(--muted);
+}
+
+.role[data-past] .marker {
+  border-color: var(--ink);
+}
+
+.rolesWrap[data-ready] .role[data-active] .marker {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.15);
+}
+
+@keyframes yearIn {
+  from { transform: translateY(100%); }
+}
+
+/* ---------- Tablet and phone: the year sits in a bar under the header ---------- */
+@media (max-width: 860px) {
+  .timeline {
+    display: block;
+  }
+
+  .aside {
+    top: 64px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: var(--s-4);
+    row-gap: var(--s-1);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--s-3) var(--gutter);
+    margin-bottom: var(--s-5);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .year {
+    font-size: 2.5rem;
+  }
+
+  .range {
+    margin-top: 0;
+  }
+
+  .count {
+    margin: 0 0 0 auto;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  .rolesWrap {
+    padding-left: var(--s-6);
+  }
+
+  .marker {
+    left: calc(-1 * var(--s-6));
+  }
+
+  .roles {
+    gap: var(--s-7);
+  }
+
+  .title {
+    font-size: 1.375rem;
+  }
+
+  .bullets {
+    font-size: var(--t-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year {
+    animation: none;
+  }
+
+  .barFill,
+  .railFill,
+  .role,
+  .marker {
+    transition: none;
+  }
+}

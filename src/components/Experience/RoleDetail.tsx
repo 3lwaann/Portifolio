@@ -1,5 +1,5 @@
 import type { Role } from "../../content/experience";
-import styles from "./Experience.module.css";
+import styles from "./ExperienceTimeline.module.css";
 
 /** Logo tile for a role, or its monogram when there is no logo. */
 export function RoleMark({ role }: { role: Role }) {

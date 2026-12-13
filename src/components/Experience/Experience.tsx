@@ -1,56 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { experienceRoles } from "../../content/experience";
-import { useMediaQuery } from "../../hooks/useReducedMotion";
-import { FlowBoundary } from "../flow/FlowBoundary";
-import { RoleAccordion } from "./RoleAccordion";
-import { RoleCard } from "./RoleCard";
-import styles from "./Experience.module.css";
+import { ExperienceTimeline } from "./ExperienceTimeline";
 
-/* React Flow loads only on desktop, when the section is near. */
-const ExperienceFlow = lazy(() => import("./ExperienceFlow"));
-
-/** Phones, no-JS, and the fallback if the flow can't load: cards on a rail. */
-function RoleList() {
-  return (
-    <ol className={styles.list}>
-      {experienceRoles.map((role) => (
-        <li key={role.id} className={styles.listItem}>
-          <RoleCard role={role} />
-        </li>
-      ))}
-    </ol>
-  );
-}
-
+/* Experience: the pinned year timeline, on every screen size. */
 export function Experience() {
-  // The flow needs room to show its cards at full size; below that, the list.
-  const wide = useMediaQuery("(min-width: 1200px)");
-  // Phones get a tap-to-open list instead of full cards: far less scrolling.
-  const phone = useMediaQuery("(max-width: 760px)");
-  const [near, setNear] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !("IntersectionObserver" in window)) {
-      setNear(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setNear(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "600px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <section ref={ref} id="experience" className="section" aria-labelledby="experience-title">
+    <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="container">
         <div className="section-head">
           <div className="section-title-wrap">
@@ -63,23 +16,7 @@ export function Experience() {
           </p>
         </div>
 
-        {wide ? (
-          <>
-            {near ? (
-              <FlowBoundary fallback={<RoleList />}>
-                <Suspense fallback={<div className={styles.stage} aria-hidden="true" />}>
-                  <ExperienceFlow />
-                </Suspense>
-              </FlowBoundary>
-            ) : (
-              <div className={styles.stage} aria-hidden="true" />
-            )}
-          </>
-        ) : phone ? (
-          <RoleAccordion />
-        ) : (
-          <RoleList />
-        )}
+        <ExperienceTimeline />
       </div>
     </section>
   );

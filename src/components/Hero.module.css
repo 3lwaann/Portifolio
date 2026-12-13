@@ -1,9 +1,16 @@
-/* Hero, on the shared 12-column grid: the name, title, bio, buttons and the
-   three figures in the left seven columns; the portrait fills the right five,
-   its top level with the name and its bottom level with the figures. */
+/* Hero, after the Orvante reference (MotionSites): a soft blue studio-paper
+   panel the same colour as the portrait's backdrop, so the photo needs no
+   frame. It bleeds off the panel's top, right and bottom edges and its left
+   edge feathers into the paper. Text on the shared 12-column grid, left
+   seven columns. */
 .hero {
+  --paper: #e3eaf4;
   position: relative;
-  padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(3rem, 2rem + 3vw, 5rem);
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: var(--panel-inset);
+  background: var(--paper);
+  padding-block: clamp(2.5rem, 1rem + 4vw, 5rem) clamp(2.5rem, 1.5rem + 2.5vw, 4rem);
 }
 
 .grid {
@@ -26,6 +33,20 @@
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.04em;
+}
+
+/* Each word rises out of its own mask, staggered 110ms. */
+.mask {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+  animation: lineUp 1000ms var(--ease) both;
 }
 
 .title,
@@ -58,70 +79,89 @@
   margin-top: var(--s-6);
 }
 
-/* Portrait: spans the whole text block, so its top meets the top of the
-   name and its bottom meets the focus row. Absolutely placed inside, so the
-   photo never makes the hero taller than the words. */
+/* Portrait: reserves the right five columns, but the photo itself is
+   placed against the panel so it can run off three edges. */
 .figure {
-  position: relative;
   grid-column: 8 / -1;
   grid-row: 1 / span 5;
   min-height: 420px;
-  align-self: stretch;
   margin: 0;
-  /* Optical: the name's cap height starts a little below its line box. */
-  margin-top: 0.5vw;
 }
 
 .frame {
   position: absolute;
-  inset: 0;
-  border-radius: 28px;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 50%;
   overflow: hidden;
-  background: var(--surface);
-  box-shadow:
-    0 1px 2px rgba(15, 26, 42, 0.06),
-    0 30px 60px -30px rgba(15, 26, 42, 0.35);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%);
+  mask-image: linear-gradient(to right, transparent 0, #000 26%);
 }
 
 .frame picture {
   display: contents;
 }
 
+/* Taller than the frame so the slow scroll drift never shows an edge. */
 .frame img {
+  position: absolute;
+  top: -12%;
+  left: 0;
   display: block;
   width: 100%;
-  height: 100%;
+  height: 112%;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 30%;
 }
 
-/* ---------- Load-in: a short staggered rise, ending fully visible ---------- */
-.text > * {
+/* ---------- Load-in: the name rises line by line, the rest follows,
+   the photo settles out of a light blur. All of it ends fully visible. ---- */
+.text > :not(.name) {
   animation: rise 700ms var(--ease) both;
 }
 
-.text > :nth-child(2) { animation-delay: 70ms; }
-.text > :nth-child(3) { animation-delay: 140ms; }
-.text > :nth-child(4) { animation-delay: 210ms; }
-.text > :nth-child(5) { animation-delay: 280ms; }
+.text > :nth-child(2) { animation-delay: 260ms; }
+.text > :nth-child(3) { animation-delay: 320ms; }
+.text > :nth-child(4) { animation-delay: 380ms; }
+.text > :nth-child(5) { animation-delay: 440ms; }
 
 .frame {
-  animation: settle 900ms var(--ease) 120ms both;
+  animation: settle 1300ms var(--ease) 80ms both;
 }
 
+/* The photo drifts down at a fraction of the scroll, so the hero has depth
+   as you leave it. Browsers without scroll timelines keep it still. */
+@supports (animation-timeline: scroll()) {
+  .frame img {
+    animation: drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+
+@keyframes lineUp {
+  from { transform: translateY(105%); }
+}
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
 }
 
 @keyframes settle {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
 }
 
+@keyframes drift {
+  to { transform: translateY(10%); }
+}
 
 @media (prefers-reduced-motion: reduce) {
+  .word,
   .text > *,
-  .frame {
+  .frame,
+  .frame img {
     animation: none;
   }
 }
@@ -207,13 +247,18 @@
     align-self: start;
     margin-top: var(--s-5);
     aspect-ratio: 4 / 5;
+    z-index: auto;
     border-radius: 18px;
-    box-shadow: 0 14px 30px -22px rgba(15, 26, 42, 0.45);
+    -webkit-mask-image: none;
+    mask-image: none;
     animation: none;
   }
 
   .frame img {
+    position: static;
+    height: 100%;
     object-position: 50% 16%;
+    animation: none;
   }
 
   .bio {

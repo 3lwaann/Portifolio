@@ -180,53 +180,6 @@ export const experienceRoles: readonly Role[] = DISPLAY_ORDER.map((id) => {
   return role;
 });
 
-/**
- * The visual guide: one highlight line and a few keywords per role, written
- * as an overview, not CV bullets. Facts stay CV-backed; the CV itself is sent
- * on request by email.
- */
-export const roleHighlights: Record<string, { line: string; keywords: readonly string[] }> = {
-  "injaz-company": {
-    line: "First finance role: a student company's budget and 50+ investor records.",
-    keywords: ["Budgeting", "Records"],
-  },
-  afs: {
-    line: "Helped onboard 20+ merchants and kept 1,000+ client records accurate.",
-    keywords: ["Onboarding", "Data accuracy", "POS"],
-  },
-  poly: {
-    line: "Helped plan orientation for new students and shape alumni engagement.",
-    keywords: ["Events", "Engagement"],
-  },
-  nm: {
-    line: "Turned research into 100+ reports and visuals, and coordinated 40+ projects.",
-    keywords: ["Market research", "Reporting", "Zoho migration"],
-  },
-  bfb: {
-    line: "Researched Bahrain's fintech sector through case studies and interviews.",
-    keywords: ["Sector research", "Case studies", "Interviews"],
-  },
-  "injaz-events": {
-    line: "Turned youth event ideas into costed, partner-ready pitches.",
-    keywords: ["Proposals", "Costing", "Events"],
-  },
-  ga: {
-    line: "Building Python data skills through hands-on projects.",
-    keywords: ["Python", "EDA", "Streamlit"],
-  },
-};
-
-/** One colour per role for the flow (cards, links, keyword chips). */
-export const roleColors: Record<string, string> = {
-  "injaz-company": "#4d7c0f",
-  afs: "#0369a1",
-  poly: "#7c3aed",
-  nm: "#1f5fd0",
-  bfb: "#0f766e",
-  "injaz-events": "#be185d",
-  ga: "#c2410c",
-};
-
 const MONTHS =["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** "Jul 2024" → [2024, 7]; "Present" → the current month. */
