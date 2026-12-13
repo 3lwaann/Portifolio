@@ -43,8 +43,8 @@ const NODES: RoleNode[] = experienceRoles.map((role, i) => ({
 }));
 
 /**
- * Experience as a flow, most relevant first: tinted cards joined by links in
- * each role's colour. Hovering a card lights and animates the links around
+ * Experience as a flow, newest first: the current role across the top, then
+ * two rows read left to right, joined by links in each role's colour. Hovering a card lights and animates the links around
  * it. The layout is fixed and shown at full size (no drag, pan or zoom).
  */
 export default function ExperienceFlow() {

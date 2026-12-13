@@ -168,10 +168,11 @@ export const roles: readonly Role[] = [
 ];
 
 /**
- * Display order, the same on every screen size: the current General Assembly
- * fellowship first, then the two analyst roles, then the rest newest first.
+ * Display order, the same on every screen size: by date, newest first, so the
+ * line joining the cards reads as a timeline. (Nadher Media and Polytechnic
+ * both start in Jul 2024; Nadher Media ran longer, so it comes first.)
  */
-const DISPLAY_ORDER = ["ga", "nm", "bfb", "injaz-events", "poly", "afs", "injaz-company"] as const;
+const DISPLAY_ORDER = ["ga", "injaz-events", "bfb", "nm", "poly", "afs", "injaz-company"] as const;
 
 export const experienceRoles: readonly Role[] = DISPLAY_ORDER.map((id) => {
   const role = roles.find((r) => r.id === id);
