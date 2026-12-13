@@ -27,12 +27,14 @@ const nodeTypes = { role: RoleNodeView };
 /* The current fellowship runs full width across the top, then two rows of
    three that read left to right like text: the link at the end of a row wraps
    down to the start of the next. Card widths are set in Experience.module.css
-   (.nodeWrap 372px, .nodeWrapWide 1236px = three columns). */
+   (.nodeWrap 392px, .nodeWrapWide 1292px = three columns with 58px gaps),
+   so at full size the cards fill the board's width inside its 28px padding.
+   Rows sit 44px apart, just room for the links. */
 const PER_ROW = 3;
-const COL = 432;
-const ROW = 250;
-const WIDE_ROW = 230;
-const FIRST_COL_CENTRE = 186;
+const COL = 450;
+const ROW = 230;
+const WIDE_ROW = 200;
+const FIRST_COL_CENTRE = 196;
 const position = (j: number) => ({ x: (j % PER_ROW) * COL, y: WIDE_ROW + Math.floor(j / PER_ROW) * ROW });
 
 const NODES: RoleNode[] = experienceRoles.map((role, i) => ({
@@ -94,7 +96,7 @@ export default function ExperienceFlow() {
           onNodeMouseEnter={(_, n) => setHovered(n.id)}
           onNodeMouseLeave={() => setHovered(null)}
           fitView
-          fitViewOptions={{ padding: "32px", maxZoom: 1 }}
+          fitViewOptions={{ padding: "28px", maxZoom: 1 }}
           minZoom={0.6}
           maxZoom={1}
           nodesDraggable={false}

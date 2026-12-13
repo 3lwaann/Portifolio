@@ -20,8 +20,8 @@ export function RoleCard({ role, active = false, wide = false }: { role: Role; a
         <div className={styles.cardWho}>
           <h3 className={styles.cardTitle}>{role.title}</h3>
           <p className={`${styles.cardMeta} tnum`}>
-            {role.short}
-                    <span className={styles.metaDates}>{formatDates(role)}</span>
+            <span>{role.short}</span>
+            <span className={styles.cardDates}>{formatDates(role)}</span>
           </p>
         </div>
         {current && <span className={styles.now}>Now</span>}

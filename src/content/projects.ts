@@ -24,18 +24,18 @@ export interface Project {
  */
 export const projects: readonly Project[] = [
   {
-    id: "bank",
+    id: "jobtrak",
     group: "apps",
-    name: "Bank Earnings Research Lab",
-    kind: "Bank and fintech analysis",
+    name: "JobTrak",
+    kind: "Job search tracker",
     summary:
-      "Compares banks and fintechs over time, starting with BENEFIT and National Bank of Bahrain from their audited statements (FY2020 to FY2025). Every ratio shows its formula, and the research brief links each finding to the rows behind it.",
-    tags: ["JavaScript", "Financial ratios", "CSV import"],
-    links: [{ label: "Open the app", href: "https://bank-phi-sooty.vercel.app/", kind: "open" }],
+      "Tracks every job application in one place and shows how many applications it takes to land an interview. Before you apply, it checks how well you fit the job, points out what's weak and gives you a tailored resume to download.",
+    tags: ["Next.js", "Application tracking", "Resume matching"],
+    links: [{ label: "Open the app", href: "https://jobtrak.space/", kind: "open" }],
     shots: [
-      { src: "/images/projects/bank.webp", label: "Latest period comparison" },
-      { src: "/images/projects/bank-trends.webp", label: "Ratio trends" },
-      { src: "/images/projects/bank-brief.webp", label: "Research brief" },
+      { src: "/images/projects/jobtrak-home.webp", label: "The search at a glance" },
+      { src: "/images/projects/jobtrak-tracker.webp", label: "Every application in one list" },
+      { src: "/images/projects/jobtrak-analyze.webp", label: "Fit check and tailored resume" },
     ],
   },
   {
@@ -57,18 +57,18 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    id: "jobtrak",
+    id: "bank",
     group: "apps",
-    name: "JobTrak",
-    kind: "Job search tracker",
+    name: "Bank Earnings Research Lab",
+    kind: "Bank and fintech analysis",
     summary:
-      "Tracks every job application in one place and shows how many applications it takes to land an interview. Before you apply, it checks how well you fit the job, points out what's weak and gives you a tailored resume to download.",
-    tags: ["Next.js", "Application tracking", "Resume matching"],
-    links: [{ label: "Open the app", href: "https://jobtrak.space/", kind: "open" }],
+      "Compares banks and fintechs over time, starting with BENEFIT and National Bank of Bahrain from their audited statements (FY2020 to FY2025). Every ratio shows its formula, and the research brief links each finding to the rows behind it.",
+    tags: ["JavaScript", "Financial ratios", "CSV import"],
+    links: [{ label: "Open the app", href: "https://bank-phi-sooty.vercel.app/", kind: "open" }],
     shots: [
-      { src: "/images/projects/jobtrak-home.webp", label: "The search at a glance" },
-      { src: "/images/projects/jobtrak-tracker.webp", label: "Every application in one list" },
-      { src: "/images/projects/jobtrak-analyze.webp", label: "Fit check and tailored resume" },
+      { src: "/images/projects/bank.webp", label: "Latest period comparison" },
+      { src: "/images/projects/bank-trends.webp", label: "Ratio trends" },
+      { src: "/images/projects/bank-brief.webp", label: "Research brief" },
     ],
   },
   {

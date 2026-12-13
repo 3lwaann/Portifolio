@@ -1,9 +1,17 @@
 
-/* ---------- Flow stage (desktop) ---------- */
+/* ---------- Flow stage (desktop): a light dotted board ----------
+   The light sibling of the Skill map's dark board: same corners and width,
+   its edges flush with the section heading, white cards on a cool grey
+   field with a faint dot grid. */
 .stage {
   position: relative;
-  height: 770px;
+  height: 672px;
   overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid #e2e7ee;
+  background:
+    radial-gradient(circle at 1px 1px, #d3dae4 1px, transparent 1.5px) 0 0 / 22px 22px,
+    #f6f8fb;
 }
 
 .flowLayer {
@@ -13,11 +21,11 @@
 
 /* Shown at 100% scale, so these are the real reading sizes. */
 .nodeWrap {
-  width: 372px;
+  width: 392px;
 }
 
 .nodeWrapWide {
-  width: 1236px;
+  width: 1292px;
 }
 
 /* ---------- Role card (flow node and phone list) ---------- */
@@ -27,7 +35,9 @@
   border-radius: 16px;
   background: #fff;
   border: 1px solid #e2e7ee;
-  box-shadow: 0 1px 2px rgba(15, 26, 42, 0.04);
+  box-shadow:
+    0 1px 2px rgba(15, 26, 42, 0.05),
+    0 10px 24px -18px rgba(15, 26, 42, 0.3);
   transition:
     transform 350ms var(--ease),
     box-shadow 350ms var(--ease),
@@ -58,11 +68,21 @@
   line-height: 1.25;
 }
 
+/* Organisation on the left, dates on the right, on one line (the dates
+   drop below only if the line runs out of room). */
 .cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 12px;
   margin-top: 3px;
   font-size: 13px;
   line-height: 1.35;
   color: var(--muted);
+}
+
+.cardDates {
+  white-space: nowrap;
 }
 
 .now {
