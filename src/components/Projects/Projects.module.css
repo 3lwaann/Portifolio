@@ -1,3 +1,104 @@
+/* ---- A look inside: one row of real screens with captions ---- */
+.inside {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-bottom: var(--s-7);
+}
+
+.shot {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.shotFrame {
+  display: block;
+  margin-bottom: var(--s-3);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 26, 42, 0.05), 0 18px 30px -24px rgba(15, 26, 42, 0.35);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.shotFrame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.shot[aria-pressed="true"] .shotFrame {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 18px 30px -22px rgba(31, 95, 208, 0.55);
+}
+
+@media (hover: hover) {
+  .shot:hover .shotFrame {
+    transform: translateY(-3px);
+  }
+}
+
+.shot:focus-visible {
+  outline: none;
+}
+
+.shot:focus-visible .shotFrame {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.shotName {
+  font-size: var(--t-sm);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.shot[aria-pressed="true"] .shotName {
+  color: var(--accent);
+}
+
+.shotKind {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+
+/* Narrower screens: the row scrolls sideways instead of shrinking. */
+@media (max-width: 1000px) {
+  .inside {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 34%);
+    overflow-x: auto;
+    padding-bottom: var(--s-3);
+    scroll-snap-type: x mandatory;
+  }
+
+  .inside li {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shotFrame {
+    transition: none;
+  }
+}
+
 /* Projects: one explorer panel after alasmawi.dev/v1's repository panel, in
    this site's white and blue. Project tabs on the left, the chosen project on
    the right: its screens revolving on a 3D stage, then its details. */

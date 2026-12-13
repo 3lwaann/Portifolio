@@ -6,9 +6,11 @@ import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
-    <section id="contact" className={`section ${styles.section}`} aria-labelledby="contact-title">
+    <section id="contact" className="section section-panel" aria-labelledby="contact-title">
+      {/* One wide panel: the statement and button on the left; the card and
+          the contact list stacked on the right, both fully in view. */}
       <div className={`container ${styles.grid}`}>
-        <div>
+        <div className={styles.intro}>
           <div className="section-title-wrap">
             <h2 id="contact-title" className="section-title">
               Contact
@@ -21,9 +23,11 @@ export function Contact() {
             <Mail className="icon" aria-hidden="true" />
             Email me for my CV
           </a>
+        </div>
+        <div className={styles.side}>
+          <BusinessCard />
           <ContactList />
         </div>
-        <BusinessCard />
       </div>
     </section>
   );

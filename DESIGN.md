@@ -69,3 +69,12 @@ Phone landing (≤860px): white, like the rest of the site (the dark cover was t
 Phone tab bar (≤760px, `components/TabBar`), Liquid Glass style after the owner called the flat frosted version "cheap": a clear glass capsule (white at 40% over a 14px blur with 210% saturation), a 1px rim lit from one side whose light angle turns as the page scrolls (scroll-driven `--spec`), and soft inner light (brighter top, faint shade at the bottom). A glass bead marks the current tab: it stretches towards a new tab (leading edge first, springy), is thinner while it flies and wobbles as it lands (`jelly`). Pressing lifts the bead (scale 1.12/1.18, clearer, deeper shadow); sliding a finger along the bar drags the bead, swells the icon under it, and letting go scrolls to that section. Over sections marked `data-surface="dark"` (the stat band) the glass turns dark with light labels. Reduced motion: no stretch, wobble or rim motion.
 
 Skills network sized to fit one 900px screen with its heading: board 480px, area cards 300px wide, layout radii 500 x 165 (no overlaps, about 94% scale). Intro lines: Experience "Nearly 3 years of research, reporting and finance work, starting with the latest."; Skills "From research and analysis to the finance systems and tools I work with." The owner does not want "business development" mentioned in these intros.
+
+## 2026-12 layout pass (inspired by SevenGrid, YumLog, Tabella)
+
+- One 12-column grid (`--grid-gap`). Section heads: title in columns 1-6 at 56px (Bricolage Grotesque, `--font-display`), the intro from column 7 sitting on the title's baseline, actions (the Skills switch) closing the row.
+- Hero: name, title, bio, buttons and the three figures (plain numbers on an ink top rule) in columns 1-7; the portrait fills columns 8-12. The dark stat band is gone.
+- Soft panels (`.section-panel`): Report, Projects and Contact sit on #f4f6f9 rounded panels inset `--panel-inset` from the page edge; the container inside is narrowed so content stays on the same left edge as plain sections.
+- Projects: a "look inside" row of each project's first real screen with its name and kind above the explorer; choosing one selects it.
+- Contact: one wide panel, statement and button left, the card and contact list stacked right.
+- Education: the Languages line sits under the Education intro.

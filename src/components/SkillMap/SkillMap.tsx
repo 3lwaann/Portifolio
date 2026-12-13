@@ -45,19 +45,18 @@ export function SkillMap() {
   return (
     <section ref={ref} id="skills" className={`section ${styles.section}`} aria-labelledby="skills-title">
       <div className="container">
-        {/* Title and sub-header on the left, the view switch on the right,
-            both sitting on one baseline above the board. */}
-        <div className={styles.head}>
-          <div className={styles.headText}>
+        {/* The shared head: title left, intro and the view switch right. */}
+        <div className="section-head">
+          <div className="section-title-wrap">
             <h2 id="skills-title" className="section-title">
               Skills
             </h2>
-            <p className={styles.sub}>
-              From research and analysis to the finance systems and tools I work with.
-            </p>
           </div>
+          <p className="section-lede">
+            From research and analysis to the finance systems and tools I work with.
+          </p>
           {wide && (
-            <div className={styles.switch} role="group" aria-label="Skills view">
+            <div className={`section-actions ${styles.switch}`} role="group" aria-label="Skills view">
               <button type="button" aria-pressed={view === "network"} onClick={() => setChosen("network")}>
                 <Network className="icon" aria-hidden="true" />
                 Network

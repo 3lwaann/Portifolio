@@ -19,6 +19,8 @@
   --card-ink-2: #1c2a40;
 
   --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Headings and big figures: a grotesque with more character than Inter. */
+  --font-display: "Bricolage Grotesque Variable", var(--font);
 
   /* Type scale */
   --t-xs: 0.8125rem; /* 13 */
@@ -47,6 +49,12 @@
   --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
   --radius: 12px;
   --radius-lg: 18px;
+
+  /* One 12-column grid for every section head and two-part layout. */
+  --grid-gap: clamp(1rem, 0.4rem + 1.6vw, 2rem);
+  /* Soft panels sit this far in from the page edge. */
+  --panel-inset: clamp(8px, 1.7vw, 24px);
+  --panel-radius: clamp(20px, 2.2vw, 32px);
 
   /* Motion (M2 calm) */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);

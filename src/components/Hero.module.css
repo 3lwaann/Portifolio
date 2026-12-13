@@ -1,7 +1,6 @@
-/* Hero: a huge name on the left with the bio and buttons under it, and the
-   portrait on the right whose top lines up with the top of the name, so the
-   head sits level with the words. The photo is cropped to the text block's
-   height, never taller. */
+/* Hero, on the shared 12-column grid: the name, title, bio, buttons and the
+   three figures in the left seven columns; the portrait fills the right five,
+   its top level with the name and its bottom level with the figures. */
 .hero {
   position: relative;
   padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(3rem, 2rem + 3vw, 5rem);
@@ -9,8 +8,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(300px, 30vw, 430px);
-  column-gap: clamp(2rem, 1rem + 4vw, 6rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
   align-items: start;
 }
 
@@ -19,22 +18,21 @@
 }
 
 .name {
-  grid-column: 1;
+  grid-column: 1 / span 7;
   grid-row: 1;
   max-width: 10.5ch;
-  font-size: clamp(3.5rem, 0.5rem + 8vw, 9rem);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 1rem + 5.4vw, 6.5rem);
   font-weight: 700;
-  line-height: 0.92;
+  line-height: 0.95;
   letter-spacing: -0.04em;
 }
 
 .title,
 .bio,
 .actions,
-.title,
-.bio,
-.actions {
-  grid-column: 1;
+.stats {
+  grid-column: 1 / span 7;
 }
 
 .title {
@@ -65,12 +63,13 @@
    photo never makes the hero taller than the words. */
 .figure {
   position: relative;
-  grid-column: 2;
-  grid-row: 1 / span 6;
+  grid-column: 8 / -1;
+  grid-row: 1 / span 5;
+  min-height: 420px;
   align-self: stretch;
   margin: 0;
   /* Optical: the name's cap height starts a little below its line box. */
-  margin-top: 0.6vw;
+  margin-top: 0.5vw;
 }
 
 .frame {
@@ -127,62 +126,49 @@
   }
 }
 
-/* ---------- Highlights band: three ruled columns, big figures ---------- */
-.band {
-  background: var(--ink);
-  color: #fff;
-  padding-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-}
-
+/* ---------- Highlights: three plain figures on a top rule ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-block: 0;
+  column-gap: var(--grid-gap);
+  margin: var(--s-8) 0 0;
 }
 
 .stat {
   display: flex;
   flex-direction: column;
-  padding-inline: var(--s-6);
-}
-
-.stat:first-child {
-  padding-left: 0;
-}
-
-.stat + .stat {
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--ink);
 }
 
 .value {
-  font-size: clamp(2.75rem, 1rem + 3.6vw, 4.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.2rem + 2.2vw, 3.25rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   line-height: 1;
-  color: #9ec0ff;
+  color: var(--ink);
 }
 
 .label {
-  margin-top: var(--s-4);
-  max-width: 24em;
-  font-size: var(--t-base);
+  margin-top: var(--s-3);
+  font-size: var(--t-sm);
   font-weight: 500;
-  line-height: 1.45;
-  color: #fff;
-  text-wrap: balance;
+  line-height: 1.4;
+  color: var(--ink);
 }
 
 .source {
   margin-top: var(--s-2);
   font-size: var(--t-xs);
-  color: #a9b5c8;
+  color: var(--muted);
 }
 
 /* ---------- Tablet and phone: a white profile ----------
    The name, big, then the title in blue. Under it the photo (a rounded
    portrait) and the bio side by side, both starting on the same line, so
-   there is no empty space. The two buttons span the width under them, and
-   the stat band follows. */
+   there is no empty space. The two buttons span the width under them, then
+   the three figures as ruled rows. */
 @media (max-width: 860px) {
   .hero {
     padding-block: var(--s-6) var(--s-7);
@@ -272,32 +258,27 @@
   }
 
   .stats {
+    grid-column: 1 / -1;
+    grid-row: 5;
     grid-template-columns: 1fr;
+    margin-top: var(--s-7);
   }
 
   .stat {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-columns: 7rem minmax(0, 1fr);
     column-gap: var(--s-3);
     padding: var(--s-4) 0;
+    border-top: 1px solid var(--line);
   }
 
   .stat:first-child {
-    padding-top: 0;
-  }
-
-  .stat:last-child {
-    padding-bottom: 0;
-  }
-
-  .stat + .stat {
-    border-left: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top-color: var(--ink);
   }
 
   .value {
     grid-row: 1 / span 2;
-    font-size: 2.25rem;
+    font-size: 2.125rem;
   }
 
   .label {

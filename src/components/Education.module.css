@@ -112,24 +112,18 @@
   color: var(--accent);
 }
 
+/* Languages: a second line in the section's intro, on the right. */
 .languages {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--s-2);
-  margin-top: var(--s-6);
-  color: var(--muted);
+  display: block;
+  margin-top: var(--s-3);
   font-size: var(--t-sm);
-}
-
-.languages :global(.icon) {
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .languagesLabel {
   color: var(--ink);
   font-weight: 600;
-  margin-right: var(--s-2);
+  margin-right: var(--s-1);
 }
 
 @media (max-width: 900px) {

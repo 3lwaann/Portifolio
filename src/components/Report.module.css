@@ -1,26 +1,22 @@
-.section {
-  background: var(--surface);
-}
-
-.section + :global(.section) {
-  border-top: 0;
-}
-
+/* The shared 12-column grid: the title, role and figures in the left five
+   columns, the summary and topics from column 7, like every section head. */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--s-7) var(--s-8);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-7) var(--grid-gap);
   align-items: start;
+}
+
+.intro {
+  grid-column: 1 / span 5;
+}
+
+.body {
+  grid-column: 7 / -1;
 }
 
 .titleWrap {
   align-items: flex-start;
-}
-
-/* The report's name is long, so it runs a step smaller than other titles. */
-.titleWrap :global(.section-title) {
-  font-size: clamp(2.5rem, 0.8rem + 3.6vw, 4.5rem);
-  line-height: 1;
 }
 
 .role {
@@ -107,6 +103,11 @@
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro,
+  .body {
+    grid-column: 1;
   }
 }
 

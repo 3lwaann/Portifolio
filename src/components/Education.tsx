@@ -3,14 +3,30 @@ import { education, languages } from "../content/sections";
 import styles from "./Education.module.css";
 
 const logos: Record<string, { src: string; width: number; height: number }> = {
-  "General Assembly, Bahrain": { src: "/images/logos/general-assembly.png", width: 158, height: 160 },
-  "Bahrain Polytechnic University": { src: "/images/logos/poly.png", width: 1080, height: 1080 },
-  "APG School, Bahrain": { src: "/images/logos/apg.png", width: 158, height: 192 },
+  "General Assembly, Bahrain": {
+    src: "/images/logos/general-assembly.png",
+    width: 158,
+    height: 160,
+  },
+  "Bahrain Polytechnic University": {
+    src: "/images/logos/poly.png",
+    width: 1080,
+    height: 1080,
+  },
+  "APG School, Bahrain": {
+    src: "/images/logos/apg.png",
+    width: 158,
+    height: 192,
+  },
 };
 
 export function Education() {
   return (
-    <section id="education" className="section" aria-labelledby="education-title">
+    <section
+      id="education"
+      className="section"
+      aria-labelledby="education-title"
+    >
       <div className="container">
         <div className="section-head">
           <div className="section-title-wrap">
@@ -20,6 +36,10 @@ export function Education() {
           </div>
           <p className="section-lede">
             A banking and finance degree, now paired with hands-on data science.
+            <span className={styles.languages}>
+              <span className={styles.languagesLabel}>Languages</span>{" "}
+              {languages}
+            </span>
           </p>
         </div>
 
@@ -31,7 +51,14 @@ export function Education() {
                 <div className={styles.top}>
                   <span className={styles.logo}>
                     {logo ? (
-                      <img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" decoding="async" />
+                      <img
+                        src={logo.src}
+                        width={logo.width}
+                        height={logo.height}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
                     ) : (
                       <GraduationCap className="icon" aria-hidden="true" />
                     )}
@@ -40,20 +67,11 @@ export function Education() {
                 </div>
                 <h3 className={styles.title}>{e.qualification}</h3>
                 <p className={styles.school}>{e.school}</p>
-                {e.note && (
-                  <p className={styles.note}>
-                    {e.note}
-                  </p>
-                )}
+                {e.note && <p className={styles.note}>{e.note}</p>}
               </li>
             );
           })}
         </ol>
-
-        <p className={styles.languages}>
-          <span className={styles.languagesLabel}>Languages</span>
-          {languages}
-        </p>
       </div>
     </section>
   );
