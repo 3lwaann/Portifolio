@@ -96,7 +96,7 @@ export default function ExperienceFlow() {
           onNodeMouseEnter={(_, n) => setHovered(n.id)}
           onNodeMouseLeave={() => setHovered(null)}
           fitView
-          fitViewOptions={{ padding: "28px", maxZoom: 1 }}
+          fitViewOptions={{ padding: "28px", maxZoom: 0.9 }}
           minZoom={0.6}
           maxZoom={1}
           nodesDraggable={false}

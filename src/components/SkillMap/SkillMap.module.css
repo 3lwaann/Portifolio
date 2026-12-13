@@ -75,7 +75,7 @@
    behind the hub. The rest of the page stays white. */
 .stage {
   position: relative;
-  height: 600px;
+  height: 480px;
   border-radius: var(--radius-lg);
   border: 1px solid #0a1424;
   overflow: hidden;
@@ -275,7 +275,7 @@
 
 /* ---------- Area nodes: dark glass cards with a glowing edge ---------- */
 .node {
-  width: 250px;
+  width: 300px;
   padding: 11px 13px 13px;
   border-radius: 12px;
   background: #0f1e35;

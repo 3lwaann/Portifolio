@@ -53,7 +53,7 @@ export function SkillMap() {
               Skills
             </h2>
             <p className={styles.sub}>
-              Seven areas I work across, from research and analysis to the tools and systems behind them.
+              From research and analysis to the finance systems and tools I work with.
             </p>
           </div>
           {wide && (

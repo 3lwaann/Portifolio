@@ -59,7 +59,7 @@ export function Experience() {
             </h2>
           </div>
           <p className="section-lede">
-            Nearly 3 years across research, business development and finance roles, listed newest first.
+            Nearly 3 years of research, reporting and finance work, starting with the latest.
           </p>
         </div>
 
