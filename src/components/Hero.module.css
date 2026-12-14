@@ -128,6 +128,21 @@
   color: var(--muted);
 }
 
+/* Where each figure comes from; pinned to the bottom so the three
+   company names sit on one line whatever the label length. */
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.source {
+  margin-top: auto;
+  padding-top: var(--s-2);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--accent);
+}
+
 .bio,
 .actions,
 .stats {

@@ -86,6 +86,7 @@ export function Hero() {
               <div key={h.label} className={styles.stat}>
                 <dt className={`${styles.value} tnum`}>{h.value}</dt>
                 <dd className={styles.label}>{h.short}</dd>
+                <dd className={styles.source}>{h.source.split(",")[0]}</dd>
               </div>
             ))}
           </dl>

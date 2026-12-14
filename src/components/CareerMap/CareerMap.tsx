@@ -34,10 +34,10 @@ type ResultNode = Node<{ value?: string; label: string } & Lit, "result">;
 type HeadNode = Node<{ label: string }, "head">;
 type MapNode = RoleNode | SkillNode | ResultNode | HeadNode;
 
-const COL = { role: 0, skill: 290, result: 560 };
-const ROLE_GAP = 78;
-const SKILL_GAP = 96;
-const RESULT_GAP = 58;
+const COL = { role: 0, skill: 430, result: 660 };
+const ROLE_GAP = 84;
+const SKILL_GAP = 112;
+const RESULT_GAP = 63;
 
 const centred = (i: number, n: number, gap: number) => (i - (n - 1) / 2) * gap;
 const colour = (skillId: string) =>
@@ -120,7 +120,7 @@ const nodeTypes = {
 const off: Lit = { lit: false, dim: false };
 
 function layout(): MapNode[] {
-  const top = centred(0, experienceRoles.length, ROLE_GAP) - 72;
+  const top = centred(0, experienceRoles.length, ROLE_GAP) - 64;
   const heads: HeadNode[] = [
     ["Roles", COL.role],
     ["Skills", COL.skill],
@@ -220,6 +220,25 @@ const FIT = {
   padding: { top: "28px", bottom: "104px", left: "28px", right: "28px" },
 } as const;
 
+/** Fit the map, then centre it in the space above the info strip. */
+async function fitBoard(
+  rf: ReactFlowInstance<MapNode, FlowEdgeType> | null,
+  el: HTMLElement | null,
+  duration = 0,
+) {
+  if (!rf || !el) return;
+  await rf.fitView(FIT);
+  const { x, y, zoom } = rf.getViewport();
+  const b = rf.getNodesBounds(rf.getNodes());
+  const top = b.y * zoom + y;
+  const bottom = (b.y + b.height) * zoom + y;
+  const want = (28 + (el.clientHeight - 104)) / 2;
+  await rf.setViewport(
+    { x, y: y + want - (top + bottom) / 2, zoom },
+    duration ? { duration } : undefined,
+  );
+}
+
 /**
  * Career map: six roles, the skills each used and what came of it, as a
  * live React Flow board. The light moves from role to role on its own;
@@ -314,7 +333,7 @@ export default function CareerMap() {
   useEffect(() => {
     const el = board.current;
     if (!el || !("ResizeObserver" in window)) return;
-    const ro = new ResizeObserver(() => void instance.current?.fitView(FIT));
+    const ro = new ResizeObserver(() => void fitBoard(instance.current, el));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -341,6 +360,7 @@ export default function CareerMap() {
           onPaneClick={() => setPicked(null)}
           onInit={(rf) => {
             instance.current = rf;
+            void fitBoard(rf, board.current);
           }}
           nodeOrigin={[0, 0.5]}
           fitView
@@ -391,7 +411,7 @@ export default function CareerMap() {
                 setNodes(NODES);
                 window.requestAnimationFrame(
                   () =>
-                    void instance.current?.fitView({ ...FIT, duration: 400 }),
+                    void fitBoard(instance.current, board.current, 400),
                 );
               }}
             >
@@ -424,29 +444,38 @@ export default function CareerMap() {
 
 type PhoneNode = RoleNode | SkillNode | ResultNode;
 
-/** One role's path, laid out as a small tree: the role on top, its skills
- *  down the left, what they produced on the right. */
-function phoneLayout(roleId: string): {
-  nodes: PhoneNode[];
-  edges: FlowEdgeType[];
-} {
+const TRUNK = 30; // where skills start, right of the role's trunk line
+const ROW = 74; // centre-to-centre distance between rows
+const TOP = 112; // centre of the first row
+
+/**
+ * One role's path, laid out edge to edge for a board `w` px wide: the role
+ * card across the top, its skills down the left joined to it by a trunk
+ * line, and what they produced as figure cards on the right.
+ */
+function phoneLayout(
+  roleId: string,
+  w: number,
+): { nodes: PhoneNode[]; edges: FlowEdgeType[]; height: number } {
   const role = experienceRoles.find((r) => r.id === roleId);
   const lines = mapLinks.filter(([r]) => r === roleId);
   const skills = [...new Set(lines.map(([, s]) => s))];
   const results = [...new Set(lines.map(([, , r]) => r))];
-  const rows = Math.max(skills.length, results.length);
-  const top = 96;
-  const skillGap =
-    rows > 1 ? ((rows - 1) * 62) / Math.max(skills.length - 1, 1) : 0;
-  const resultGap =
-    rows > 1 ? ((rows - 1) * 62) / Math.max(results.length - 1, 1) : 0;
+  const rows = Math.max(skills.length, results.length, 1);
+  const skillW = Math.round(Math.min(150, Math.max(112, (w - TRUNK) * 0.46)));
+  const resultX = TRUNK + skillW + 18;
+  const resultW = w - resultX;
+  // A column with fewer cards than rows is spread over the same height.
+  const yFor = (i: number, n: number) =>
+    TOP + (n === 1 ? ((rows - 1) * ROW) / 2 : (i * (rows - 1) * ROW) / (n - 1));
   const on: Lit = { lit: true, dim: false };
   const nodes: PhoneNode[] = [];
   if (role)
     nodes.push({
       id: role.id,
       type: "role",
-      position: { x: 0, y: 0 },
+      position: { x: 0, y: 34 },
+      style: { width: w },
       data: { role, ...on },
       draggable: false,
     });
@@ -456,10 +485,8 @@ function phoneLayout(roleId: string): {
       nodes.push({
         id: `s-${id}`,
         type: "skill",
-        position: {
-          x: 34,
-          y: top + (skills.length === 1 ? ((rows - 1) * 62) / 2 : i * skillGap),
-        },
+        position: { x: TRUNK, y: yFor(i, skills.length) },
+        style: { width: skillW },
         data: { label: s.label, color: s.color, ...on },
         draggable: false,
       });
@@ -470,12 +497,8 @@ function phoneLayout(roleId: string): {
       nodes.push({
         id: `r-${id}`,
         type: "result",
-        position: {
-          x: 196,
-          y:
-            top +
-            (results.length === 1 ? ((rows - 1) * 62) / 2 : i * resultGap),
-        },
+        position: { x: resultX, y: yFor(i, results.length) },
+        style: { width: resultW },
         data: { value: r.value, label: r.label, ...on },
         draggable: false,
       });
@@ -506,14 +529,15 @@ function phoneLayout(roleId: string): {
       });
     }
   });
-  return { nodes, edges };
+  return { nodes, edges, height: TOP + (rows - 1) * ROW + 40 };
 }
 
 /**
- * The career map on phones: the six roles as chips, and a small live
- * board for the chosen one (role, the skills it used, what came of it).
- * The light moves role to role on its own; tapping a chip picks one and
- * stops it. The board takes no touches, so the page always scrolls.
+ * The career map on phones. A row of the six company logos picks the
+ * role (the light moves along them on its own until one is tapped); the
+ * board below is laid out to the phone's full width: the role, the skills
+ * it used and the figures that came of it. The board takes no touches,
+ * so swipes always scroll the page.
  */
 export function CareerMapPhone() {
   const reduceMotion = usePrefersReducedMotion();
@@ -526,29 +550,31 @@ export function CareerMapPhone() {
     if (still) return;
     const t = window.setInterval(
       () => setSpot((s) => (s + 1) % experienceRoles.length),
-      3600,
+      4000,
     );
     return () => window.clearInterval(t);
   }, [still]);
 
+  // The board is laid out to its real width.
+  const box = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(300);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => setW(Math.floor(el.clientWidth));
+    measure();
+    if (!("ResizeObserver" in window)) return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const index = picked ?? spot;
   const role = experienceRoles[index];
-  const { nodes, edges } = useMemo(
-    () => phoneLayout(role?.id ?? ""),
-    [role?.id],
+  const { nodes, edges, height } = useMemo(
+    () => phoneLayout(role?.id ?? "", w),
+    [role?.id, w],
   );
-
-  // Keep the chosen chip in view inside the chip row.
-  const chips = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const row = chips.current;
-    const chip = row?.children[index] as HTMLElement | undefined;
-    if (!row || !chip) return;
-    row.scrollTo({
-      left: chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2,
-      behavior: "smooth",
-    });
-  }, [index]);
 
   return (
     <div
@@ -556,7 +582,13 @@ export function CareerMapPhone() {
       data-paused={paused || undefined}
     >
       <div className={styles.phoneTop}>
-        <p className={styles.phoneHead}>Career map</p>
+        <p className={styles.phoneHead}>
+          Career map
+          <span className="tnum">
+            {" "}
+            {index + 1} of {experienceRoles.length}
+          </span>
+        </p>
         {!reduceMotion && (
           <button
             type="button"
@@ -573,29 +605,38 @@ export function CareerMapPhone() {
           </button>
         )}
       </div>
-      <div ref={chips} className={styles.chips} role="group" aria-label="Roles">
+
+      <div className={styles.picker} role="group" aria-label="Roles">
         {experienceRoles.map((r, i) => (
           <button
             key={r.id}
             type="button"
-            className={styles.chip}
+            className={styles.pick}
             aria-pressed={i === index}
+            aria-label={`${r.title}, ${r.short}`}
             onClick={() => setPicked(i)}
           >
-            {r.short}
+            <span className={styles.pickLogo} data-dark={r.logo?.dark || undefined}>
+              {r.logo ? (
+                <img src={r.logo.src} alt="" width={r.logo.width} height={r.logo.height} />
+              ) : (
+                r.monogram
+              )}
+            </span>
           </button>
         ))}
       </div>
-      <div key={role?.id} className={styles.phoneFlow} aria-hidden="true">
+
+      <div ref={box} className={styles.phoneFlow} style={{ height }} aria-hidden="true">
         <ReactFlow
+          key={`${role?.id}-${w}`}
           nodes={nodes}
           edges={edges}
           nodeTypes={nodeTypes}
           edgeTypes={edgeTypes}
           nodeOrigin={[0, 0.5]}
-          fitView
-          fitViewOptions={{ padding: "16px", maxZoom: 1 }}
-          minZoom={0.5}
+          defaultViewport={{ x: 0, y: 0, zoom: 1 }}
+          minZoom={1}
           maxZoom={1}
           nodesDraggable={false}
           nodesConnectable={false}
@@ -611,6 +652,7 @@ export function CareerMapPhone() {
           proOptions={{ hideAttribution: true }}
         />
       </div>
+
       {role && (
         <p className={styles.phoneInfo}>
           <span className="tnum">{formatDates(role)}.</span> {role.bullets[0]}
