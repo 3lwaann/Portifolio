@@ -105,7 +105,7 @@
     position: relative;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     margin: 0;
     padding: 0;
   }
@@ -151,7 +151,7 @@
   }
 
   .bar[data-tone="dark"] .item[aria-current] {
-    color: #a9c8ff;
+    color: #ff8a47;
   }
 
   /* ---------- The bead ---------- */
@@ -159,8 +159,8 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(var(--i) * 100% / 6);
-    right: calc((5 - var(--i)) * 100% / 6);
+    left: calc(var(--i) * 100% / 5);
+    right: calc((4 - var(--i)) * 100% / 5);
     opacity: 0;
     transition:
       left 480ms var(--spring) 60ms,
@@ -183,8 +183,8 @@
 
   /* Under a finger it follows the finger directly, one tab wide. */
   .bead[data-dragging] {
-    left: clamp(0px, calc(var(--x) * 1px - 100% / 12), calc(100% * 5 / 6));
-    right: clamp(0px, calc(100% - var(--x) * 1px - 100% / 12), calc(100% * 5 / 6));
+    left: clamp(0px, calc(var(--x) * 1px - 100% / 10), calc(100% * 4 / 5));
+    right: clamp(0px, calc(100% - var(--x) * 1px - 100% / 10), calc(100% * 4 / 5));
     transition:
       opacity 250ms ease,
       transform 380ms var(--spring);
@@ -244,10 +244,6 @@
     }
   }
 
-  /* Room at the bottom of the page, so the bar never covers the footer. */
-  :global(body) {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
-  }
 }
 
 /* The rim light turns as the page scrolls, where browsers can do that. */

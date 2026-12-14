@@ -295,4 +295,9 @@
   .grid {
     gap: var(--s-5);
   }
+
+  /* The footer below is the same slate, so no band-sized gap between them. */
+  .band.band {
+    padding-bottom: var(--s-6);
+  }
 }

@@ -116,7 +116,7 @@ export function TabBar({ current }: { current: string | null }) {
       raf = 0;
       const y = window.innerHeight - 46;
       let d = false;
-      document.querySelectorAll<HTMLElement>('[data-surface="dark"]').forEach((el) => {
+      document.querySelectorAll<HTMLElement>('[data-surface="dark"], .band-dark').forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.top <= y && r.bottom >= y) d = true;
       });

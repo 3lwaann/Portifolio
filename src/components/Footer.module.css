@@ -105,12 +105,19 @@
 
 /* Phones: the tab bar and Contact already carry these links. */
 @media (max-width: 760px) {
+  /* The footer's own colour runs under the floating section bar. */
+  .footer {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
   .col {
     display: none;
   }
 
+  /* The contact list above already ends on a rule. */
   .cols {
-    padding-block: var(--s-5);
+    border-top: 0;
+    padding-block: var(--s-2) var(--s-5);
   }
 
   .footer {
