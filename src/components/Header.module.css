@@ -2,7 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(232, 234, 238, 0.97);
+  color: var(--ink);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
@@ -21,7 +22,7 @@
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: linear-gradient(90deg, rgba(31, 95, 208, 0.35), var(--accent));
+  background: linear-gradient(90deg, rgba(255, 107, 26, 0.35), var(--accent));
   transform-origin: left center;
   transform: scaleX(0);
   display: none;
@@ -129,8 +130,8 @@
     min-height: 40px;
     padding: 0 14px 0 12px;
     border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
+    background: var(--tangelo);
+    color: #1e2a38;
     font-size: var(--t-xs);
     font-weight: 600;
     text-decoration: none;

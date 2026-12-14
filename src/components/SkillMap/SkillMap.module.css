@@ -28,9 +28,9 @@
 }
 
 .switch button[aria-pressed="true"] {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 8px 18px -10px rgba(31, 95, 208, 0.8);
+  background: var(--tangelo);
+  color: #1e2a38;
+  box-shadow: 0 8px 18px -10px rgba(255, 107, 26, 0.8);
 }
 
 @media (hover: hover) {
@@ -46,13 +46,12 @@
   position: relative;
   height: 480px;
   border-radius: var(--radius-lg);
-  border: 1px solid #0a1424;
+  border: 1px solid rgba(241, 243, 247, 0.1);
   overflow: hidden;
   background:
-    linear-gradient(rgba(130, 170, 230, 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
-    linear-gradient(90deg, rgba(130, 170, 230, 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
-    #0a1424;
-  box-shadow: 0 30px 60px -36px rgba(10, 20, 36, 0.7);
+    radial-gradient(50% 60% at 50% 50%, rgba(255, 107, 26, 0.16), transparent 70%),
+    rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 40px 80px -40px rgba(0, 0, 0, 0.6);
 }
 
 .flow,
@@ -247,7 +246,7 @@
   width: 300px;
   padding: 11px 13px 13px;
   border-radius: 12px;
-  background: #0f1e35;
+  background: #3a4b61;
   border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
@@ -316,7 +315,7 @@
 }
 
 .tab[aria-selected="true"] .pad {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .nodeChips {
@@ -356,7 +355,7 @@
   margin-bottom: var(--s-4);
   padding: var(--s-5);
   border-radius: var(--radius);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid #e2e7ee;
   transition:
     transform 450ms var(--ease),
@@ -367,7 +366,7 @@
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--c) 40%, #fff);
+    border-color: color-mix(in srgb, var(--c) 40%, #3a4b61);
     box-shadow: 0 16px 30px -22px color-mix(in srgb, var(--c) 60%, transparent);
   }
 }
@@ -404,9 +403,9 @@
   align-items: center;
   padding: 4px 11px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--c) 14%, #fff);
-  background: color-mix(in srgb, var(--c) 7%, #fff);
-  color: #2b3a4f;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, #3a4b61);
+  background: color-mix(in srgb, var(--c) 14%, #3a4b61);
+  color: var(--ink);
   font-size: var(--t-xs);
   font-weight: 500;
 }
@@ -478,10 +477,10 @@
 
 /* The chosen area matches the Network/Grid switch: solid blue, white text. */
 .tab[aria-selected="true"] {
-  border-color: color-mix(in srgb, var(--c) 55%, #0f1a2a);
-  background: color-mix(in srgb, var(--c) 55%, #0f1a2a);
+  border-color: color-mix(in srgb, var(--c) 45%, #2f3e52);
+  background: color-mix(in srgb, var(--c) 45%, #2f3e52);
   color: #fff;
-  box-shadow: 0 8px 18px -12px rgba(31, 95, 208, 0.8);
+  box-shadow: 0 8px 18px -12px rgba(255, 107, 26, 0.8);
 }
 
 .tabPanels {
@@ -492,9 +491,9 @@
 .tabPanel {
   grid-area: 1 / 1;
   padding: 16px;
-  border: 1px solid #e2e7ee;
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.04);
   opacity: 0;
   visibility: hidden;
   transform: translateY(6px);

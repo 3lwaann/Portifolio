@@ -16,7 +16,8 @@ body {
   font-size: var(--t-base);
   line-height: 1.55;
   color: var(--ink);
-  background: var(--bg);
+  /* Aluminium under everything; every band paints its own background. */
+  background: var(--aluminium);
   font-feature-settings: "cv11", "ss03";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -104,6 +105,33 @@ button {
 
 .section {
   padding-block: var(--section-y);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Dark bands get a faint grid and a soft tangelo glow at the top edge, so each
+   band reads as its own surface. */
+.band-dark.section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(150, 175, 205, 0.16), transparent 70%),
+    radial-gradient(40% 40% at 0% 100%, rgba(232, 234, 238, 0.05), transparent 70%),
+    var(--bg);
+}
+
+.band-dark.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(241, 243, 247, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(241, 243, 247, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  pointer-events: none;
 }
 
 /* A soft panel: a light grey rounded block inset from the page edge, for
@@ -314,20 +342,21 @@ button {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #fff;
+  background: var(--tangelo);
+  color: #1e2a38;
+  box-shadow: 0 8px 24px -10px rgba(255, 107, 26, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .btn-secondary {
-  background: var(--bg);
+  background: transparent;
   color: var(--ink);
   border-color: var(--line-ui);
 }
 
 @media (hover: hover) {
   .btn-primary:hover {
-    background: var(--accent-hover);
-    color: #fff;
+    background: #ff8240;
+    color: #1e2a38;
   }
 
   .btn-secondary:hover {

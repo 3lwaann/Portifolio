@@ -130,7 +130,7 @@ export function ExperienceTimeline() {
               </div>
               <div id={`role-body-${r.id}`} className={styles.body}>
                 <ul className={styles.bullets}>
-                  {r.bullets.slice(0, 3).map((b) => (
+                  {r.bullets.slice(0, 2).map((b) => (
                     <li key={b}>{b}</li>
                   ))}
                 </ul>

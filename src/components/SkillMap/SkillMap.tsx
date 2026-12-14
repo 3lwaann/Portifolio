@@ -43,7 +43,7 @@ export function SkillMap() {
   const showNetwork = view === "network" && near;
 
   return (
-    <section ref={ref} id="skills" className={`section ${styles.section}`} aria-labelledby="skills-title">
+    <section ref={ref} id="skills" className={`band-dark section ${styles.section}`} aria-labelledby="skills-title">
       <div className="container">
         {/* The shared head: title left, intro and the view switch right. */}
         <div className="section-head">

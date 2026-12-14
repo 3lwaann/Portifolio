@@ -1,0 +1,371 @@
+/* Career map board: a glass panel on the dark hero band. Three columns of
+   cards (roles, skills, results) joined by coloured links; the lit path
+   is full strength and the rest steps back. */
+.board,
+.phone {
+  background-color: #2f3e52;
+}
+
+.board {
+  position: relative;
+  height: 100%;
+  min-height: 520px;
+  border-radius: 22px;
+  border: 1px solid rgba(241, 243, 247, 0.12);
+  background:
+    radial-gradient(70% 60% at 60% 40%, rgba(150, 175, 205, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)),
+    #2f3e52;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 50px 90px -50px rgba(30, 42, 56, 0.75);
+  overflow: hidden;
+}
+
+.flow {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Cards ---------- */
+.head {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #a0a9c2;
+  white-space: nowrap;
+}
+
+.role,
+.skill,
+.result {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(241, 243, 247, 0.12);
+  background: #3a4b61;
+  color: #f1f3f7;
+  cursor: grab;
+  transition:
+    opacity 300ms var(--ease),
+    border-color 300ms var(--ease),
+    box-shadow 300ms var(--ease),
+    transform 300ms var(--ease);
+}
+
+.role:active,
+.skill:active,
+.result:active {
+  cursor: grabbing;
+}
+
+[data-dim] {
+  opacity: 0.42;
+}
+
+.role {
+  gap: 10px;
+  width: 218px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 14px;
+}
+
+.role[data-lit] {
+  border-color: rgba(255, 138, 71, 0.7);
+  box-shadow: 0 0 0 4px rgba(255, 107, 26, 0.16), 0 14px 30px -14px rgba(255, 107, 26, 0.7);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #fff;
+  color: #2f3e52;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.logo[data-dark] {
+  background: #2f3e52;
+  box-shadow: inset 0 0 0 1px rgba(241, 243, 247, 0.16);
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.roleText {
+  display: grid;
+  min-width: 0;
+}
+
+.roleTitle {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.roleOrg {
+  font-size: 11px;
+  color: #c2c9da;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.skill {
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.skill[data-lit] {
+  border-color: color-mix(in srgb, var(--c) 70%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent), 0 0 28px -6px var(--c);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+
+.result {
+  gap: 8px;
+  width: 238px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.result[data-lit] {
+  border-color: rgba(255, 107, 26, 0.6);
+  box-shadow: 0 0 0 4px rgba(255, 107, 26, 0.1), 0 14px 30px -16px rgba(255, 107, 26, 0.6);
+}
+
+.value {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ff8a47;
+}
+
+.resultLabel {
+  font-weight: 500;
+}
+
+/* React Flow handles: invisible anchors only. */
+.board :global(.react-flow__handle) {
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+}
+
+/* ---------- Details strip along the bottom ---------- */
+.strip {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 62px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(241, 243, 247, 0.1);
+  background: rgba(47, 62, 82, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  animation: infoIn 400ms var(--ease) both;
+}
+
+.infoTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f1f3f7;
+}
+
+.infoMeta {
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #c2c9da;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 243, 247, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f1f3f7;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.control[aria-pressed] {
+  padding: 0;
+}
+
+@media (hover: hover) {
+  .control:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(241, 243, 247, 0.36);
+  }
+}
+
+@keyframes infoIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info {
+    animation: none;
+  }
+}
+
+/* ---------- Phone ---------- */
+.phone {
+  position: relative;
+  display: grid;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: 20px;
+  border: 1px solid rgba(241, 243, 247, 0.12);
+  background-image: radial-gradient(80% 60% at 100% 0%, rgba(150, 175, 205, 0.18), transparent 70%);
+  color: #f1f3f7;
+  box-shadow: 0 30px 60px -30px rgba(30, 42, 56, 0.7);
+}
+
+.phoneTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.phoneHead {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: #c2c9da;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  margin-inline: calc(-1 * var(--s-4));
+  padding: 2px var(--s-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(241, 243, 247, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f1f3f7;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: #ff6b1a;
+  background: #ff6b1a;
+  color: #1e2a38;
+}
+
+.phoneFlow {
+  position: relative;
+  height: 220px;
+  animation: infoIn 450ms var(--ease) both;
+}
+
+/* The board takes no touches: swipes always scroll the page. */
+.phoneFlow :global(.react-flow) {
+  pointer-events: none;
+}
+
+.phone .result {
+  width: 168px;
+}
+
+.phone .role {
+  width: 232px;
+}
+
+.phoneInfo {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c2c9da;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.phoneInfo span {
+  font-weight: 600;
+  color: #f1f3f7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phoneFlow {
+    animation: none;
+  }
+}

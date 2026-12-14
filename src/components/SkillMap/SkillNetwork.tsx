@@ -95,8 +95,8 @@ function CoreNodeView() {
         <svg viewBox="0 0 132 132" className={styles.hex}>
           <defs>
             <linearGradient id="hex-face" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#173158" />
-              <stop offset="1" stopColor="#0b1a31" />
+              <stop offset="0" stopColor="#46586f" />
+              <stop offset="1" stopColor="#1e2a38" />
             </linearGradient>
           </defs>
           <g className={styles.pins}>

@@ -175,7 +175,7 @@ function ProjectRows() {
 export function Projects() {
   const phone = useMediaQuery("(max-width: 760px)");
   return (
-    <section id="projects" className="section" aria-labelledby="projects-title">
+    <section id="projects" className="band-dark section" aria-labelledby="projects-title">
       <div className="container">
         <div className="section-head">
           <div className="section-title-wrap">

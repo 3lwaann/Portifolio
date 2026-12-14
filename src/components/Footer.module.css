@@ -1,7 +1,8 @@
 /* Footer: three columns on the shared grid over a hairline, then a bottom
    line. Compact, plain links, no boxes. */
 .footer {
-  margin-top: var(--s-8);
+  background: var(--bg);
+  color: var(--ink);
   padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom));
   font-size: var(--t-sm);
 }
@@ -12,7 +13,7 @@
   column-gap: var(--grid-gap);
   row-gap: var(--s-6);
   padding-block: var(--s-6);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 
 .who {
@@ -113,6 +114,6 @@
   }
 
   .footer {
-    margin-top: var(--s-6);
+    margin-top: 0;
   }
 }

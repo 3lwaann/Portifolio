@@ -6,7 +6,7 @@ import styles from "./Footer.module.css";
  * contact details, then a bottom line with the copyright and Back to top. */
 export function Footer() {
   return (
-    <footer className={styles.footer}>
+    <footer className={`band-dark ${styles.footer}`}>
       <div className="container">
         <div className={styles.cols}>
           <div className={styles.who}>

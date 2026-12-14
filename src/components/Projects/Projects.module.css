@@ -44,7 +44,7 @@
 
 .shot[aria-selected="true"] .shotFrame {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 18px 30px -22px rgba(31, 95, 208, 0.55);
+  box-shadow: 0 0 0 1px var(--accent), 0 18px 30px -22px rgba(255, 107, 26, 0.55);
 }
 
 @media (hover: hover) {
@@ -314,7 +314,7 @@
 
 @media (hover: hover) {
   .ctrl:hover {
-    border-color: rgba(31, 95, 208, 0.45);
+    border-color: rgba(255, 107, 26, 0.45);
     color: var(--accent);
   }
 }
@@ -346,7 +346,7 @@
 
 .dotBtn[aria-current] span {
   width: 22px;
-  background: var(--accent);
+  background: var(--tangelo);
 }
 
 /* ---- Details ---- */
@@ -403,8 +403,8 @@
 .live {
   padding: 0 18px;
   border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--tangelo);
+  color: #1e2a38;
 }
 
 .repo {
@@ -507,7 +507,7 @@
   }
 
   .tab[aria-selected="true"] {
-    border-color: rgba(31, 95, 208, 0.5);
+    border-color: rgba(255, 107, 26, 0.5);
     box-shadow: none;
   }
 

@@ -1,22 +1,31 @@
-/* Direction: "Modern analyst". P2 graphite + analyst blue, T1 Inter, L2 grid.
-   Contrast (on #fff): ink 17.5, muted 5.9, accent 5.8; on --surface: muted 5.45, accent 5.38. */
+/* Direction (2026-12-14, owner's palette): Starlight Aluminium 60% (light
+   bands), Slate Indigo 30% (dark bands, the career map), Tangelo Flash
+   #ff6b1a 10% (accent). Tangelo is never body text on aluminium: text
+   accents use burnt tangelo #b8400b; filled buttons are tangelo with slate text.
+   Contrast on #e8eaee: ink 13.9, muted 5.6, accent 5.0.
+   On #2f3e52: ink 12.0, muted 7.6, accent #ff8a47 5.4. Slate on tangelo 6.0. */
 :root {
   color-scheme: light;
 
-  --bg: #ffffff;
-  --surface: #f4f6f9;
-  --ink: #0f1a2a;
-  --muted: #5a6576;
-  --line: #e2e6ec;
-  --line-ui: #a7b0bd; /* control borders, 3:1+ on white */
+  --bg: #e8eaee;
+  --surface: #dee1e6;
+  --raised: #f6f7f9;
+  --ink: #1e2a38;
+  --muted: #4f5a70;
+  --line: #d1d5dc;
+  --line-ui: #98a0b0; /* control borders, 3:1+ */
 
-  /* Accent marks data (timeline dots, figures) and links. Nothing else. */
-  --accent: #1f5fd0;
-  --accent-hover: #184ca6;
-  --accent-soft: #e8effb;
+  --accent: #b8400b;
+  --accent-hover: #943307;
+  --accent-soft: #fbe2d2;
+  --hi: #b8400b; /* figures: burnt tangelo on aluminium, tangelo on slate */
 
-  --card-ink: #0f1a2a;
-  --card-ink-2: #1c2a40;
+  --aluminium: #e8eaee;
+  --slate: #2f3e52;
+  --tangelo: #ff6b1a;
+
+  --card-ink: #2f3e52;
+  --card-ink-2: #46586f;
 
   --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Headings and big figures: a grotesque with more character than Inter. */
@@ -59,4 +68,20 @@
   --dur-fast: 150ms;
   --dur: 250ms;
   --dur-enter: 450ms;
+}
+
+/* Dark band: every component inside reads these instead of the light ones. */
+.band-dark {
+  color-scheme: dark;
+  --bg: #2f3e52;
+  --surface: #3a4b61;
+  --raised: #3a4b61;
+  --ink: #f1f3f7;
+  --muted: #c2c9da;
+  --line: rgba(241, 243, 247, 0.14);
+  --line-ui: rgba(241, 243, 247, 0.36);
+  --accent: #ff8a47;
+  --accent-hover: #ffa36e;
+  --accent-soft: rgba(255, 107, 26, 0.16);
+  --hi: #ff8a47;
 }

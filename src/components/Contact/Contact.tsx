@@ -6,7 +6,7 @@ import styles from "./Contact.module.css";
 
 export function Contact() {
   return (
-    <section id="contact" className="section" aria-labelledby="contact-title">
+    <section id="contact" className={`band-dark section ${styles.band}`} aria-labelledby="contact-title">
       {/* A closing statement across the page (after therishithakor.com):
           the question in ink, the answer in grey. Under it, the button and
           target on the left; the card and the contact list on the right. */}

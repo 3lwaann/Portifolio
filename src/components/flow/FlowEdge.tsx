@@ -29,7 +29,7 @@ export type FlowEdgeType = Edge<FlowEdgeData, "flow">;
  * Motion stops when paused or under reduced motion (see flow.module.css).
  */
 export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data }: EdgeProps<FlowEdgeType>) {
-  const color = data?.color ?? "#1f5fd0";
+  const color = data?.color ?? "#ff6b1a";
   const [path] =
     data?.shape === "step"
       ? getSmoothStepPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, borderRadius: data?.radius ?? 18 })
