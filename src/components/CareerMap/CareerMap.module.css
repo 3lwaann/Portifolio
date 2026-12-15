@@ -1,7 +1,7 @@
 /* Desktop: a row of panels with one fixed height, so a click never resizes the page. */
 .strip {
   display: flex;
-  height: 40rem;
+  min-height: 31rem;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
@@ -116,7 +116,8 @@
 .dates {
   display: grid;
   gap: 2px;
-  font-size: var(--t-xs);
+  font-size: var(--t-sm);
+  font-weight: 700;
   text-align: center;
 }
 
@@ -129,7 +130,6 @@
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   white-space: nowrap;
-  opacity: 0.75;
 }
 
 /* Open: the header becomes a tangelo bar across the top of a wide panel. */
@@ -183,6 +183,7 @@
   order: 2;
   margin-left: var(--s-5);
   text-align: left;
+  font-size: var(--t-base);
 }
 
 .panel[data-open] .dates > :first-child {
@@ -291,6 +292,34 @@
   background: var(--tangelo);
   border-color: var(--tangelo);
   color: #1e2a38;
+}
+
+/* A role with few outcomes gets larger type, so the panel is full, not empty. */
+.body[data-few] {
+  padding: var(--s-6) var(--s-6) var(--s-5);
+}
+
+.body[data-few] .outs {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--s-6);
+}
+
+.body[data-few] .n {
+  font-size: var(--t-2xl);
+}
+
+.body[data-few] .outTitle {
+  font-size: var(--t-xl);
+  line-height: 1.12;
+}
+
+.body[data-few] .outText {
+  font-size: var(--t-md);
+}
+
+.body[data-few] .chip {
+  padding: 6px 14px;
+  font-size: var(--t-sm);
 }
 
 @media (max-width: 1100px) {
