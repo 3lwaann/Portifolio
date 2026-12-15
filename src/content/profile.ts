@@ -14,7 +14,7 @@ export const profile = {
     "Banking and Finance graduate, now a data science fellow at General Assembly, with nearly 3 years across research, reporting and finance roles in Bahrain and Saudi Arabia, including Bahrain FinTech Bay, Nadher Media and INJAZ Bahrain.",
   target:
     "Looking for research, data or business analyst roles in Bahrain and the GCC.",
-  lookingFor: "Research, data or business analyst roles in Bahrain and the GCC",
+  lookingFor: "Roles in finance, banking, research and data analysis across Bahrain and the GCC",
   email: EMAIL,
   /** The site's main call to action: the CV is sent on request, not downloaded. */
   cvRequestHref: `mailto:${EMAIL}?subject=${encodeURIComponent("CV request")}`,

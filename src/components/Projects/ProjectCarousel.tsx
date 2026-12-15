@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "../../hooks/useReducedMotion";
 import styles from "./Projects.module.css";
 
@@ -10,6 +10,8 @@ interface Props {
   href: string;
   /** Only the visible project's carousel turns. */
   live: boolean;
+  /** Buttons for the left end of the controls row (the project's links). */
+  actions?: ReactNode;
 }
 
 const TURN_MS = 4500;
@@ -22,7 +24,7 @@ const SWIPE_PX = 40;
  * turns for people who ask for reduced motion. Arrows, dots, a click on a
  * side screen or a swipe move it by hand.
  */
-export function ProjectCarousel({ name, shots, href, live }: Props) {
+export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
   const n = shots.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -158,8 +160,10 @@ export function ProjectCarousel({ name, shots, href, live }: Props) {
         })}
       </div>
 
-      {n > 1 && (
-        <div className={styles.controls}>
+      <div className={styles.controls}>
+        <div className={styles.actions}>{actions}</div>
+        {n > 1 && (
+        <div className={styles.nav}>
           <button
             type="button"
             className={styles.ctrl}
@@ -205,7 +209,8 @@ export function ProjectCarousel({ name, shots, href, live }: Props) {
             </button>
           )}
         </div>
-      )}
+        )}
+      </div>
 
       <p className="visually-hidden" aria-live={turning ? "off" : "polite"}>
         {`Screen ${index + 1} of ${n}: ${shots[index]?.label ?? ""}`}

@@ -2,11 +2,13 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--grid-gap);
-  align-items: start;
+  align-items: stretch;
 }
 
 .list {
   grid-column: 1 / span 4;
+  display: flex;
+  flex-direction: column;
   border-top: 1px solid var(--ink);
 }
 
@@ -14,6 +16,8 @@
   position: relative;
   isolation: isolate;
   display: grid;
+  flex: 1;
+  align-content: center;
   width: 100%;
   gap: 2px;
   padding: var(--s-3) var(--s-3);
@@ -61,61 +65,60 @@
   color: #1e2a38;
 }
 
-.detail {
+.panels {
   grid-column: 5 / -1;
   display: grid;
-  gap: var(--s-4);
   border-top: 1px solid var(--ink);
-  padding-top: var(--s-3);
-  animation: swap-in 260ms var(--ease) both;
 }
 
-@keyframes swap-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Every panel sits in the same cell, so the frame is as tall as the tallest
+   one and never resizes when you switch. */
+.detail {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s-3);
+  padding-top: var(--s-3);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 260ms var(--ease),
+    visibility 0s linear 260ms;
+}
+
+.detail[data-active] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 260ms var(--ease);
 }
 
 .tags {
   color: var(--muted);
 }
 
-.story > div {
+.story {
   display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: var(--s-4);
-  padding-block: var(--s-3);
   border-top: 1px solid var(--rule);
+  padding-top: var(--s-3);
 }
 
-.story > div:first-child {
-  border-top: 0;
-  padding-top: 0;
+.story > div {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
 }
 
 .story dt {
-  padding-top: 0.2em;
   color: var(--tangelo);
 }
 
 .story dd {
-  max-width: 62ch;
   font-size: var(--t-sm);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-3);
-  align-items: center;
-}
 
 .code {
   display: inline-flex;
@@ -162,15 +165,14 @@
     font-size: var(--t-xl);
   }
 
-  .detail {
+  .panels {
     grid-column: 1 / -1;
     border-top: 0;
-    padding-top: 0;
   }
 
-  .story > div {
+  .story {
     grid-template-columns: 1fr;
-    row-gap: 2px;
+    row-gap: var(--s-3);
   }
 
 }
@@ -182,7 +184,7 @@
 
 .stage {
   position: relative;
-  aspect-ratio: 16 / 6.4;
+  height: clamp(11rem, 33svh, 17rem);
   perspective: 1500px;
   overflow: hidden;
   touch-action: pan-y;
@@ -193,7 +195,8 @@
   position: absolute;
   top: 6%;
   left: 50%;
-  width: 52%;
+  height: 88%;
+  aspect-ratio: 16 / 10;
   z-index: 1;
   opacity: 0;
   transform: translateX(-50%) translateZ(-500px);
@@ -224,7 +227,7 @@
 
 .screen {
   position: relative;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   border: 1px solid var(--rule);
   overflow: hidden;
   background: #f6f7f9;
@@ -317,9 +320,22 @@
 .controls {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--s-2);
+  justify-content: space-between;
+  gap: var(--s-3);
   margin-top: var(--s-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: center;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
 }
 
 .ctrl {
@@ -378,12 +394,11 @@
 
 @media (max-width: 900px) {
   .stage {
-    aspect-ratio: 16 / 8.6;
+    height: 12.5rem;
   }
 
-  .slide {
-    top: 6%;
-    width: 74%;
+  .controls {
+    flex-wrap: wrap;
   }
 
   .slide[data-pos="1"] {

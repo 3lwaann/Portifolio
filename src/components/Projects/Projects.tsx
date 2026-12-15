@@ -55,7 +55,7 @@ export function Projects() {
                 role="tab"
                 id={`tab-${x.id}`}
                 aria-selected={x.id === p.id}
-                aria-controls="project-detail"
+                aria-controls={`panel-${x.id}`}
                 tabIndex={x.id === p.id ? 0 : -1}
                 className={styles.tab}
                 onClick={() => setId(x.id)}
@@ -67,50 +67,61 @@ export function Projects() {
             ))}
           </div>
 
-          <div
-            key={p.id}
-            id="project-detail"
-            role="tabpanel"
-            aria-labelledby={`tab-${p.id}`}
-            className={styles.detail}
-          >
-            <p className={`mono ${styles.tags}`}>{p.tags.join(" / ")}</p>
-            <ProjectCarousel
-              name={p.name}
-              shots={p.shots}
-              href={p.links[0]?.href ?? "#"}
-              live
-            />
-            <div className={styles.links}>
-              {p.links.map((l) => (
-                <a
-                  key={l.href}
-                  className={l.kind === "open" ? "btn btn-secondary" : styles.code}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+          <div className={styles.panels}>
+            {projects.map((x) => {
+              const active = x.id === p.id;
+              return (
+                <div
+                  key={x.id}
+                  id={`panel-${x.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`tab-${x.id}`}
+                  aria-hidden={!active}
+                  inert={!active}
+                  data-active={active || undefined}
+                  className={styles.detail}
                 >
-                  {l.kind === "code" && <GithubIcon />}
-                  {l.kind === "code" ? "Repo" : l.label}
-                  <span className="visually-hidden"> for {p.name} (opens in a new tab)</span>
-                </a>
-              ))}
-            </div>
-            <dl className={styles.story}>
-              <div>
-                <dt className="mono">Question</dt>
-                <dd>{p.question}</dd>
-              </div>
-              <div>
-                <dt className="mono">Build</dt>
-                <dd>{p.build}</dd>
-              </div>
-              <div>
-                <dt className="mono">Outcome</dt>
-                <dd>{p.outcome}</dd>
-              </div>
-            </dl>
-
+                  <p className={`mono ${styles.tags}`}>{x.tags.join(" / ")}</p>
+                  <ProjectCarousel
+                    name={x.name}
+                    shots={x.shots}
+                    href={x.links[0]?.href ?? "#"}
+                    live={active}
+                    actions={
+                      <>
+                        {x.links.map((l) => (
+                          <a
+                            key={l.href}
+                            className={l.kind === "open" ? "btn btn-secondary" : styles.code}
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {l.kind === "code" && <GithubIcon />}
+                            {l.kind === "code" ? "Repo" : l.label}
+                            <span className="visually-hidden"> for {x.name} (opens in a new tab)</span>
+                          </a>
+                        ))}
+                      </>
+                    }
+                  />
+                  <dl className={styles.story}>
+                    <div>
+                      <dt className="mono">Question</dt>
+                      <dd>{x.question}</dd>
+                    </div>
+                    <div>
+                      <dt className="mono">Build</dt>
+                      <dd>{x.build}</dd>
+                    </div>
+                    <div>
+                      <dt className="mono">Outcome</dt>
+                      <dd>{x.outcome}</dd>
+                    </div>
+                  </dl>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
