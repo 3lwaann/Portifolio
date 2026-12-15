@@ -4,6 +4,7 @@ import {
   durationMonths,
   experienceRoles,
   formatDates,
+  formatDuration,
   monthIndex,
   parseMonth,
   type Role,
@@ -36,7 +37,6 @@ function Detail({
   onSkill: (s: string) => void;
 }) {
   const list = outcomes.filter((o) => o.roleId === role.id);
-  const [openId, setOpenId] = useState<string | null>(null);
   const skills = skillsOf(role.id);
   return (
     <div className={styles.detail}>
@@ -47,23 +47,15 @@ function Detail({
         </p>
       </div>
       <ul className={styles.outs}>
-        {list.map((o) => {
-          const open = openId === o.id;
-          return (
-            <li key={o.id}>
-              <button
-                type="button"
-                className={styles.out}
-                aria-expanded={open}
-                onClick={() => setOpenId(open ? null : o.id)}
-              >
-                <span>{o.title}</span>
-                <span className={styles.outPlus} aria-hidden="true" data-open={open || undefined} />
-              </button>
-              {open && <p className={styles.outText}>{o.detail}</p>}
-            </li>
-          );
-        })}
+        {list.map((o, i) => (
+          <li key={o.id} className={styles.out}>
+            <span className={`display ${styles.outNo}`} aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className={styles.outTitle}>{o.title}</span>
+            <span className={styles.outText}>{o.detail}</span>
+          </li>
+        ))}
       </ul>
 
       {skills.length > 0 && (
@@ -151,7 +143,7 @@ export function CareerMap() {
                     onClick={() => setOpen(isOpen ? null : r.id)}
                   >
                     <span className={styles.who}>
-                      <span className={styles.org}>{r.short}</span>
+                      <span className={`display ${styles.org}`}>{r.short}</span>
                       <span className={styles.job}>{r.title}</span>
                     </span>
                     <span className={styles.track} aria-hidden="true">
@@ -166,7 +158,10 @@ export function CareerMap() {
                         }}
                       />
                     </span>
-                    <span className={`mono ${styles.dates}`}>{formatDates(r)}</span>
+                    <span className={`mono ${styles.dates}`}>
+                      {formatDates(r)}
+                      <span className={styles.dur}>{formatDuration(durationMonths(r))}</span>
+                    </span>
                     <span className={styles.plus} aria-hidden="true" data-open={isOpen || undefined} />
                   </button>
                 </h3>

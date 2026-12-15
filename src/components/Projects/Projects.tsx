@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { projects } from "../../content/projects";
 import { GithubIcon } from "../Icons";
+import { ProjectCarousel } from "./ProjectCarousel";
 import styles from "./Projects.module.css";
 
 /**
@@ -74,6 +75,27 @@ export function Projects() {
             className={styles.detail}
           >
             <p className={`mono ${styles.tags}`}>{p.tags.join(" / ")}</p>
+            <ProjectCarousel
+              name={p.name}
+              shots={p.shots}
+              href={p.links[0]?.href ?? "#"}
+              live
+            />
+            <div className={styles.links}>
+              {p.links.map((l) => (
+                <a
+                  key={l.href}
+                  className={l.kind === "open" ? "btn btn-secondary" : styles.code}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {l.kind === "code" && <GithubIcon />}
+                  {l.kind === "code" ? "Repo" : l.label}
+                  <span className="visually-hidden"> for {p.name} (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
             <dl className={styles.story}>
               <div>
                 <dt className="mono">Question</dt>
@@ -89,39 +111,6 @@ export function Projects() {
               </div>
             </dl>
 
-            <ul className={styles.shots} aria-label={`${p.name} screens`}>
-              {p.shots.map((s) => (
-                <li key={s.src}>
-                  <figure>
-                    <img
-                      src={s.src}
-                      width={1200}
-                      height={750}
-                      alt={`${p.name}: ${s.label}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption className="mono">{s.label}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-
-            <div className={styles.links}>
-              {p.links.map((l) => (
-                <a
-                  key={l.href}
-                  className={l.kind === "open" ? "btn btn-secondary" : styles.code}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {l.kind === "code" && <GithubIcon />}
-                  {l.label}
-                  <span className="visually-hidden"> for {p.name} (opens in a new tab)</span>
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </div>
