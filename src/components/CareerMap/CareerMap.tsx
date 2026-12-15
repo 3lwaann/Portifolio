@@ -1,4 +1,6 @@
 import {
+  Background,
+  BackgroundVariant,
   Handle,
   Position,
   ReactFlow,
@@ -31,8 +33,9 @@ type Lit = { lit: boolean; dim: boolean };
 type RoleNode = Node<{ role: Role } & Lit, "role">;
 type SkillNode = Node<{ label: string; color: string } & Lit, "skill">;
 type ResultNode = Node<{ value?: string; label: string } & Lit, "result">;
-type HeadNode = Node<{ label: string }, "head">;
-type MapNode = RoleNode | SkillNode | ResultNode | HeadNode;
+type HeadNode = Node<{ label: string; note?: string }, "head">;
+type SpineNode = Node<{ count: number; gap: number; on: readonly number[] }, "spine">;
+type MapNode = RoleNode | SkillNode | ResultNode | HeadNode | SpineNode;
 
 const COL = { role: 0, skill: 430, result: 660 };
 const ROLE_GAP = 84;
@@ -42,6 +45,18 @@ const RESULT_GAP = 63;
 const centred = (i: number, n: number, gap: number) => (i - (n - 1) / 2) * gap;
 const colour = (skillId: string) =>
   mapSkills.find((s) => s.id === skillId)?.color ?? "#ff6b1a";
+
+/** "Nov 2026"/"Present" to a compact year span: "2026", "2024–26", "2026–now". */
+function years(role: Role): string {
+  const y = (d: string) => d.match(/\d{4}/)?.[0] ?? "";
+  const a = y(role.start);
+  if (/present/i.test(role.end)) return `${a}–now`;
+  const b = y(role.end);
+  return !b || a === b ? a : `${a}–${b.slice(2)}`;
+}
+
+/** Where a timeline spine sits, left of the role cards. */
+const SPINE_X = -26;
 
 function RoleView({ data }: NodeProps<RoleNode>) {
   const { role, lit, dim } = data;
@@ -66,7 +81,10 @@ function RoleView({ data }: NodeProps<RoleNode>) {
       </span>
       <span className={styles.roleText}>
         <span className={styles.roleTitle}>{role.title}</span>
-        <span className={styles.roleOrg}>{role.short}</span>
+        <span className={styles.roleOrg}>
+          {role.short}
+          <span className={`${styles.roleYears} tnum`}>{years(role)}</span>
+        </span>
       </span>
       <Handle id="r" type="source" position={Position.Right} />
       <Handle id="b" type="source" position={Position.Bottom} />
@@ -107,7 +125,30 @@ function ResultView({ data }: NodeProps<ResultNode>) {
 }
 
 function HeadView({ data }: NodeProps<HeadNode>) {
-  return <p className={styles.head}>{data.label}</p>;
+  return (
+    <p className={styles.head}>
+      {data.label}
+      {data.note && <span className={styles.headNote}> {data.note}</span>}
+    </p>
+  );
+}
+
+/** The career's timeline: a hairline down the roles with a stop at each,
+ *  the lit ones filled in tangelo. */
+function SpineView({ data }: NodeProps<SpineNode>) {
+  const h = (data.count - 1) * data.gap;
+  return (
+    <div className={styles.spine} style={{ height: h }}>
+      {Array.from({ length: data.count }, (_, i) => (
+        <span
+          key={i}
+          className={styles.stop}
+          data-on={data.on.includes(i) || undefined}
+          style={{ top: i * data.gap }}
+        />
+      ))}
+    </div>
+  );
 }
 
 const nodeTypes = {
@@ -115,26 +156,38 @@ const nodeTypes = {
   skill: SkillView,
   result: ResultView,
   head: HeadView,
+  spine: SpineView,
 };
 
 const off: Lit = { lit: false, dim: false };
 
 function layout(): MapNode[] {
   const top = centred(0, experienceRoles.length, ROLE_GAP) - 64;
-  const heads: HeadNode[] = [
-    ["Roles", COL.role],
-    ["Skills", COL.skill],
-    ["Results", COL.result],
-  ].map(([label, x]) => ({
+  const heads: HeadNode[] = (
+    [
+      ["Roles", COL.role, "latest first"],
+      ["Skills", COL.skill, undefined],
+      ["Results", COL.result, undefined],
+    ] as const
+  ).map(([label, x, note]) => ({
     id: `head-${label}`,
     type: "head",
-    position: { x: x as number, y: top },
-    data: { label: label as string },
+    position: { x, y: top },
+    data: { label, note },
     draggable: false,
     selectable: false,
   }));
+  const spine: SpineNode = {
+    id: "spine",
+    type: "spine",
+    position: { x: SPINE_X, y: 0 },
+    data: { count: experienceRoles.length, gap: ROLE_GAP, on: [] },
+    draggable: false,
+    selectable: false,
+  };
   return [
     ...heads,
+    spine,
     ...experienceRoles.map((role, i): RoleNode => ({
       id: role.id,
       type: "role",
@@ -193,31 +246,56 @@ function linesFor(id: string): number[] {
   );
 }
 
-function describe(id: string): { title: string; meta: string } | null {
+type Tag = { label: string; color?: string; value?: string };
+type Info = { kind: string; title: string; meta: string; tags: Tag[] };
+
+const uniq = <T,>(xs: (T | undefined)[]) =>
+  [...new Set(xs)].filter((x): x is T => x !== undefined);
+
+/** What the HUD says about a card, with the cards it links to as tags. */
+function describe(id: string): Info | null {
+  const ls = linesFor(id).map((i) => mapLinks[i]).filter((l) => l !== undefined);
+  const skillTags = uniq(ls.map((l) => l[1])).map((sid): Tag => {
+    const s = mapSkills.find((x) => x.id === sid);
+    return { label: s?.label ?? sid, color: s?.color };
+  });
+  const resultTags = uniq(ls.map((l) => l[2])).map((rid): Tag => {
+    const r = mapResults.find((x) => x.id === rid);
+    return { label: r?.label ?? rid, value: r?.value };
+  });
+  const roleTags = uniq(ls.map((l) => l[0])).map((rid): Tag => ({
+    label: experienceRoles.find((x) => x.id === rid)?.short ?? rid,
+  }));
+
   const role = experienceRoles.find((r) => r.id === id);
   if (role)
     return {
+      kind: "Role",
       title: `${role.title}, ${role.org}`,
       meta: `${formatDates(role)}. ${role.bullets[0] ?? ""}`,
+      tags: [...skillTags, ...resultTags],
     };
   const result = mapResults.find((r) => `r-${r.id}` === id);
   if (result)
     return {
+      kind: "Result",
       title: [result.value, result.label].filter(Boolean).join(" "),
       meta: result.detail,
+      tags: [...roleTags, ...skillTags],
     };
   const skill = mapSkills.find((s) => `s-${s.id}` === id);
-  if (skill) {
-    const roles = [...new Set(linesFor(id).map((i) => mapLinks[i]?.[0]))]
-      .map((r) => experienceRoles.find((x) => x.id === r)?.short)
-      .filter(Boolean);
-    return { title: skill.label, meta: `Used at ${roles.join(", ")}.` };
-  }
+  if (skill)
+    return {
+      kind: "Skill",
+      title: skill.label,
+      meta: `Used in ${roleTags.length} ${roleTags.length === 1 ? "role" : "roles"}, leading to ${resultTags.length} ${resultTags.length === 1 ? "result" : "results"}.`,
+      tags: [...roleTags, ...resultTags],
+    };
   return null;
 }
 
 const FIT = {
-  padding: { top: "28px", bottom: "104px", left: "28px", right: "28px" },
+  padding: { top: "28px", bottom: "128px", left: "28px", right: "28px" },
 } as const;
 
 /** Fit the map, then centre it in the space above the info strip. */
@@ -232,7 +310,7 @@ async function fitBoard(
   const b = rf.getNodesBounds(rf.getNodes());
   const top = b.y * zoom + y;
   const bottom = (b.y + b.height) * zoom + y;
-  const want = (28 + (el.clientHeight - 104)) / 2;
+  const want = (28 + (el.clientHeight - 128)) / 2;
   await rf.setViewport(
     { x, y: y + want - (top + bottom) / 2, zoom },
     duration ? { duration } : undefined,
@@ -254,6 +332,8 @@ export default function CareerMap() {
   const [picked, setPicked] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const still = paused || reduceMotion || Boolean(picked);
+  // A picked card locks the map, so the button shows it as paused too.
+  const stopped = paused || Boolean(picked);
 
   useEffect(() => {
     if (hovered || still) return;
@@ -286,7 +366,17 @@ export default function CareerMap() {
       nodes.map((n) =>
         n.type === "head"
           ? n
-          : {
+          : n.type === "spine"
+            ? {
+                ...n,
+                data: {
+                  ...n.data,
+                  on: experienceRoles.flatMap((r, i) =>
+                    litIds.has(r.id) ? [i] : [],
+                  ),
+                },
+              }
+            : {
               ...n,
               data: {
                 ...n.data,
@@ -315,6 +405,7 @@ export default function CareerMap() {
             active: lit,
             dimmed: !lit,
             speed: 2.4 + (i % 3) * 0.4,
+            crisp: true,
           },
         };
       }),
@@ -352,10 +443,14 @@ export default function CareerMap() {
           nodeTypes={nodeTypes}
           edgeTypes={edgeTypes}
           onNodesChange={onNodesChange}
-          onNodeMouseEnter={(_, n) => n.type !== "head" && setHovered(n.id)}
+          onNodeMouseEnter={(_, n) =>
+            n.type !== "head" && n.type !== "spine" && setHovered(n.id)
+          }
           onNodeMouseLeave={() => setHovered(null)}
           onNodeClick={(_, n) =>
-            n.type !== "head" && setPicked((p) => (p === n.id ? null : n.id))
+            n.type !== "head" &&
+            n.type !== "spine" &&
+            setPicked((p) => (p === n.id ? null : n.id))
           }
           onPaneClick={() => setPicked(null)}
           onInit={(rf) => {
@@ -379,7 +474,14 @@ export default function CareerMap() {
           preventScrolling={false}
           zoomOnDoubleClick={false}
           proOptions={{ hideAttribution: true }}
-        />
+        >
+          <Background
+            variant={BackgroundVariant.Dots}
+            gap={24}
+            size={1.2}
+            color="rgba(241, 243, 247, 0.13)"
+          />
+        </ReactFlow>
       </div>
 
       {/* The same map for screen readers, as a list of CV lines. */}
@@ -397,8 +499,24 @@ export default function CareerMap() {
         <div key={activeId} className={styles.info} aria-hidden="true">
           {info && (
             <>
-              <p className={styles.infoTitle}>{info.title}</p>
+              <p className={styles.infoTitle}>
+                <span className={styles.infoKind}>{info.kind}</span>
+                {info.title}
+              </p>
               <p className={styles.infoMeta}>{info.meta}</p>
+              <ul className={styles.tags}>
+                {info.tags.map((t) => (
+                  <li
+                    key={t.label}
+                    className={styles.tag}
+                    style={t.color ? ({ "--c": t.color } as CSSProperties) : undefined}
+                    data-skill={t.color ? true : undefined}
+                  >
+                    {t.value && <span className={`${styles.tagValue} tnum`}>{t.value}</span>}
+                    {t.label}
+                  </li>
+                ))}
+              </ul>
             </>
           )}
         </div>
@@ -423,11 +541,16 @@ export default function CareerMap() {
             <button
               type="button"
               className={styles.control}
-              aria-pressed={paused}
-              aria-label={paused ? "Play the map" : "Pause the map"}
-              onClick={() => setPaused((p) => !p)}
+              aria-pressed={stopped}
+              aria-label={stopped ? "Play the map" : "Pause the map"}
+              onClick={() => {
+                if (stopped) {
+                  setPicked(null);
+                  setPaused(false);
+                } else setPaused(true);
+              }}
             >
-              {paused ? (
+              {stopped ? (
                 <Play className="icon" aria-hidden="true" />
               ) : (
                 <Pause className="icon" aria-hidden="true" />
@@ -445,8 +568,9 @@ export default function CareerMap() {
 type PhoneNode = RoleNode | SkillNode | ResultNode;
 
 const TRUNK = 30; // where skills start, right of the role's trunk line
-const ROW = 74; // centre-to-centre distance between rows
-const TOP = 112; // centre of the first row
+/** Centre-to-centre distance between rows; narrow boards wrap more. */
+const rowFor = (w: number) => (w < 280 ? 118 : 90);
+const TOP_WIDE = 112; // centre of the first row
 
 /**
  * One role's path, laid out edge to edge for a board `w` px wide: the role
@@ -462,6 +586,9 @@ function phoneLayout(
   const skills = [...new Set(lines.map(([, s]) => s))];
   const results = [...new Set(lines.map(([, , r]) => r))];
   const rows = Math.max(skills.length, results.length, 1);
+  const ROW = rowFor(w);
+  // Narrow boards wrap the role card onto more lines, so rows start lower.
+  const TOP = w < 280 ? 142 : TOP_WIDE;
   const skillW = Math.round(Math.min(150, Math.max(112, (w - TRUNK) * 0.46)));
   const resultX = TRUNK + skillW + 18;
   const resultW = w - resultX;
@@ -524,12 +651,13 @@ function phoneLayout(
           shape: handle ? "step" : "curve",
           radius: 10,
           active: true,
+          crisp: true,
           speed: 2.2 + (i % 3) * 0.4,
         },
       });
     }
   });
-  return { nodes, edges, height: TOP + (rows - 1) * ROW + 40 };
+  return { nodes, edges, height: TOP + (rows - 1) * ROW + (w < 280 ? 56 : 40) };
 }
 
 /**

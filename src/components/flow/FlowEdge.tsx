@@ -18,6 +18,8 @@ export type FlowEdgeData = {
   packets?: boolean;
   /** Seconds to offset this link's packets, so links don't pulse in step. */
   delay?: number;
+  /** Crisp style: solid hairlines, no soft underlay (the career map). */
+  crisp?: boolean;
 };
 
 export type FlowEdgeType = Edge<FlowEdgeData, "flow">;
@@ -36,7 +38,7 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
       : getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, curvature: 0.35 });
 
   return (
-    <g className={styles.edge} data-active={data?.active || undefined} data-dimmed={data?.dimmed || undefined} style={{ color }}>
+    <g className={styles.edge} data-active={data?.active || undefined} data-dimmed={data?.dimmed || undefined} data-crisp={data?.crisp || undefined} style={{ color }}>
       <path d={path} className={styles.edgeGlow} fill="none" />
       {data?.packets && <path d={path} className={styles.edgeCase} fill="none" />}
       <path id={`p-${id}`} d={path} className={styles.edgeLine} fill="none" />

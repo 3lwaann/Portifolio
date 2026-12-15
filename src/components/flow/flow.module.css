@@ -234,3 +234,32 @@
 .dark .edge[data-active] .edgeLine {
   animation: none;
 }
+
+/* ---------- Crisp links (the career map) ----------
+   Solid hairlines with no soft underlay. The lit path is a clean 2px line
+   with a light travelling along it; the rest fades well back. */
+.edge[data-crisp] .edgeGlow {
+  display: none;
+}
+
+.edge[data-crisp] .edgeLine {
+  stroke-dasharray: none;
+  stroke-width: 1.25;
+  opacity: 0.55;
+}
+
+.edge[data-crisp][data-active] .edgeLine {
+  stroke-width: 2;
+  opacity: 1;
+  animation: none;
+}
+
+.edge[data-crisp][data-dimmed] {
+  opacity: 0.25;
+}
+
+.edge[data-crisp] .edgeDot {
+  r: 3;
+  stroke: #2f3e52;
+  stroke-width: 2;
+}
