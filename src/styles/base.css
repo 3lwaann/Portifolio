@@ -305,18 +305,30 @@ html {
   }
 }
 
-/* Scroll-linked motion: transform only, off for reduced motion. */
+/* Split text: pieces rise out of a mask as the heading scrolls in. Transform only. */
+.split {
+  display: inline-block;
+  overflow: hidden;
+  padding-top: 0.05em;
+  padding-bottom: 0.03em;
+  vertical-align: top;
+}
+
+.split .ch {
+  display: inline-block;
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .sec-title {
-      animation: title-in linear both;
+    .split .ch {
+      animation: ch-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 80%;
+      animation-range: entry calc(var(--i) * 3%) entry calc(40% + var(--i) * 3%);
     }
 
-    @keyframes title-in {
+    @keyframes ch-in {
       from {
-        transform: translateX(-7vw);
+        transform: translateY(108%);
       }
     }
   }

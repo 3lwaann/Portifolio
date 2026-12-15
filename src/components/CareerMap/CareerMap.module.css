@@ -8,19 +8,84 @@
 }
 
 .axis {
-  padding: 0 var(--s-3) var(--s-2);
-  color: var(--muted);
+  padding: 0 var(--s-3);
+  color: var(--ink);
 }
 
-.ticks {
+/* The ruler sits over the track column: year labels, year and quarter ticks. */
+.ruler {
   grid-column: 2;
   position: relative;
-  height: 1.2em;
+  height: 2rem;
+  border-bottom: 1px solid var(--ink);
 }
 
-.ticks span {
+.ruler i {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+}
+
+.qTick {
+  height: 6px;
+}
+
+.yearTick {
+  height: 16px;
+}
+
+.yearLabel {
   position: absolute;
   top: 0;
+  padding-left: 6px;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nowLabel {
+  position: absolute;
+  top: 0;
+  padding: 1px 5px;
+  background: var(--tangelo);
+  color: #1e2a38;
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: translateX(-100%);
+}
+
+/* One overlay behind all the rows, aligned to the track column: year lines and "now". */
+.chart {
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--s-3) + 17rem + var(--s-4));
+  right: calc(var(--s-3) + 1rem + 11rem + 2 * var(--s-4));
+  pointer-events: none;
+}
+
+.yearLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+.now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -2px;
+  background: var(--tangelo);
 }
 
 .ledger {
@@ -93,19 +158,41 @@
   height: 22px;
 }
 
-.gridline {
-  position: absolute;
-  top: -14px;
-  bottom: -14px;
-  width: 1px;
-  background: var(--rule-soft);
-}
-
 .bar {
   position: absolute;
   top: 0;
   bottom: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: 8px;
   background: var(--ink);
+  color: #e8eaee;
+  white-space: nowrap;
+}
+
+/* End caps mark exactly where a role starts and stops. */
+.bar::before,
+.bar::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--ink);
+}
+
+.bar::before {
+  left: 0;
+}
+
+.bar::after {
+  right: 0;
+}
+
+.barText {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
 }
 
 .dates {
@@ -263,7 +350,8 @@
 }
 
 @media (max-width: 900px) {
-  .axis {
+  .axis,
+  .overlay {
     display: none;
   }
 
@@ -292,10 +380,6 @@
   .track {
     grid-area: track;
     margin-top: var(--s-1);
-  }
-
-  .gridline {
-    display: none;
   }
 
   .outs {

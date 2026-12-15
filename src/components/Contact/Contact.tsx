@@ -1,6 +1,7 @@
 import { Mail } from "lucide-react";
 import { useRef, useState } from "react";
 import { profile } from "../../content/profile";
+import { Split } from "../Split";
 import styles from "./Contact.module.css";
 
 /**
@@ -76,7 +77,7 @@ export function Contact() {
         <div className={styles.grid}>
           <div className={styles.ask}>
             <h2 id="contact-title" className={`display ${styles.statement}`}>
-              Open to conversations across finance, research, data and strategy. Let's connect.
+              <Split by="word" text="Open to conversations across finance, research, data and strategy. Let's connect." />
             </h2>
             <a className="btn btn-primary" href={profile.cvRequestHref}>
               <Mail className="icon" aria-hidden="true" />

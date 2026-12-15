@@ -1,5 +1,6 @@
 import { report } from "../content/profile";
 import { education } from "../content/sections";
+import { Split } from "./Split";
 import { OrgLogo, type LogoSpec } from "./OrgLogo/OrgLogo";
 import styles from "./Credentials.module.css";
 
@@ -31,7 +32,7 @@ export function Credentials() {
       <div className="container">
         <div className="sec-head">
           <h2 id="credentials-title" className="display sec-title">
-            Credentials
+            <Split text="Credentials" />
           </h2>
           <p className="mono sec-meta">1 report / {education.length} qualifications</p>
         </div>

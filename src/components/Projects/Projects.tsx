@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { projects } from "../../content/projects";
+import { Split } from "../Split";
 import { GithubIcon } from "../Icons";
 import { ProjectCarousel } from "./ProjectCarousel";
 import styles from "./Projects.module.css";
@@ -38,7 +39,7 @@ export function Projects() {
       <div className="container">
         <div className="sec-head">
           <h2 id="projects-title" className="display sec-title">
-            Projects
+            <Split text="Projects" />
           </h2>
           <p className="mono sec-meta">{projects.length} projects</p>
         </div>

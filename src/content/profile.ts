@@ -12,7 +12,7 @@ export const profile = {
   /** The hero's summary: the bio plus where the roles were. */
   heroLead: "I turn data and research into reports, proposals and budgets.",
   heroBio:
-    "Banking and Finance by degree, data science at General Assembly right now. Between the two, I've done research, reporting and finance work across Bahrain and Saudi Arabia.",
+    "I studied Banking and Finance and I'm now a data science fellow at General Assembly. Along the way I've worked in research, reporting and finance across Bahrain and Saudi Arabia.",
   target:
     "Looking for research, data or business analyst roles in Bahrain and the GCC.",
   lookingFor: "Roles in finance, banking, research and data analysis across Bahrain and the GCC",

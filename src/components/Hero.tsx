@@ -68,7 +68,20 @@ export function Hero() {
             </div>
 
             <div className={styles.copy}>
-            <p className={styles.lead}>{profile.heroLead}</p>
+            <p className={styles.lead}>
+              <span className="visually-hidden">{profile.heroLead}</span>
+              <span aria-hidden="true">
+                {profile.heroLead.split(" ").map((w, i) => (
+                  <span key={i}>
+                    <span className={styles.mask}>
+                      <span className={styles.ch} style={{ animationDelay: `${520 + i * 70}ms` }}>
+                        {w}
+                      </span>
+                    </span>{" "}
+                  </span>
+                ))}
+              </span>
+            </p>
             <p className={styles.bio}>{profile.heroBio}</p>
             <div className={styles.actions}>
               <a className="btn btn-primary" href={profile.cvRequestHref}>

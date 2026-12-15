@@ -9,18 +9,22 @@ import {
   parseMonth,
   type Role,
 } from "../../content/experience";
+import { Split } from "../Split";
 import { OrgLogo } from "../OrgLogo/OrgLogo";
 import styles from "./CareerMap.module.css";
 
 const FIRST = Math.min(...experienceRoles.map((r) => monthIndex(r.startAt)));
 const LAST = Math.max(...experienceRoles.map((r) => monthIndex(parseMonth(r.end))));
-const SPAN = LAST - FIRST + 1;
-const pct = (m: number) => ((m - FIRST) / SPAN) * 100;
+/** The chart covers whole calendar years, so every year is the same width. */
+const START = Math.floor(FIRST / 12) * 12;
+const END = (Math.floor(LAST / 12) + 1) * 12;
+const SPAN = END - START;
+const pct = (m: number) => ((m - START) / SPAN) * 100;
 
-const years = Array.from(
-  { length: Math.floor(LAST / 12) - Math.floor(FIRST / 12) + 1 },
-  (_, i) => Math.floor(FIRST / 12) + i,
-);
+const years = Array.from({ length: SPAN / 12 }, (_, i) => START / 12 + i);
+/** A tick every quarter; January ticks are the year lines. */
+const quarters = Array.from({ length: SPAN / 3 }, (_, i) => START + i * 3);
+const NOW = LAST + 1; // the end of the current month
 
 const skillsOf = (roleId: string): string[] => [
   ...new Set(outcomes.filter((o) => o.roleId === roleId).flatMap((o) => o.skills)),
@@ -109,7 +113,7 @@ export function CareerMap() {
       <div className="container">
         <div className="sec-head">
           <h2 id="career-title" className="display sec-title">
-            Career
+            <Split text="Career" />
           </h2>
           <p className="mono sec-meta">
             {skill && lit
@@ -119,15 +123,28 @@ export function CareerMap() {
         </div>
 
         <div className={`mono ${styles.axis}`} aria-hidden="true">
-          <span className={styles.ticks}>
-            {years.map((y) => (
-              <span key={y} style={{ left: `${Math.max(0, pct(y * 12))}%` }}>
-                {y}
-              </span>
+          <span className={styles.ruler}>
+            {quarters.map((m) => (
+              <i key={m} className={m % 12 === 0 ? styles.yearTick : styles.qTick} style={{ left: `${pct(m)}%` }} />
             ))}
+            {years.map((y) => (
+              <b key={y} className={styles.yearLabel} style={{ left: `${pct(y * 12)}%` }}>
+                {y}
+              </b>
+            ))}
+            <em className={styles.nowLabel} style={{ left: `${pct(NOW)}%` }}>
+              Now
+            </em>
           </span>
         </div>
 
+        <div className={styles.chart}>
+          <div className={styles.overlay} aria-hidden="true">
+            {years.map((y) => (
+              <i key={y} className={styles.yearLine} style={{ left: `${pct(y * 12)}%` }} />
+            ))}
+            <i className={styles.now} style={{ left: `${pct(NOW)}%` }} />
+          </div>
         <ul className={styles.ledger}>
           {experienceRoles.map((r) => {
             const isOpen = open === r.id;
@@ -147,16 +164,17 @@ export function CareerMap() {
                       <span className={styles.job}>{r.title}</span>
                     </span>
                     <span className={styles.track} aria-hidden="true">
-                      {years.map((y) => (
-                        <span key={y} className={styles.gridline} style={{ left: `${Math.max(0, pct(y * 12))}%` }} />
-                      ))}
                       <span
                         className={styles.bar}
                         style={{
                           left: `${pct(monthIndex(r.startAt))}%`,
-                          width: `${Math.max((durationMonths(r) / SPAN) * 100, 2)}%`,
+                          width: `${Math.max((durationMonths(r) / SPAN) * 100, 1.2)}%`,
                         }}
-                      />
+                      >
+                        {durationMonths(r) >= 9 && (
+                          <span className={styles.barText}>{formatDuration(durationMonths(r))}</span>
+                        )}
+                      </span>
                     </span>
                     <span className={`mono ${styles.dates}`}>
                       {formatDates(r)}
@@ -174,6 +192,7 @@ export function CareerMap() {
             );
           })}
         </ul>
+        </div>
       </div>
     </section>
   );
