@@ -1,4 +1,4 @@
-// Renders scripts/og.html to public/og.png (1200x630) with headless Edge or Chrome.
+// Renders scripts/og.html to public/og-2.png (1200x630) with headless Edge or Chrome.
 // Usage: npm run og
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync } from "node:fs";
@@ -17,7 +17,7 @@ if (!browser) {
   process.exit(1);
 }
 
-const out = resolve("public/og.png");
+const out = resolve("public/og-2.png");
 execFileSync(browser, [
   "--headless",
   "--disable-gpu",

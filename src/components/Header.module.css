@@ -22,7 +22,7 @@
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: linear-gradient(90deg, rgba(255, 107, 26, 0.35), var(--accent));
+  background: var(--accent);
   transform-origin: left center;
   transform: scaleX(0);
   display: none;

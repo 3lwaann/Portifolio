@@ -1,8 +1,6 @@
-/* Hero (2026-12-14, owner's palette): Starlight Aluminium band.
-   Desktop (1000px+): columns 1-5 hold the identity row (framed photo
-   beside the name and title), bio, buttons and the three figures;
-   columns 6-12 hold the career map on a slate board.
-   Below 1000px the same pieces stack and the compact phone map follows. */
+/* Hero (2026-12-15): type only. Desktop (1000px+): columns 1-5 hold the
+   name, title, summary and buttons; columns 6-12 hold the
+   career wall (a bento grid as tall as the intro). Below 1000px they stack. */
 .hero {
   padding-top: clamp(2rem, 1rem + 2.5vw, 3.5rem);
 }
@@ -14,50 +12,18 @@
   align-items: stretch;
 }
 
-/* The intro runs the board's full height: the photo's top is level with
-   the board's top edge, the figures' rule sits on its bottom edge. */
 .intro {
   grid-column: 1 / span 5;
   display: flex;
   flex-direction: column;
 }
 
-/* ---------- Photo beside the name ---------- */
-.identity {
-  display: grid;
-  grid-template-columns: clamp(150px, 5rem + 7vw, 210px) minmax(0, 1fr);
-  column-gap: var(--s-5);
-  align-items: end;
-  /* The photo's ring sits 5px outside it; this puts the ring, not the
-     photo, level with the board's top edge. */
-  padding: 5px 0 0 5px;
-}
-
-.photo {
-  margin: 0;
-  aspect-ratio: 4 / 5;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--surface);
-  box-shadow:
-    0 0 0 4px var(--raised),
-    0 0 0 5px var(--line),
-    0 24px 40px -24px rgba(30, 42, 56, 0.55);
-  animation: rise 800ms var(--ease) both;
-}
-
-.photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 16%;
-}
-
 .name {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 1rem + 2.9vw, 4rem);
+  max-width: 9ch;
+  font-size: clamp(3rem, 0.6rem + 4.9vw, 6.25rem);
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 0.92;
   letter-spacing: -0.04em;
   color: var(--ink);
 }
@@ -77,17 +43,19 @@
 }
 
 .title {
-  margin-top: var(--s-3);
-  font-size: var(--t-base);
+  margin-top: var(--s-4);
+  font-size: var(--t-md);
   font-weight: 650;
   letter-spacing: -0.01em;
   color: var(--accent);
 }
 
+/* Name at the top; summary and buttons sit on the wall's bottom edge. */
 .bio {
-  margin-top: var(--s-6);
-  max-width: 40em;
-  font-size: var(--t-base);
+  margin-top: auto;
+  padding-top: var(--s-7);
+  max-width: 34em;
+  font-size: var(--t-md);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -97,72 +65,20 @@
   flex-wrap: wrap;
   gap: var(--s-3);
   margin-top: var(--s-5);
-  /* At least this much air above the figures; more only if the board is
-     taller than the intro. */
-  margin-bottom: var(--s-7);
-}
 
-/* ---------- Figures ---------- */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-4);
-  margin-top: auto;
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--ink);
-}
-
-.value {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 1.2rem + 1vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-}
-
-.label {
-  margin-top: var(--s-2);
-  font-size: var(--t-xs);
-  line-height: 1.35;
-  color: var(--muted);
-}
-
-/* Where each figure comes from; pinned to the bottom so the three
-   company names sit on one line whatever the label length. */
-.stat {
-  display: flex;
-  flex-direction: column;
-}
-
-.source {
-  margin-top: auto;
-  padding-top: var(--s-2);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  color: var(--accent);
 }
 
 .bio,
-.actions,
-.stats {
+.actions {
   animation: rise 700ms var(--ease) 300ms both;
 }
 
 /* ---------- Career map ---------- */
 .mapCol {
   grid-column: 6 / -1;
-  /* The intro sets the row height; the board fills it. */
-  min-height: 520px;
   animation: rise 900ms var(--ease) 450ms both;
 }
 
-.placeholder {
-  height: 100%;
-  min-height: 300px;
-  border-radius: 22px;
-  background: var(--slate);
-}
 
 @keyframes lineUp {
   from {
@@ -179,10 +95,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .word,
-  .photo,
   .bio,
   .actions,
-  .stats,
   .mapCol {
     animation: none;
   }
@@ -190,6 +104,10 @@
 
 /* ---------- Below 1000px: stacked, then the phone map ---------- */
 @media (max-width: 999px) {
+  .bio {
+    padding-top: var(--s-5);
+  }
+
   .intro,
   .mapCol {
     grid-column: 1 / -1;
@@ -201,36 +119,17 @@
     margin-top: var(--s-6);
   }
 
-  .stats {
-    margin-top: var(--s-7);
-  }
 
-  .placeholder {
-    min-height: 380px;
-  }
 }
 
 @media (max-width: 760px) {
-  .identity {
-    grid-template-columns: 104px minmax(0, 1fr);
-    column-gap: var(--s-4);
-  }
-
-  .photo {
-    border-radius: 14px;
-    box-shadow:
-      0 0 0 3px var(--raised),
-      0 0 0 4px var(--line),
-      0 16px 30px -18px rgba(30, 42, 56, 0.55);
-  }
-
   .name {
-    font-size: clamp(2.25rem, 10.5vw, 3rem);
+    font-size: clamp(2.75rem, 14vw, 3.75rem);
   }
 
   .title {
-    margin-top: var(--s-2);
-    font-size: 0.9375rem;
+    margin-top: var(--s-3);
+    font-size: var(--t-base);
   }
 
   .bio {
@@ -263,8 +162,4 @@
     white-space: nowrap;
   }
 
-  /* The map carries the figures on phones. */
-  .stats {
-    display: none;
-  }
 }

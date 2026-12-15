@@ -109,30 +109,14 @@ button {
   color: var(--ink);
 }
 
-/* Dark bands get a faint grid and a soft tangelo glow at the top edge, so each
-   band reads as its own surface. */
+/* Dark bands are one flat slate surface (2026-12-15: glows and grid
+   texture removed; edges come from the colour change alone). */
 .band-dark.section {
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(60% 50% at 80% 0%, rgba(150, 175, 205, 0.16), transparent 70%),
-    radial-gradient(40% 40% at 0% 100%, rgba(232, 234, 238, 0.05), transparent 70%),
-    var(--bg);
+  background: var(--bg);
 }
 
-.band-dark.section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(241, 243, 247, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(241, 243, 247, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
-  mask-image: linear-gradient(to bottom, #000, transparent 85%);
-  pointer-events: none;
-}
 
 /* A soft panel: a light grey rounded block inset from the page edge, for
    alternating sections. The container inside is narrowed by the inset, so

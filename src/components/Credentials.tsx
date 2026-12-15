@@ -1,27 +1,31 @@
 import { report } from "../content/profile";
 import { education, languages } from "../content/sections";
+import { OrgLogo, type LogoSpec } from "./OrgLogo/OrgLogo";
 import styles from "./Credentials.module.css";
 
 const facts = [
-  { value: "100+", label: "Fintech companies analyzed" },
-  { value: "15", label: "Verticals covered" },
+  { value: "15", label: "Fintech verticals mapped" },
+  { value: "Case studies", label: "Digital identity, payments, GCC companies" },
 ];
 
-const logos: Record<string, { src: string; width: number; height: number }> = {
+const logos: Record<string, LogoSpec & { monogram: string }> = {
   "General Assembly, Bahrain": {
     src: "/images/logos/general-assembly.png",
     width: 158,
     height: 160,
+    monogram: "GA",
   },
   "Bahrain Polytechnic University": {
     src: "/images/logos/poly.png",
     width: 1080,
     height: 1080,
+    monogram: "BP",
   },
   "APG School, Bahrain": {
     src: "/images/logos/apg.png",
     width: 158,
     height: 192,
+    monogram: "APG",
   },
 };
 
@@ -89,18 +93,11 @@ export function Credentials() {
                 const logo = logos[e.school];
                 return (
                   <li key={e.qualification} className={styles.item}>
-                    <span className={styles.logo}>
-                      {logo && (
-                        <img
-                          src={logo.src}
-                          width={logo.width}
-                          height={logo.height}
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      )}
-                    </span>
+                    <OrgLogo
+                      logo={logo}
+                      monogram={logo?.monogram ?? e.school.slice(0, 2)}
+                      size={44}
+                    />
                     <div className={styles.itemBody}>
                       <p className={`${styles.date} tnum`}>{e.date}</p>
                       <p className={styles.qual}>{e.qualification}</p>

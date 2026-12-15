@@ -1,0 +1,43 @@
+/* OrgLogo: square hairline tile, optical sizing, restrained greyscale. */
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--size) * 0.24);
+  background: #fff;
+  overflow: hidden;
+}
+
+.tile img {
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.08);
+  opacity: 0.9;
+}
+
+/* Wordmarks wider than they are tall get the width instead. */
+.tile[data-wide] img {
+  width: 80%;
+  height: 56%;
+}
+
+.tile[data-dark] {
+  border-color: var(--slate);
+  background: var(--slate);
+}
+
+.tile[data-dark] img {
+  filter: none;
+  opacity: 1;
+}
+
+.mono {
+  font-size: calc(var(--size) * 0.28);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}

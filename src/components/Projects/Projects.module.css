@@ -27,10 +27,8 @@
   border: 1px solid var(--line);
   background: var(--bg);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(15, 26, 42, 0.05), 0 18px 30px -24px rgba(15, 26, 42, 0.35);
   transition:
     transform var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease),
     border-color var(--dur) var(--ease);
 }
 
@@ -44,7 +42,7 @@
 
 .shot[aria-selected="true"] .shotFrame {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 18px 30px -22px rgba(255, 107, 26, 0.55);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 @media (hover: hover) {
@@ -188,8 +186,7 @@
   border-radius: 14px;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: 0 30px 50px -32px rgba(15, 26, 42, 0.5);
-  transition: box-shadow 450ms var(--ease);
+  border: 1px solid var(--line);
 }
 
 .screen img {
@@ -279,7 +276,7 @@
 
 @media (hover: hover) {
   .slide[data-pos="0"]:hover .screen {
-    box-shadow: 0 38px 60px -30px rgba(15, 26, 42, 0.6);
+    border-color: var(--line-ui);
   }
 }
 

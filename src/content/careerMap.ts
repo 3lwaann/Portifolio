@@ -1,93 +1,56 @@
 /**
- * The hero's career map: roles lead to the skills each one used, and the
- * skills to what they produced. Every result is a line from the CV
- * (see experience.ts); nothing here is new.
+ * The hero's career wall: one tile per role, each a named deliverable taken
+ * from the CV (see experience.ts). No counts as headlines and nothing that
+ * repeats the hero's own summary.
  */
 
-export interface MapSkill {
-  id: string;
-  label: string;
-  color: string;
+export interface Tile {
+  roleId: string;
+  /** The big word: what the work was. */
+  big: string;
+  small: string;
+  /** More named deliverables, for the larger tile only. */
+  more?: readonly string[];
+  tone?: "now" | "dark";
 }
 
-export interface MapResult {
-  id: string;
-  /** A figure, when the CV gives one. */
-  value?: string;
-  label: string;
-  /** Where it comes from, shown in the details strip. */
-  detail: string;
-}
-
-export const mapSkills: readonly MapSkill[] = [
-  { id: "data", label: "Data and code", color: "#e6e9ef" },
-  { id: "research", label: "Research", color: "#ff6b1a" },
-  { id: "reporting", label: "Reporting", color: "#aeb4d6" },
-  { id: "analysis", label: "Analysis", color: "#ff9a5c" },
-  { id: "coordination", label: "Coordination", color: "#f4c095" },
-];
-
-export const mapResults: readonly MapResult[] = [
+/* Order is the wall's reading order, current role first. */
+export const careerTiles: readonly Tile[] = [
   {
-    id: "python",
-    value: "2",
-    label: "Python projects",
-    detail: "YouTube Trending Videos Analysis and a Streamlit medication tracker, at General Assembly.",
+    roleId: "ga",
+    big: "Python",
+    small: "YouTube Trending Videos Analysis and a Streamlit medication tracker",
+    tone: "now",
   },
   {
-    id: "companies",
-    value: "100+",
-    label: "Fintech companies analyzed",
-    detail: "Across 15 verticals, to show sector share and growth, at Bahrain FinTech Bay.",
+    roleId: "nm",
+    big: "Budgets",
+    small: "The 12-month Saudi market budget, built from expenses, deal forecasts and target accounts",
+    more: [
+      "Client proposals and decks",
+      "Wafeq to Zoho Books migration",
+      "Bahrain and KSA outreach plans",
+    ],
+    tone: "dark",
   },
   {
-    id: "report",
-    label: "Fintech Ecosystem Report 2027",
-    detail: "Research, analysis and drafting for Bahrain FinTech Bay's report.",
+    roleId: "bfb",
+    big: "Report",
+    small: "Bahrain Fintech Ecosystem Report 2027: case studies, interviews and drafting",
   },
   {
-    id: "events",
-    label: "Event pitches and plans",
-    detail: "Pitch proposals, costing spreadsheets and execution plans at INJAZ Bahrain; orientation events at Bahrain Polytechnic.",
+    roleId: "injaz-events",
+    big: "Pitches",
+    small: "Proposals, costing sheets and execution plans for partner-funded events",
   },
   {
-    id: "reports",
-    value: "100+",
-    label: "Reports, proposals and visuals",
-    detail: "Client deliverables and strategic decisions at Nadher Media.",
+    roleId: "poly",
+    big: "Events",
+    small: "Campus orientation planning and alumni engagement",
   },
   {
-    id: "budget",
-    value: "12-month",
-    label: "Saudi market budget",
-    detail: "Built by analyzing expenses, forecasting deals and identifying target accounts, at Nadher Media.",
+    roleId: "afs",
+    big: "Onboarding",
+    small: "Merchant clients from start to finish, and POS terminal setup",
   },
-  {
-    id: "records",
-    value: "1,000+",
-    label: "Client records kept accurate",
-    detail: "With 20+ merchants onboarded, at Arab Financial Services.",
-  },
-  {
-    id: "projects",
-    value: "40+",
-    label: "Projects coordinated",
-    detail: "Through proposals, planning and partner communication, at Nadher Media.",
-  },
-];
-
-/** [role id, skill id, result id]: one line of the CV each. */
-export const mapLinks: readonly (readonly [string, string, string])[] = [
-  ["ga", "data", "python"],
-  ["injaz-events", "reporting", "events"],
-  ["injaz-events", "coordination", "events"],
-  ["bfb", "research", "companies"],
-  ["bfb", "analysis", "companies"],
-  ["bfb", "research", "report"],
-  ["bfb", "reporting", "report"],
-  ["nm", "reporting", "reports"],
-  ["nm", "analysis", "budget"],
-  ["nm", "coordination", "projects"],
-  ["poly", "coordination", "events"],
-  ["afs", "analysis", "records"],
 ];

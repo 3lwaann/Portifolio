@@ -6,7 +6,6 @@
   border-radius: 999px;
   background: var(--bg);
   border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(15, 26, 42, 0.05);
 }
 
 .switch button {
@@ -30,7 +29,6 @@
 .switch button[aria-pressed="true"] {
   background: var(--tangelo);
   color: #1e2a38;
-  box-shadow: 0 8px 18px -10px rgba(255, 107, 26, 0.8);
 }
 
 @media (hover: hover) {
@@ -48,10 +46,7 @@
   border-radius: var(--radius-lg);
   border: 1px solid rgba(241, 243, 247, 0.1);
   overflow: hidden;
-  background:
-    radial-gradient(50% 60% at 50% 50%, rgba(255, 107, 26, 0.16), transparent 70%),
-    rgba(255, 255, 255, 0.025);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .flow,
@@ -153,7 +148,7 @@
   transition: fill 700ms var(--ease);
 }
 
-/* A dashed ring turning slowly round the hub. */
+/* A still dashed ring round the hub. */
 .hexOrbit {
   fill: none;
   stroke: color-mix(in srgb, var(--c) 55%, #8fb3e6);
@@ -162,14 +157,7 @@
   opacity: 0.5;
   transform-box: fill-box;
   transform-origin: center;
-  animation: orbit 40s linear infinite;
   transition: stroke 700ms var(--ease);
-}
-
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .flow[data-paused] .hexOrbit,
@@ -183,8 +171,7 @@
   stroke: var(--c);
   stroke-width: 2.2;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 16px color-mix(in srgb, var(--c) 60%, transparent));
-  transition: stroke 700ms var(--ease), filter 700ms var(--ease);
+  transition: stroke 700ms var(--ease);
 }
 
 .hexFace {
@@ -201,7 +188,6 @@
 
 .hexCore {
   fill: var(--c);
-  filter: drop-shadow(0 0 5px var(--c));
   transform-box: fill-box;
   transform-origin: center;
   transition: fill 700ms var(--ease), filter 700ms var(--ease);
@@ -241,59 +227,28 @@
   }
 }
 
-/* ---------- Area nodes: dark glass cards with a glowing edge ---------- */
+/* ---------- Area nodes: slate cards with a coloured hairline ---------- */
 .node {
   width: 300px;
   padding: 11px 13px 13px;
   border-radius: 12px;
   background: #3a4b61;
   border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 0 22px -8px color-mix(in srgb, var(--c) 55%, transparent);
+
   transition:
     transform 350ms var(--ease),
     box-shadow 350ms var(--ease),
     border-color 350ms var(--ease);
 }
 
-/* The lit card breathes: a soft glow fading in and out round it. */
 .node {
   position: relative;
 }
 
-.node::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  box-shadow: 0 0 28px 2px color-mix(in srgb, var(--c) 55%, transparent);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 350ms var(--ease);
-}
-
-.node[data-active]::after {
-  opacity: 0.6;
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.9;
-  }
-}
-
 .node[data-active] {
-  transform: translateY(-4px) scale(1.03);
+  transform: translateY(-2px);
   border-color: var(--c);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent),
-    0 0 36px -4px color-mix(in srgb, var(--c) 65%, transparent);
+  box-shadow: 0 0 0 1px var(--c);
 }
 
 .nodeTitle {
@@ -367,7 +322,7 @@
   .card:hover {
     transform: translateY(-3px);
     border-color: color-mix(in srgb, var(--c) 40%, #3a4b61);
-    box-shadow: 0 16px 30px -22px color-mix(in srgb, var(--c) 60%, transparent);
+
   }
 }
 
@@ -480,7 +435,6 @@
   border-color: color-mix(in srgb, var(--c) 45%, #2f3e52);
   background: color-mix(in srgb, var(--c) 45%, #2f3e52);
   color: #fff;
-  box-shadow: 0 8px 18px -12px rgba(255, 107, 26, 0.8);
 }
 
 .tabPanels {
