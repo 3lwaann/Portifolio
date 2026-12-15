@@ -1,126 +1,22 @@
-/* Footer: three columns on the shared grid over a hairline, then a bottom
-   line. Compact, plain links, no boxes. */
 .footer {
   background: var(--bg);
   color: var(--ink);
-  padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom));
-  font-size: var(--t-sm);
+  border-top: 1px solid var(--rule);
 }
 
-.cols {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  row-gap: var(--s-6);
-  padding-block: var(--s-6);
-  border-top: 1px solid var(--line);
-}
-
-.who {
-  grid-column: 1 / span 6;
-}
-
-.name {
-  font-family: var(--font-display);
-  font-size: var(--t-xl);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.title {
-  margin-top: var(--s-2);
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.col {
-  grid-column: span 3;
-}
-
-.colTitle {
-  margin-bottom: var(--s-3);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.col ul {
-  list-style: none;
-  display: grid;
-  gap: var(--s-1);
-}
-
-.sections {
-  grid-template-columns: repeat(2, minmax(0, 8.5rem));
-  column-gap: var(--s-6);
-}
-
-.col a,
-.top {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-@media (hover: hover) {
-  .col a:hover,
-  .top:hover {
-    color: var(--accent);
-  }
-}
-
-.bottom {
+.bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--s-3);
-  padding-top: var(--s-4);
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: var(--t-xs);
+  gap: var(--s-4);
+  padding-block: var(--s-5);
 }
 
-.top {
-  min-height: 44px;
-  color: var(--accent);
-  font-weight: 600;
-  font-size: var(--t-xs);
+.bar a {
+  color: var(--ink);
 }
 
-@media (max-width: 860px) {
-  .who {
-    grid-column: 1 / -1;
-  }
-
-  .col {
-    grid-column: span 6;
-  }
-}
-
-/* Phones: the tab bar and Contact already carry these links. */
 @media (max-width: 760px) {
-  /* The footer's own colour runs under the floating section bar. */
   .footer {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom));
-  }
-
-  .col {
-    display: none;
-  }
-
-  /* The contact list above already ends on a rule. */
-  .cols {
-    border-top: 0;
-    padding-block: var(--s-2) var(--s-5);
-  }
-
-  .footer {
-    margin-top: 0;
+    padding-bottom: 56px;
   }
 }

@@ -1,301 +1,98 @@
-.row {
-  transition: padding-left var(--dur) var(--ease);
-}
-
-.row > :global(.icon) {
-  color: var(--accent);
-  transition: transform var(--dur) var(--ease);
-}
-
-@media (hover: hover) {
-  .row:hover > :global(.icon) {
-    transform: translateX(3px);
-  }
+.band {
+  background: var(--bg);
+  color: var(--ink);
+  border-top-color: var(--ink);
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--s-7) var(--grid-gap);
-  align-items: start;
+  column-gap: var(--grid-gap);
+  row-gap: var(--s-7);
 }
 
-/* The closing statement: display type across nine columns, two lines. */
+.ask {
+  grid-column: 1 / span 7;
+  display: grid;
+  justify-items: start;
+  align-content: space-between;
+  gap: var(--s-7);
+}
+
 .statement {
-  grid-column: 1 / -1;
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1rem + 3.4vw, 4rem);
-  font-weight: 700;
+  max-width: 20ch;
+  font-size: clamp(2.25rem, 1rem + 4vw, 4rem);
   line-height: 1;
   letter-spacing: -0.04em;
-  text-wrap: balance;
 }
 
-.answer {
-  display: block;
-  color: #ff8a47; /* 5.4:1 on the slate band, large text */
+.details {
+  grid-column: 9 / -1;
+  align-self: end;
 }
 
-/* The closing band: flat slate. */
-.band.band {
-  background: var(--bg);
-}
-
-.intro {
-  grid-column: 1 / span 5;
-}
-
-.side {
-  grid-column: 7 / -1;
+.details > div {
   display: grid;
-  gap: var(--s-6);
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: var(--s-4);
+  padding-block: var(--s-4);
+  border-top: 1px solid var(--rule);
 }
 
-.lede {
-  margin-top: 0;
-  margin-bottom: var(--s-6);
+.details dt {
+  padding-top: 0.25em;
   color: var(--muted);
-  font-size: var(--t-md);
-  line-height: 1.45;
-  max-width: 34ch;
 }
 
-.list {
-  list-style: none;
-  border-top: 1px solid var(--ink);
-}
-
-.row {
+.details dd {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-3);
-  min-height: 60px;
-  padding-block: var(--s-2);
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-
-.row a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--ink);
-  font-weight: 500;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+  font-size: var(--t-md);
   overflow-wrap: anywhere;
 }
 
-@media (hover: hover) {
-  .row a:hover {
-    color: var(--accent);
-  }
-}
-
-/* 44px hit area, visually compact. */
-.copy {
-  position: relative;
-  margin-left: auto;
-  min-height: 32px;
-  padding: 0 var(--s-3);
-  border-radius: 999px;
-  border: 1px solid var(--line-ui);
-  background: var(--bg);
+.details a {
   color: var(--ink);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 
-.copy::after {
-  content: "";
-  position: absolute;
-  inset: -6px;
-}
-
-.copy:active {
-  transform: scale(0.96);
+.copy {
+  padding: 4px 8px;
+  border: 1px solid var(--line-ui);
 }
 
 @media (hover: hover) {
   .copy:hover {
-    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
   }
 }
 
 .status {
   flex-basis: 100%;
   font-size: var(--t-xs);
-  color: var(--ink);
+  color: var(--muted);
 }
 
 .status:empty {
   display: none;
 }
 
-/* ---------- The card (S3) ---------- */
+@media (max-width: 1000px) {
+  .ask,
+  .details {
+    grid-column: 1 / -1;
+  }
 
-.cardWrap {
-  justify-self: start;
-  width: min(100%, 420px);
-  perspective: 900px;
-}
-
-.card {
-  --rx: 0deg;
-  --ry: 0deg;
-  aspect-ratio: 1.586 / 1;
-  border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 3vw, 1.75rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: #1e2a38;
-  /* Starlight Aluminium: a brushed metal card with slate type. */
-  background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0.55) 0%, transparent 40%),
-    linear-gradient(150deg, #f5f6f8 0%, #d9dde4 55%, #bfc5cf 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
-    0 18px 36px -24px rgba(0, 0, 0, 0.5);
-  transform: rotateX(var(--rx)) rotateY(var(--ry)) rotate(-3deg);
-  transition: transform 500ms var(--ease);
-  will-change: transform;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cardWrap:hover .card {
-    transition-duration: 120ms;
+  .statement {
+    max-width: 24ch;
   }
 }
 
-/* Pointing at the card lifts it slightly, as if picked up. Uses `translate`,
-   so it never fights the hover tilt (which uses `transform`). */
-.card {
-  transition:
-    transform 500ms var(--ease),
-    translate 500ms var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cardWrap:hover .card {
-    translate: 0 -8px;
-  }
-}
-
-.cardTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.chip {
-  width: 40px;
-  height: 30px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #ffb27d, #ff6b1a);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 1px;
-  padding: 5px;
-}
-
-.chip span {
-  border-right: 1px solid rgba(15, 26, 42, 0.3);
-  border-bottom: 1px solid rgba(15, 26, 42, 0.3);
-}
-
-.chip span:nth-child(2n) {
-  border-right: 0;
-}
-
-.chip span:nth-child(n + 3) {
-  border-bottom: 0;
-}
-
-.cardMark {
-  font-weight: 700;
-  font-size: var(--t-sm);
-  letter-spacing: 0.04em;
-  color: rgba(30, 42, 56, 0.72);
-}
-
-.cardName {
-  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.cardTitle {
-  margin-top: 2px;
-  font-size: var(--t-xs);
-  color: #b8400b;
-}
-
-.cardFoot {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--s-3);
-  padding-top: var(--s-3);
-  border-top: 1px solid rgba(30, 42, 56, 0.18);
-  font-size: var(--t-xs);
-  color: rgba(30, 42, 56, 0.88);
-}
-
-.cardFoot span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: var(--s-7);
-  }
-
-  .statement,
-  .intro,
-  .side {
-    grid-column: 1;
-  }
-
-  .cardWrap {
-    width: min(100%, 360px);
-  }
-}
-
-/* Phones: tighter gaps, so the section ends sooner. */
 @media (max-width: 560px) {
-  .grid {
-    gap: var(--s-5);
-  }
-
-  .lede {
-    margin-top: var(--s-4);
-    margin-bottom: var(--s-4);
-    font-size: var(--t-base);
-  }
-
-  .cta {
-    margin-bottom: var(--s-5);
-  }
-}
-
-/* Phones: the card repeats the contact list, so it is left out. */
-@media (max-width: 760px) {
-  .cardWrap {
-    display: none;
-  }
-
-  .grid {
-    gap: var(--s-5);
-  }
-
-  /* The footer below is the same slate, so no band-sized gap between them. */
-  .band.band {
-    padding-bottom: var(--s-6);
+  .details > div {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
   }
 }

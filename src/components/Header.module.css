@@ -2,49 +2,33 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(232, 234, 238, 0.97);
-  color: var(--ink);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
-  backdrop-filter: saturate(180%) blur(14px);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--dur) var(--ease);
+  height: var(--header-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--ink);
 }
 
-.header[data-scrolled] {
-  border-bottom-color: var(--line);
-}
-
-/* Reading progress: a thin blue line along the header's bottom edge, driven
-   by page scroll in the browser itself. Hidden where unsupported. */
+/* Scroll progress: a 2px tangelo line that scales with the page. */
 .progress {
   position: absolute;
   left: 0;
-  right: 0;
   bottom: -1px;
+  width: 100%;
   height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
+  background: var(--tangelo);
   transform: scaleX(0);
-  display: none;
+  transform-origin: left;
 }
 
 @supports (animation-timeline: scroll()) {
   .progress {
-    display: block;
-    animation: readProgress linear both;
-    animation-timeline: scroll(root);
+    animation: grow linear both;
+    animation-timeline: scroll(root block);
   }
-}
 
-@keyframes readProgress {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .progress {
-    display: none;
+  @keyframes grow {
+    to {
+      transform: scaleX(1);
+    }
   }
 }
 
@@ -52,24 +36,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  gap: var(--s-5);
+  height: 100%;
 }
 
 .name {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-  font-size: var(--t-sm);
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: var(--t-md);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--ink);
   text-decoration: none;
-}
-
-@media (hover: hover) {
-  .name:hover {
-    color: var(--ink);
-  }
+  white-space: nowrap;
 }
 
 .desktopNav {
@@ -80,44 +58,60 @@
 
 .desktopNav a {
   position: relative;
-  color: var(--muted);
-  font-size: var(--t-xs);
+  padding-block: var(--s-2);
+  font-size: var(--t-sm);
   font-weight: 500;
   text-decoration: none;
-  padding-block: var(--s-2);
 }
 
-.desktopNav a[aria-current="true"] {
-  color: var(--ink);
-}
-
-.desktopNav a[aria-current="true"]::after {
+/* Underline slides in with transform only. */
+.desktopNav a:not(.cv)::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1.5px;
-  border-radius: 2px;
-  background: var(--ink);
+  height: 2px;
+  background: var(--tangelo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+
+.desktopNav a[aria-current="true"]::after {
+  transform: scaleX(1);
 }
 
 @media (hover: hover) {
-  .desktopNav a:hover {
-    color: var(--ink);
+  .desktopNav a:not(.cv):hover::after {
+    transform: scaleX(1);
   }
 }
 
 .desktopNav .cv {
-  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--ink);
+  background: var(--tangelo);
+  color: #1e2a38;
   font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-/* ---------- Phone: CV pill on top (sections live in the TabBar) ---------- */
+@media (hover: hover) {
+  .desktopNav .cv:hover {
+    background: var(--ink);
+    color: var(--aluminium);
+  }
+}
+
 .phoneCv {
   display: none;
 }
 
+/* Phones: sections live in the bottom bar; the top keeps the CV request. */
 @media (max-width: 760px) {
   .desktopNav {
     display: none;
@@ -126,28 +120,19 @@
   .phoneCv {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 40px;
-    padding: 0 14px 0 12px;
-    border-radius: 999px;
+    gap: var(--s-2);
+    min-height: 36px;
+    padding: 0 var(--s-3);
+    border: 1px solid var(--ink);
     background: var(--tangelo);
     color: #1e2a38;
-    font-size: var(--t-xs);
+    font-size: var(--t-sm);
     font-weight: 600;
     text-decoration: none;
-    touch-action: manipulation;
-    transition: transform var(--dur-fast) var(--ease);
+    white-space: nowrap;
   }
 
-  .phoneCv:active {
-    transform: scale(0.96);
-  }
-
-  .phoneCv :global(.icon) {
-    width: 16px;
-    height: 16px;
+  .name {
+    font-size: var(--t-base);
   }
 }
-
-
-

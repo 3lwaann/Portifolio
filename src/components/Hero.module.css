@@ -1,165 +1,126 @@
-/* Hero (2026-12-15): type only. Desktop (1000px+): columns 1-5 hold the
-   name, title, summary and buttons; columns 6-12 hold the
-   career wall (a bento grid as tall as the intro). Below 1000px they stack. */
 .hero {
-  padding-top: clamp(2rem, 1rem + 2.5vw, 3.5rem);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  align-items: stretch;
-}
-
-.intro {
-  grid-column: 1 / span 5;
-  display: flex;
-  flex-direction: column;
+  padding-top: clamp(2.5rem, 1rem + 5vw, 5.5rem);
+  padding-bottom: var(--section-y);
+  background: var(--bg);
 }
 
 .name {
-  font-family: var(--font-display);
-  max-width: 9ch;
-  font-size: clamp(3rem, 0.6rem + 4.9vw, 6.25rem);
-  font-weight: 700;
-  line-height: 0.92;
+  font-size: var(--t-display);
+  line-height: 0.95;
   letter-spacing: -0.04em;
-  color: var(--ink);
+  text-wrap: nowrap;
 }
 
-/* Each word rises out of its own mask, staggered 110ms. */
+/* Each word rises out of its own mask once on load. The mask is padded so
+   descenders (the y in Ezbayel) are not clipped. */
 .mask {
   display: inline-block;
-  overflow: clip;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  overflow: hidden;
   vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
 .word {
   display: inline-block;
-  animation: lineUp 1000ms var(--ease) both;
+  transform: translateY(108%);
+  animation: rise 700ms var(--ease) forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(0);
+  }
 }
 
 .title {
-  margin-top: var(--s-4);
-  font-size: var(--t-md);
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  margin-top: var(--s-5);
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--accent);
 }
 
-/* Name at the top; summary and buttons sit on the wall's bottom edge. */
+.lower {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--s-7);
+  margin-top: var(--s-8);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--ink);
+}
+
+.summary {
+  grid-column: 1 / span 6;
+  display: grid;
+  gap: var(--s-5);
+  align-content: space-between;
+}
+
 .bio {
-  margin-top: auto;
-  padding-top: var(--s-7);
-  max-width: 34em;
+  max-width: 34ch;
   font-size: var(--t-md);
-  line-height: 1.6;
-  color: var(--muted);
+  line-height: 1.45;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-3);
-  margin-top: var(--s-5);
-
 }
 
-.bio,
-.actions {
-  animation: rise 700ms var(--ease) 300ms both;
+.ledger {
+  grid-column: 8 / -1;
 }
 
-/* ---------- Career map ---------- */
-.mapCol {
-  grid-column: 6 / -1;
-  animation: rise 900ms var(--ease) 450ms both;
+.ledger > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  column-gap: var(--s-4);
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--rule-soft);
 }
 
-
-@keyframes lineUp {
-  from {
-    transform: translateY(105%);
-  }
+.ledger > div:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
+.ledger dt {
+  padding-top: 0.2em;
+  color: var(--muted);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .word,
-  .bio,
-  .actions,
-  .mapCol {
-    animation: none;
-  }
+.ledger dd {
+  font-size: var(--t-sm);
+  line-height: 1.45;
 }
 
-/* ---------- Below 1000px: stacked, then the phone map ---------- */
-@media (max-width: 999px) {
-  .bio {
-    padding-top: var(--s-5);
+@media (max-width: 1000px) {
+  .name {
+    text-wrap: balance;
   }
 
-  .intro,
-  .mapCol {
+  .summary,
+  .ledger {
     grid-column: 1 / -1;
   }
 
-  .mapCol {
-    height: auto;
-    min-height: 0;
-    margin-top: var(--s-6);
+  .lower {
+    margin-top: var(--s-7);
   }
-
-
 }
 
-@media (max-width: 760px) {
-  .name {
-    font-size: clamp(2.75rem, 14vw, 3.75rem);
+@media (max-width: 560px) {
+  .ledger > div {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
   }
 
-  .title {
-    margin-top: var(--s-3);
-    font-size: var(--t-base);
+  .actions .btn {
+    flex: 1 1 auto;
   }
-
-  .bio {
-    margin-top: var(--s-5);
-    font-size: 0.9375rem;
-  }
-
-  .actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    margin-bottom: 0;
-  }
-
-  .actions :global(.btn) {
-    min-height: 52px;
-  }
-
-  .actions :global(.btn-secondary) {
-    width: 52px;
-    padding: 0;
-  }
-
-  /* LinkedIn as an icon button: the word stays for screen readers. */
-  .liText {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
 }

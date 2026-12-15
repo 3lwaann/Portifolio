@@ -1,56 +1,139 @@
-/**
- * The hero's career wall: one tile per role, each a named deliverable taken
- * from the CV (see experience.ts). No counts as headlines and nothing that
- * repeats the hero's own summary.
- */
+import { skillDomains } from "./skills";
 
-export interface Tile {
+/**
+ * The career map's links. Every outcome belongs to one role and lists the
+ * skills the CV ties to that work (wording follows experience.ts and
+ * skills.ts). Skill names must match skills.ts exactly.
+ */
+export interface Outcome {
+  id: string;
   roleId: string;
-  /** The big word: what the work was. */
-  big: string;
-  small: string;
-  /** More named deliverables, for the larger tile only. */
-  more?: readonly string[];
-  tone?: "now" | "dark";
+  title: string;
+  detail: string;
+  skills: readonly string[];
 }
 
-/* Order is the wall's reading order, current role first. */
-export const careerTiles: readonly Tile[] = [
+/** Current role first, then newest to oldest. */
+export const outcomes: readonly Outcome[] = [
   {
+    id: "ga-youtube",
     roleId: "ga",
-    big: "Python",
-    small: "YouTube Trending Videos Analysis and a Streamlit medication tracker",
-    tone: "now",
+    title: "YouTube Trending Videos Analysis",
+    detail:
+      "Tested whether upload day and time relate to video performance. Cleaned corrupted text fields and presented the findings in a deck.",
+    skills: ["Python", "Data cleaning", "EDA", "Data analysis", "Presentations"],
   },
   {
-    roleId: "nm",
-    big: "Budgets",
-    small: "The 12-month Saudi market budget, built from expenses, deal forecasts and target accounts",
-    more: [
-      "Client proposals and decks",
-      "Wafeq to Zoho Books migration",
-      "Bahrain and KSA outreach plans",
-    ],
-    tone: "dark",
+    id: "ga-meds",
+    roleId: "ga",
+    title: "Digital Medication Tracker",
+    detail: "Built an app to track personal medication intake and inventory.",
+    skills: ["Python", "Streamlit"],
   },
   {
-    roleId: "bfb",
-    big: "Report",
-    small: "Bahrain Fintech Ecosystem Report 2027: case studies, interviews and drafting",
-  },
-  {
+    id: "injaz-pitches",
     roleId: "injaz-events",
-    big: "Pitches",
-    small: "Proposals, costing sheets and execution plans for partner-funded events",
+    title: "Pitch proposals for partner-funded events",
+    detail:
+      "Wrote the proposals with a costing spreadsheet, an execution plan and a presentation deck for each pitch.",
+    skills: ["Proposals", "Presentations"],
   },
   {
+    id: "injaz-programs",
+    roleId: "injaz-events",
+    title: "Programs and events built from scratch",
+    detail: "Built programs and events from scratch as part of the youth team.",
+    skills: ["Project coordination"],
+  },
+  {
+    id: "bfb-report",
+    roleId: "bfb",
+    title: "Bahrain Fintech Ecosystem Report 2027",
+    detail:
+      "Contributed research, analysis and drafting, from company case studies to interviews with fintech and economic development leaders.",
+    skills: ["Report writing", "Case study writing", "Interviews"],
+  },
+  {
+    id: "bfb-data",
+    roleId: "bfb",
+    title: "Sector data on 100+ fintech companies",
+    detail: "Analyzed data on 100+ fintech companies across 15 verticals to show sector share and growth.",
+    skills: ["Data analysis", "Market research"],
+  },
+  {
+    id: "nm-budget",
+    roleId: "nm",
+    title: "12-month Saudi market budget",
+    detail: "Built from analyzed expenses, forecast deals and identified target accounts.",
+    skills: ["Budgeting and forecasting", "Business analysis"],
+  },
+  {
+    id: "nm-reports",
+    roleId: "nm",
+    title: "100+ reports, proposals and decks",
+    detail:
+      "Reports, proposals, data visualizations and presentations for client deliverables and strategic decisions.",
+    skills: ["Report writing", "Proposals", "Presentations", "Data visualization"],
+  },
+  {
+    id: "nm-migration",
+    roleId: "nm",
+    title: "Wafeq to Zoho Books migration",
+    detail: "Moved financial data to support invoicing, expense records and quotations.",
+    skills: ["Wafeq", "Zoho Books", "Data accuracy"],
+  },
+  {
+    id: "nm-outreach",
+    roleId: "nm",
+    title: "200+ prospects researched, outreach plans",
+    detail: "Researched 200+ prospective clients and designed outreach plans for Bahrain and KSA.",
+    skills: ["Client research", "Market research"],
+  },
+  {
+    id: "nm-projects",
+    roleId: "nm",
+    title: "40+ projects coordinated",
+    detail: "Coordinated through proposals, planning and partner communication.",
+    skills: ["Project coordination", "Stakeholder management"],
+  },
+  {
+    id: "nm-crm",
+    roleId: "nm",
+    title: "CRM records and Codot testing",
+    detail:
+      "Kept CRM records across two CRMs for both markets, trained new hires on Monday.com CRM and Zoho, and tested the Codot CMS in UAT cycles.",
+    skills: ["Monday.com CRM", "Zoho Books", "Codot (UAT)"],
+  },
+  {
+    id: "poly-events",
     roleId: "poly",
-    big: "Events",
-    small: "Campus orientation planning and alumni engagement",
+    title: "Campus orientation and alumni engagement",
+    detail: "Supported orientation event planning and helped develop alumni engagement initiatives.",
+    skills: ["Project coordination"],
   },
   {
+    id: "afs-onboarding",
     roleId: "afs",
-    big: "Onboarding",
-    small: "Merchant clients from start to finish, and POS terminal setup",
+    title: "1,000+ client records, 20+ merchants onboarded",
+    detail:
+      "Kept 1,000+ client records accurate, supported 20+ merchant clients from start to finish and helped set up 100+ POS terminals.",
+    skills: ["Data accuracy"],
   },
 ];
+
+export interface MapSkill {
+  name: string;
+  domain: string;
+}
+
+const used = new Set(outcomes.flatMap((o) => o.skills));
+
+/** Skills that appear in at least one outcome, grouped in the order of skills.ts. */
+export const mappedSkills: readonly MapSkill[] = skillDomains.flatMap((d) =>
+  d.items.filter((i) => used.has(i)).map((name) => ({ name, domain: d.label })),
+);
+
+/** CV skills with no outcome of their own, listed under the map so none is lost. */
+export const otherSkills: readonly string[] = skillDomains.flatMap((d) =>
+  d.items.filter((i) => !used.has(i)),
+);

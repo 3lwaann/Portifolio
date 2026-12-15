@@ -1,45 +1,40 @@
-/* Direction (2026-12-14, owner's palette): Starlight Aluminium 60% (light
-   bands), Slate Indigo 30% (dark bands, the career map), Tangelo Flash
-   #ff6b1a 10% (accent). Tangelo is never body text on aluminium: text
-   accents use burnt tangelo #b8400b; filled buttons are tangelo with slate text.
-   Contrast on #e8eaee: ink 13.9, muted 5.6, accent 5.0.
-   On #2f3e52: ink 12.0, muted 7.6, accent #ff8a47 5.4. Slate on tangelo 6.0. */
+/* Editorial system (2026-12-15). Aluminium ground, ink type, one slate band
+   at the foot, tangelo only for the active state and the one primary button.
+   Structure comes from 1px rules, not cards. Contrast on #e8eaee: ink 13.9,
+   muted 5.6, accent #b8400b 5.0. On #2f3e52: ink 12.0, muted 7.6,
+   accent #ff8a47 5.4. Ink on tangelo 6.0. */
 :root {
   color-scheme: light;
 
   --bg: #e8eaee;
-  --surface: #dee1e6;
   --raised: #f6f7f9;
   --ink: #1e2a38;
   --muted: #4f5a70;
-  --line: #d1d5dc;
-  --line-ui: #98a0b0; /* control borders, 3:1+ */
+  --rule: rgba(30, 42, 56, 0.24);
+  --rule-soft: rgba(30, 42, 56, 0.12);
+  --line-ui: #6f7a8d; /* control borders, 3:1+ */
 
   --accent: #b8400b;
   --accent-hover: #943307;
   --accent-soft: #fbe2d2;
-  --hi: #b8400b; /* figures: burnt tangelo on aluminium, tangelo on slate */
 
   --aluminium: #e8eaee;
   --slate: #2f3e52;
   --tangelo: #ff6b1a;
 
-  --card-ink: #2f3e52;
-  --card-ink-2: #46586f;
-
   --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Headings and big figures: a grotesque with more character than Inter. */
   --font-display: "Bricolage Grotesque Variable", var(--font);
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Consolas, monospace;
 
   /* Type scale */
-  --t-xs: 0.8125rem; /* 13 */
-  --t-sm: 0.9375rem; /* 15 */
-  --t-base: 1.0625rem; /* 17 */
+  --t-xs: 0.8125rem; /* 13: mono labels, meta */
+  --t-sm: 0.9375rem; /* 15: UI */
+  --t-base: 1.0625rem; /* 17: body */
   --t-md: 1.25rem; /* 20 */
   --t-lg: 1.5rem; /* 24 */
-  --t-xl: clamp(1.75rem, 1.3rem + 1.4vw, 2rem); /* 28–32 */
-  --t-2xl: clamp(2.25rem, 1.6rem + 2.2vw, 2.75rem); /* 36–44 */
-  --t-display: clamp(2.5rem, 1.5rem + 3.4vw, 3.5rem); /* 40–56 */
+  --t-xl: clamp(1.75rem, 1.3rem + 1.4vw, 2rem); /* 28-32 */
+  --t-2xl: clamp(2.25rem, 1.6rem + 2.2vw, 2.75rem); /* 36-44 */
+  --t-display: clamp(3rem, 0.8rem + 7.4vw, 6rem); /* the name: one line from 900px */
 
   /* Spacing: 4 8 12 16 24 32 48 64 96 128 */
   --s-1: 0.25rem;
@@ -52,36 +47,30 @@
   --s-8: 4rem;
   --s-9: 6rem;
   --s-10: 8rem;
-  --section-y: clamp(3.5rem, 1.5rem + 4.4vw, 6.5rem);
+  --section-y: clamp(3rem, 1.4rem + 4vw, 6rem);
 
   --max: 1680px;
   --gutter: clamp(1.25rem, 3.4vw, 4.5rem);
-  --radius: 12px;
-  --radius-lg: 18px;
-
-  /* One 12-column grid for every section head and two-part layout. */
+  --header-h: 56px;
   --grid-gap: clamp(1rem, 0.4rem + 1.6vw, 2rem);
-  /* Soft panels sit this far in from the page edge. */
 
-  /* Motion (M2 calm) */
+  /* Motion: transform and opacity only. */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
   --dur: 250ms;
   --dur-enter: 450ms;
 }
 
-/* Dark band: every component inside reads these instead of the light ones. */
+/* The one dark band, at the foot of the page. */
 .band-dark {
   color-scheme: dark;
   --bg: #2f3e52;
-  --surface: #3a4b61;
   --raised: #3a4b61;
   --ink: #f1f3f7;
   --muted: #c2c9da;
-  --line: rgba(241, 243, 247, 0.14);
-  --line-ui: rgba(241, 243, 247, 0.36);
+  --rule: rgba(241, 243, 247, 0.28);
+  --rule-soft: rgba(241, 243, 247, 0.14);
+  --line-ui: rgba(241, 243, 247, 0.5);
   --accent: #ff8a47;
   --accent-hover: #ffa36e;
-  --accent-soft: rgba(255, 107, 26, 0.16);
-  --hi: #ff8a47;
 }

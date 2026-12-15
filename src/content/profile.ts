@@ -11,6 +11,7 @@ export const profile = {
   bio: "Banking and Finance graduate, now a data science fellow at General Assembly, with nearly 3 years across research, reporting and finance roles in Bahrain and Saudi Arabia.",
   target:
     "Looking for research, data or business analyst roles in Bahrain and the GCC.",
+  lookingFor: "Research, data or business analyst roles in Bahrain and the GCC",
   email: EMAIL,
   /** The site's main call to action: the CV is sent on request, not downloaded. */
   cvRequestHref: `mailto:${EMAIL}?subject=${encodeURIComponent("CV request")}`,
