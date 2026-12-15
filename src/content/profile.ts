@@ -9,6 +9,9 @@ export const profile = {
   /** Same wording everywhere: hero, meta, CV summary. */
   experience: "nearly 3 years",
   bio: "Banking and Finance graduate, now a data science fellow at General Assembly, with nearly 3 years across research, reporting and finance roles in Bahrain and Saudi Arabia.",
+  /** The hero's summary: the bio plus where the roles were. */
+  heroBio:
+    "Banking and Finance graduate, now a data science fellow at General Assembly, with nearly 3 years across research, reporting and finance roles in Bahrain and Saudi Arabia, including Bahrain FinTech Bay, Nadher Media and INJAZ Bahrain.",
   target:
     "Looking for research, data or business analyst roles in Bahrain and the GCC.",
   lookingFor: "Research, data or business analyst roles in Bahrain and the GCC",

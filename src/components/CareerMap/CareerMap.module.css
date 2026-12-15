@@ -1,6 +1,22 @@
 /* Career map: roles, outcomes and skills in three ruled columns. Only the
    selection's paths are drawn. Motion is opacity and transform only. */
 
+/* Pinned scroll: the stage sticks while the page scrolls the years. */
+.pin[data-pinned]::after {
+  content: "";
+  display: block;
+  height: calc(var(--steps) * 46vh);
+}
+
+.sticky {
+  position: relative;
+}
+
+.pin[data-pinned] .sticky {
+  position: sticky;
+  top: calc(var(--header-h) + var(--s-4));
+}
+
 .stage {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -61,7 +77,7 @@
   display: grid;
   gap: 2px;
   width: 100%;
-  padding: 11px 12px;
+  padding: 8px 12px;
   text-align: left;
   border-top: 1px solid var(--rule-soft);
   transition: opacity var(--dur) var(--ease);
@@ -118,7 +134,7 @@
 }
 
 .skillRow {
-  padding-block: 7px;
+  padding-block: 5px;
 }
 
 .skillRow .rowName {
@@ -148,9 +164,68 @@
   top: calc(var(--header-h) + var(--s-5));
   max-height: calc(100vh - var(--header-h) - var(--s-6));
   overflow: auto;
-  padding: var(--s-6);
+  padding: var(--s-5);
   background: var(--bg);
   color: var(--ink);
+}
+
+/* Year readout: the active year, a rail across 2023 to now, role cursors on the tracks. */
+.years {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  column-gap: var(--s-3);
+  margin-bottom: var(--s-5);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--rule);
+}
+
+.year {
+  font-size: 5rem;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+  color: var(--tangelo);
+  animation: swap-in 260ms var(--ease) both;
+}
+
+.yearMonth {
+  padding-bottom: 0.2em;
+  color: var(--muted);
+}
+
+.rail {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 2px;
+  margin-top: var(--s-3);
+  background: var(--rule);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  background: var(--tangelo);
+  transform-origin: left;
+}
+
+.railYears {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.cursor {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--tangelo);
+}
+
+.row[data-state="selected"] .cursor {
+  background: #1e2a38;
 }
 
 .swap {

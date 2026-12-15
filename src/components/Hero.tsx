@@ -1,12 +1,13 @@
 import { Mail } from "lucide-react";
+import type { MouseEvent } from "react";
+import { CAREER_SELECT, heroTiles } from "../content/careerMap";
+import { formatDates, roles } from "../content/experience";
 import { profile } from "../content/profile";
 import { education, languages } from "../content/sections";
-import { roles } from "../content/experience";
 import { LinkedinIcon } from "./Icons";
 import styles from "./Hero.module.css";
 
 const degree = education.find((e) => e.qualification.startsWith("Bachelor"));
-const now = roles.find((r) => r.end === "Present");
 
 const ledger = [
   { label: "Based", value: profile.location },
@@ -27,32 +28,37 @@ function Word({ children, delay }: { children: string; delay: number }) {
   );
 }
 
+/** Open a role on the career map (the map scrolls to it and selects it). */
+function openRole(e: MouseEvent<HTMLAnchorElement>, roleId: string) {
+  e.preventDefault();
+  window.dispatchEvent(new CustomEvent(CAREER_SELECT, { detail: { roleId } }));
+}
+
 /**
- * Hero: a slate band. The name is set as poster type, two condensed lines;
- * beside the short second line a tangelo slab holds the title, what he is
- * doing now and the actions. Below, the summary and a 2 x 2 fact ledger.
+ * Hero: a slate band. Left, the name as two condensed lines with the title
+ * beside the short one, then the summary and the actions. Right, a tangelo
+ * card of six named deliverables; each opens its role on the career map.
+ * Below, the facts as one ruled strip.
  */
 export function Hero() {
   return (
     <section id="top" className={`band-dark ${styles.hero}`} aria-labelledby="hero-title">
       <div className="container">
-        <div className={styles.stack}>
-          <h1 id="hero-title" className={styles.name} aria-label={profile.name}>
-            <span className={`display ${styles.l1}`}>
-              <Word delay={0}>{first}</Word> <Word delay={90}>{second}</Word>
-            </span>
-            <span className={`display ${styles.l2}`}>
-              <Word delay={180}>{third}</Word>
-            </span>
-          </h1>
+        <div className={styles.top}>
+          <div className={styles.left}>
+            <div className={styles.nameBlock}>
+              <h1 id="hero-title" className={styles.name} aria-label={profile.name}>
+                <span className={`display ${styles.l1}`}>
+                  <Word delay={0}>{first}</Word> <Word delay={90}>{second}</Word>
+                </span>
+                <span className={`display ${styles.l2}`}>
+                  <Word delay={180}>{third}</Word>
+                </span>
+              </h1>
+              <p className={styles.title}>{profile.title}</p>
+            </div>
 
-          <div className={`band-tangelo ${styles.slab}`}>
-            <p className={styles.title}>{profile.title}</p>
-            {now && (
-              <p className={`mono ${styles.now}`}>
-                Now / {now.title}, {now.org}
-              </p>
-            )}
+            <p className={styles.bio}>{profile.heroBio}</p>
             <div className={styles.actions}>
               <a className="btn btn-primary" href={profile.cvRequestHref}>
                 <Mail className="icon" aria-hidden="true" />
@@ -66,22 +72,49 @@ export function Hero() {
               >
                 <LinkedinIcon />
                 LinkedIn
+                <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             </div>
           </div>
+
+          <nav className={`band-tangelo ${styles.card}`} aria-label="Career highlights">
+            <p className={`mono ${styles.cardHead}`}>
+              <span>Career</span>
+              <span>Open a role</span>
+            </p>
+            <ul>
+              {heroTiles.map((t) => {
+                const role = roles.find((r) => r.id === t.roleId);
+                if (!role) return null;
+                return (
+                  <li key={t.roleId}>
+                    <a
+                      href="#career"
+                      className={styles.tile}
+                      onClick={(e) => openRole(e, t.roleId)}
+                      aria-label={`${t.word}: ${role.title}, ${role.org}. Open on the career map`}
+                    >
+                      <span className={`display ${styles.word2}`}>{t.word}</span>
+                      <span className={styles.tileOrg}>{role.org}</span>
+                      <span className={`mono ${styles.tileDate}`}>
+                        {role.end === "Present" ? "Now" : formatDates(role)}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         </div>
 
-        <div className={styles.base}>
-          <p className={styles.bio}>{profile.bio}</p>
-          <dl className={styles.ledger}>
-            {ledger.map((row) => (
-              <div key={row.label}>
-                <dt className="mono">{row.label}</dt>
-                <dd>{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <dl className={styles.ledger}>
+          {ledger.map((row) => (
+            <div key={row.label}>
+              <dt className="mono">{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

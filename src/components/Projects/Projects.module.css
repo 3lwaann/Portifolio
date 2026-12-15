@@ -92,16 +92,70 @@
 }
 
 .copy {
-  grid-column: 1 / span 3;
+  grid-column: 1 / span 4;
   display: grid;
   align-content: start;
   gap: var(--s-5);
 }
 
-.summary {
-  max-width: 52ch;
+.teaser {
+  max-width: 56ch;
+  margin-top: var(--s-2);
   font-size: var(--t-sm);
-  line-height: 1.55;
+  color: var(--muted);
+}
+
+.head[aria-expanded="true"] .teaser {
+  display: none;
+}
+
+/* Question, build, outcome: three ruled rows. */
+.story > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  column-gap: var(--s-4);
+  padding-block: var(--s-3);
+  border-top: 1px solid var(--rule);
+}
+
+.story dt {
+  padding-top: 0.2em;
+  color: var(--tangelo);
+}
+
+.story dd {
+  max-width: 54ch;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+}
+
+/* Facts: a ruled strip of label and value pairs. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts > div {
+  display: grid;
+  gap: 2px;
+  padding: var(--s-3) var(--s-3) var(--s-3) 0;
+}
+
+.facts > div + div {
+  padding-left: var(--s-3);
+  border-left: 1px solid var(--rule-soft);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 .links {
@@ -122,12 +176,16 @@
 
 /* Screens: a flat strip, one hairline frame each. */
 .shots {
-  grid-column: 4 / -1;
+  grid-column: 5 / -1;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: var(--grid-gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4) var(--grid-gap);
   align-items: start;
+}
+
+.shots li:first-child,
+.shots li:nth-child(2):last-child {
+  grid-column: 1 / -1;
 }
 
 .shots img {
@@ -168,10 +226,17 @@
   }
 
   .shots {
+    grid-template-columns: none;
+    grid-auto-flow: column;
     grid-auto-columns: 82%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: var(--s-2);
+  }
+
+  .shots li:first-child,
+  .shots li:nth-child(2):last-child {
+    grid-column: auto;
   }
 
   .shots li {

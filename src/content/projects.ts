@@ -11,6 +11,12 @@ export interface Project {
   /** What kind of work it is, one short line under the name. */
   kind: string;
   summary: string;
+  /** The question the work answers, how it was built, and what it produced. */
+  question: string;
+  build: string;
+  outcome: string;
+  /** Hard facts for the metadata strip. */
+  facts: readonly { label: string; value: string }[];
   tags: readonly string[];
   links: readonly ProjectLink[];
   /** Screens of the app, 1200 x 750, shown in the revolving carousel. */
@@ -25,6 +31,10 @@ export interface Project {
 export const projects: readonly Project[] = [
   {
     id: "jobtrak",
+    question: "Which applications are worth making, and how many does it take to land an interview?",
+    build: "A Next.js app with an application tracker, a fit check that points out what is weak in your match, and a tailored resume you can download.",
+    outcome: "Every application in one list, with the applications-per-interview rate worked out for you.",
+    facts: [{ label: "Type", value: "Web app" }, { label: "Tracks", value: "Applications and interviews" }, { label: "Output", value: "Tailored resume" }],
     group: "apps",
     name: "JobTrak",
     kind: "Job search tracker",
@@ -40,6 +50,10 @@ export const projects: readonly Project[] = [
   },
   {
     id: "gold",
+    question: "What is gold worth today in USD or BHD, and how does it move with U.S. macro indicators?",
+    build: "Five tabs: live price with 24K to 18K prices and history, a My gold tracker, FRED macro indicators with a correlation chart, and gold news. Built in Next.js and TypeScript with Recharts.",
+    outcome: "Profit or loss on each purchase at a glance, and every panel names its data source.",
+    facts: [{ label: "Tabs", value: "5" }, { label: "Currencies", value: "USD, BHD" }, { label: "Macro data", value: "FRED" }],
     group: "apps",
     name: "Gold Research Observatory",
     kind: "Gold market dashboard",
@@ -58,6 +72,10 @@ export const projects: readonly Project[] = [
   },
   {
     id: "bank",
+    question: "How do BENEFIT and National Bank of Bahrain compare over time?",
+    build: "Ratios worked out from audited statements, FY2020 to FY2025, with CSV import so more banks and fintechs can be added. Every ratio shows its formula.",
+    outcome: "A research brief that links each finding to the rows behind it.",
+    facts: [{ label: "Banks", value: "BENEFIT, NBB" }, { label: "Period", value: "FY2020 to FY2025" }, { label: "Source", value: "Audited statements" }],
     group: "apps",
     name: "Bank Earnings Research Lab",
     kind: "Bank and fintech analysis",
@@ -73,6 +91,10 @@ export const projects: readonly Project[] = [
   },
   {
     id: "youtube",
+    question: "Do upload day and hour relate to views and engagement for U.S. Education and Entertainment videos?",
+    build: "Cleaned 161,000+ rows of YouTube trending data and tested the relationship in Python with pandas and seaborn, as a pair project with Mohamed Adel.",
+    outcome: "Sunday uploads reached about 2.3 times Monday's median views. Presented as a 20-slide deck.",
+    facts: [{ label: "Rows", value: "161,000+" }, { label: "Deck", value: "20 slides" }, { label: "Partner", value: "Mohamed Adel" }],
     group: "bootcamp",
     name: "YouTube Trending Analysis",
     kind: "Exploratory data analysis, pair project",
@@ -99,6 +121,10 @@ export const projects: readonly Project[] = [
   },
   {
     id: "medication",
+    question: "Which doses are due today, do two medications share an ingredient, and is stock running low?",
+    build: "A Streamlit app: add medications with their dose times, follow a daily schedule with a tick box per dose, and load and save the data as CSV with pandas.",
+    outcome: "A shared-ingredient check, and a refill warning when stock runs low.",
+    facts: [{ label: "Type", value: "Streamlit app" }, { label: "Storage", value: "CSV" }, { label: "Alert", value: "Refill warning" }],
     group: "bootcamp",
     name: "Digital Medication Tracker",
     kind: "Streamlit app",

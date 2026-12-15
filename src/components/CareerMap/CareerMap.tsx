@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { mappedSkills, otherSkills, outcomes, type Outcome } from "../../content/careerMap";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { CAREER_SELECT, mappedSkills, otherSkills, outcomes, type Outcome } from "../../content/careerMap";
 import {
   durationMonths,
   experienceRoles,
@@ -28,17 +28,28 @@ const roleById = (id: string): Role => {
 };
 const skillDomain = (name: string) => mappedSkills.find((s) => s.name === name)?.domain ?? "";
 
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** Roles by start date (longer first on a tie): the steps of the scroll story. */
+const milestones = [...experienceRoles].sort(
+  (a, b) => monthIndex(a.startAt) - monthIndex(b.startAt) || durationMonths(b) - durationMonths(a),
+);
+const STEPS = milestones.length - 1;
+
 const FIRST = Math.min(...experienceRoles.map((r) => monthIndex(r.startAt)));
 const LAST = Math.max(...experienceRoles.map((r) => monthIndex(parseMonth(r.end))));
 const SPAN = LAST - FIRST + 1;
 
 /** A role's months placed on the whole career line (Jul 2023 to now). */
-function Track({ role }: { role: Role }) {
+function Track({ role, month }: { role: Role; month?: number }) {
   const left = ((monthIndex(role.startAt) - FIRST) / SPAN) * 100;
   const width = (durationMonths(role) / SPAN) * 100;
   return (
     <span className={styles.track} aria-hidden="true">
       <span className={styles.bar} style={{ left: `${left}%`, width: `${Math.max(width, 1.5)}%` }} />
+      {month !== undefined && (
+        <span className={styles.cursor} style={{ left: `${((month - FIRST) / SPAN) * 100}%` }} />
+      )}
     </span>
   );
 }
@@ -155,8 +166,85 @@ function Detail({ sel, onSelect }: { sel: Sel; onSelect: (s: Sel) => void }) {
 
 /** Wide screens: three aligned columns, paths drawn only for what is selected, a detail panel beside. */
 function Map3() {
-  const [selected, setSelected] = useState<Sel>({ kind: "role", id: experienceRoles[0]?.id ?? "ga" });
+  const first = experienceRoles[0] ?? milestones[milestones.length - 1];
+  const [selected, setSelected] = useState<Sel>({ kind: "role", id: first?.id ?? "ga" });
+  const [month, setMonth] = useState(first ? monthIndex(first.startAt) : LAST);
+  const pinnable = useMediaQuery("(min-height: 760px)");
+  const pin = useRef<HTMLDivElement>(null);
+  const sticky = useRef<HTMLDivElement>(null);
+  const lastStep = useRef(-1);
   const [hover, setHover] = useState<Sel | null>(null);
+
+  const selectRole = (id: string) => {
+    const r = roleById(id);
+    setSelected({ kind: "role", id });
+    setMonth(monthIndex(r.startAt));
+  };
+
+  /** Where the pinned scroll starts and how far it travels, in page pixels. */
+  const travel = () => {
+    const a = pin.current;
+    const b = sticky.current;
+    if (!a || !b) return null;
+    const stuckAt = parseFloat(getComputedStyle(b).top) || 0;
+    const top = a.getBoundingClientRect().top + window.scrollY - stuckAt;
+    return { top, extra: a.offsetHeight - b.offsetHeight };
+  };
+
+  // Scrolling through the pinned section steps the roles and slides the year.
+  useEffect(() => {
+    if (!pinnable) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const t = travel();
+      if (!t || t.extra <= 0) return;
+      const p = Math.min(1, Math.max(0, (window.scrollY - t.top) / t.extra));
+      const f = p * STEPS;
+      const i = Math.min(STEPS, Math.floor(f));
+      const next = milestones[Math.min(STEPS, i + 1)];
+      const from = milestones[i];
+      if (!from || !next) return;
+      const m = monthIndex(from.startAt) + (monthIndex(next.startAt) - monthIndex(from.startAt)) * (f - i);
+      setMonth(m);
+      const step = Math.round(f);
+      if (step !== lastStep.current) {
+        lastStep.current = step;
+        const r = milestones[step];
+        if (r) setSelected({ kind: "role", id: r.id });
+      }
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pinnable]);
+
+  // The hero card opens a role: select it and scroll to its step.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent<{ roleId: string }>).detail?.roleId;
+      if (!id) return;
+      selectRole(id);
+      const step = milestones.findIndex((r) => r.id === id);
+      const t = travel();
+      lastStep.current = step;
+      if (pinnable && t && step >= 0) {
+        window.scrollTo({ top: t.top + (step / STEPS) * t.extra + 1, behavior: "smooth" });
+      } else {
+        document.getElementById("career")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    window.addEventListener(CAREER_SELECT, onOpen);
+    return () => window.removeEventListener(CAREER_SELECT, onOpen);
+  }, [pinnable]);
   const focus = hover ?? selected;
   const links = useMemo(() => linksFor(focus), [focus]);
   const box = useRef<HTMLDivElement>(null);
@@ -203,7 +291,7 @@ function Map3() {
     },
     "data-state": state(kind, id),
     "aria-current": selected.kind === kind && selected.id === id ? ("true" as const) : undefined,
-    onClick: () => setSelected({ kind, id }),
+    onClick: () => (kind === "role" ? selectRole(id) : setSelected({ kind, id })),
     onPointerEnter: (e: React.PointerEvent) => {
       if (e.pointerType === "mouse") setHover({ kind, id });
     },
@@ -212,7 +300,12 @@ function Map3() {
     onBlur: () => setHover(null),
   });
 
+  const year = Math.floor(month / 12);
+  const pct = Math.min(1, Math.max(0, (month - FIRST) / (LAST - FIRST)));
+
   return (
+    <div className={styles.pin} ref={pin} data-pinned={pinnable || undefined} style={{ "--steps": STEPS } as CSSProperties}>
+    <div className={styles.sticky} ref={sticky}>
     <div className={styles.stage}>
       <div className={styles.map} ref={box}>
         <svg className={styles.paths} aria-hidden="true">
@@ -233,7 +326,7 @@ function Map3() {
                   <span className={styles.rowName}>{r.org}</span>
                   <span className={styles.rowSub}>{r.title}</span>
                   <span className={`mono ${styles.rowDate}`}>{formatDates(r)}</span>
-                  <Track role={r} />
+                  <Track role={r} month={month} />
                 </button>
               </li>
             ))}
@@ -274,11 +367,27 @@ function Map3() {
       </div>
 
       <aside className={`band-dark ${styles.panel}`} aria-label="Selection details" aria-live="polite">
+        <div className={styles.years}>
+          <span key={year} className={`display ${styles.year}`}>
+            {year}
+          </span>
+          <span className={`mono ${styles.yearMonth}`}>{MONTH_NAMES[Math.floor(month) % 12]}</span>
+          <span className={styles.rail} aria-hidden="true">
+            <span className={styles.railFill} style={{ transform: `scaleX(${pct})` }} />
+          </span>
+          <span className={`mono ${styles.railYears}`} aria-hidden="true">
+            {Array.from({ length: Math.floor(LAST / 12) - Math.floor(FIRST / 12) + 1 }, (_, i) => (
+              <span key={i}>{Math.floor(FIRST / 12) + i}</span>
+            ))}
+          </span>
+        </div>
         <div key={k(selected.kind, selected.id)} className={styles.swap}>
           <Detail sel={selected} onSelect={setSelected} />
         </div>
-        <p className={styles.hint}>Hover to trace a path, click to open the detail.</p>
+        <p className={styles.hint}>Scroll to move through the years. Hover to trace a path, click to open the detail.</p>
       </aside>
+    </div>
+    </div>
     </div>
   );
 }
@@ -286,6 +395,18 @@ function Map3() {
 /** Phones and tablets: one accordion of roles; each opens to its bullets, outcomes and skills. */
 function MapCompact() {
   const [open, setOpen] = useState<string | null>(experienceRoles[0]?.id ?? null);
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent<{ roleId: string }>).detail?.roleId;
+      if (!id) return;
+      setOpen(id);
+      requestAnimationFrame(() =>
+        document.getElementById(`career-${id}`)?.parentElement?.scrollIntoView({ behavior: "smooth" }),
+      );
+    };
+    window.addEventListener(CAREER_SELECT, onOpen);
+    return () => window.removeEventListener(CAREER_SELECT, onOpen);
+  }, []);
   return (
     <ul className={styles.acc}>
       {experienceRoles.map((r) => {

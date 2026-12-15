@@ -137,3 +137,16 @@ export const mappedSkills: readonly MapSkill[] = skillDomains.flatMap((d) =>
 export const otherSkills: readonly string[] = skillDomains.flatMap((d) =>
   d.items.filter((i) => !used.has(i)),
 );
+
+/** The hero card: one named deliverable per role, each opening that role on the map. */
+export const heroTiles: readonly { roleId: string; word: string }[] = [
+  { roleId: "ga", word: "Python" },
+  { roleId: "injaz-events", word: "Pitches" },
+  { roleId: "bfb", word: "Report" },
+  { roleId: "nm", word: "Budgets" },
+  { roleId: "poly", word: "Events" },
+  { roleId: "afs", word: "Onboarding" },
+];
+
+/** Event the hero card sends to open a role on the career map. */
+export const CAREER_SELECT = "career-select";

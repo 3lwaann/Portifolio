@@ -3,16 +3,19 @@ import { useRef, useState } from "react";
 import { profile } from "../../content/profile";
 import styles from "./Contact.module.css";
 
-function Details() {
+/**
+ * The card: name and title, then every row a link. The email row also has a
+ * copy button; if the clipboard is blocked the address is selected instead.
+ */
+function ContactCard() {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
-  const emailRef = useRef<HTMLAnchorElement>(null);
+  const emailRef = useRef<HTMLSpanElement>(null);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(profile.email);
       setStatus("copied");
     } catch {
-      // Clipboard blocked: select the address so it can be copied by hand.
       const el = emailRef.current;
       if (el) {
         const range = document.createRange();
@@ -27,43 +30,45 @@ function Details() {
   }
 
   return (
-    <dl className={styles.details}>
-      <div>
-        <dt className="mono">Email</dt>
-        <dd>
-          <a ref={emailRef} href={`mailto:${profile.email}`}>
-            {profile.email}
+    <div className={`band-dark ${styles.card}`}>
+      <div className={styles.cardTop}>
+        <p className={`display ${styles.cardName}`}>{profile.name}</p>
+        <p className="mono">{profile.title}</p>
+      </div>
+      <ul>
+        <li className={styles.item}>
+          <a className={styles.link} href={`mailto:${profile.email}`}>
+            <span className="mono">Email</span>
+            <span ref={emailRef} className={styles.value}>
+              {profile.email}
+            </span>
           </a>
           <button type="button" className={`mono ${styles.copy}`} onClick={copy}>
             {status === "copied" ? "Copied" : "Copy"}
           </button>
-          <span className={styles.status} role="status">
-            {status === "failed" ? "Couldn't copy. The address is selected, copy it manually." : ""}
-          </span>
-        </dd>
-      </div>
-      <div>
-        <dt className="mono">Phone</dt>
-        <dd>
-          <a href={profile.phoneHref} className="tnum">
-            {profile.phoneDisplay}
+        </li>
+        <li className={styles.item}>
+          <a className={styles.link} href={profile.phoneHref}>
+            <span className="mono">Phone</span>
+            <span className={`tnum ${styles.value}`}>{profile.phoneDisplay}</span>
           </a>
-        </dd>
-      </div>
-      <div>
-        <dt className="mono">LinkedIn</dt>
-        <dd>
-          <a href={profile.linkedinHref} target="_blank" rel="noopener noreferrer">
-            {profile.linkedinDisplay}
+        </li>
+        <li className={styles.item}>
+          <a className={styles.link} href={profile.linkedinHref} target="_blank" rel="noopener noreferrer">
+            <span className="mono">LinkedIn</span>
+            <span className={styles.value}>{profile.linkedinDisplay}</span>
             <span className="visually-hidden"> (opens in a new tab)</span>
           </a>
-        </dd>
-      </div>
-    </dl>
+        </li>
+      </ul>
+      <p className={styles.status} role="status">
+        {status === "failed" ? "Couldn't copy. The address is selected, copy it manually." : ""}
+      </p>
+    </div>
   );
 }
 
-/** Contact: the one dark band. The request on the left, three ruled contact rows on the right. */
+/** Contact: the closing tangelo band. The request on the left, the contact card on the right. */
 export function Contact() {
   return (
     <section id="contact" className={`band-tangelo section ${styles.band}`} aria-labelledby="contact-title">
@@ -78,7 +83,7 @@ export function Contact() {
               Email me for my CV
             </a>
           </div>
-          <Details />
+          <ContactCard />
         </div>
       </div>
     </section>

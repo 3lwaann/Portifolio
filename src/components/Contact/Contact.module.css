@@ -5,13 +5,17 @@
 
 .grid {
   display: grid;
-  row-gap: var(--s-8);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  row-gap: var(--s-6);
+  align-items: end;
 }
 
 .ask {
+  grid-column: 1 / span 7;
   display: grid;
   justify-items: start;
-  gap: var(--s-7);
+  gap: var(--s-6);
 }
 
 .statement {
@@ -20,41 +24,81 @@
   line-height: 0.86;
 }
 
-.details {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
-  border-top: 2px solid var(--ink);
-}
-
-.details > div {
-  display: grid;
-  gap: var(--s-2);
-  padding-block: var(--s-4);
-}
-
-.details dt {
+/* The card: one slate block; every row inside is a link. */
+.card {
+  grid-column: 8 / -1;
+  background: var(--bg);
   color: var(--ink);
 }
 
-.details dd {
+.cardTop {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-5);
+  border-bottom: 1px solid var(--rule);
+}
+
+.cardName {
+  font-size: var(--t-2xl);
+  line-height: 0.9;
+}
+
+.item {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s-2) var(--s-4);
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.item:last-of-type {
+  border-bottom: 0;
+}
+
+.link {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--s-4) var(--s-5);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tangelo);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--dur) var(--ease);
+}
+
+.value {
   font-size: var(--t-md);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.details a {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
+@media (hover: hover) {
+  .link:hover::before {
+    transform: scaleY(1);
+  }
+
+  .link:hover {
+    color: #1e2a38;
+  }
 }
 
 .copy {
+  align-self: center;
+  margin-right: var(--s-4);
   padding: 4px 8px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--line-ui);
 }
 
 @media (hover: hover) {
@@ -65,20 +109,18 @@
 }
 
 .status {
-  flex-basis: 100%;
+  padding: 0 var(--s-5) var(--s-3);
   font-size: var(--t-xs);
+  color: var(--muted);
 }
 
 .status:empty {
   display: none;
 }
 
-@media (max-width: 900px) {
-  .details {
-    grid-template-columns: 1fr;
-  }
-
-  .details > div {
-    border-bottom: 1px solid var(--rule);
+@media (max-width: 1000px) {
+  .ask,
+  .card {
+    grid-column: 1 / -1;
   }
 }
