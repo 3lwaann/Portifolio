@@ -333,3 +333,8 @@ html {
     }
   }
 }
+
+/* Stops iOS from resizing text in landscape. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
