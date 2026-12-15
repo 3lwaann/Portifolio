@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import type { MouseEvent } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import { CAREER_SELECT, heroTiles } from "../content/careerMap";
 import { formatDates, roles } from "../content/experience";
 import { profile } from "../content/profile";
@@ -85,11 +85,11 @@ export function Hero() {
               <span>Open a role</span>
             </p>
             <ul>
-              {heroTiles.map((t) => {
+              {heroTiles.map((t, k) => {
                 const role = roles.find((r) => r.id === t.roleId);
                 if (!role) return null;
                 return (
-                  <li key={t.roleId}>
+                  <li key={t.roleId} style={{ "--k": k } as CSSProperties}>
                     <a
                       href="#career"
                       className={styles.tile}

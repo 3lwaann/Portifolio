@@ -133,6 +133,7 @@
   .list {
     grid-column: 1 / -1;
     display: flex;
+    flex-direction: row;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     border-top: 0;
@@ -142,6 +143,7 @@
 
   .tab {
     flex: none;
+    align-content: start;
     width: auto;
     scroll-snap-align: start;
     border-bottom: 0;
@@ -191,38 +193,34 @@
   user-select: none;
 }
 
+/* The screens orbit one ellipse. --turn counts whole steps and is registered
+   as a number so it tweens; each slide reads it and works out its place on
+   the ring, so the three screens travel round with real depth. Only
+   transform and opacity are written. */
+@property --turn {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: --turn 1000ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+
 .slide {
+  --a: calc((var(--i) - var(--turn)) * 360deg / var(--n));
   position: absolute;
   top: 6%;
   left: 50%;
   height: 88%;
   aspect-ratio: 16 / 10;
-  z-index: 1;
-  opacity: 0;
-  transform: translateX(-50%) translateZ(-500px);
-  transition:
-    transform 900ms var(--ease),
-    opacity 600ms var(--ease);
-}
-
-.slide[data-pos="0"] {
-  z-index: 3;
-  opacity: 1;
-  transform: translateX(-50%);
-}
-
-.slide[data-pos="1"],
-.slide[data-pos="-1"] {
-  z-index: 2;
-  opacity: 1;
-}
-
-.slide[data-pos="1"] {
-  transform: translateX(-50%) translateX(86%) translateZ(-260px) rotateY(-42deg);
-}
-
-.slide[data-pos="-1"] {
-  transform: translateX(-50%) translateX(-86%) translateZ(-260px) rotateY(42deg);
+  transform: translateX(-50%)
+    translate3d(calc(sin(var(--a)) * 118%), 0, calc((cos(var(--a)) - 1) * 300px))
+    rotateY(calc(sin(var(--a)) * -34deg));
+  opacity: calc(0.45 + 0.55 * (cos(var(--a)) + 1) / 2);
 }
 
 .screen {
@@ -401,16 +399,10 @@
     flex-wrap: wrap;
   }
 
-  .slide[data-pos="1"] {
-    transform: translateX(-50%) translateX(80%) translateZ(-240px) rotateY(-45deg);
-  }
-
-  .slide[data-pos="-1"] {
-    transform: translateX(-50%) translateX(-80%) translateZ(-240px) rotateY(45deg);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ring,
   .slide,
   .caption,
   .slide[data-pos="0"] .caption,

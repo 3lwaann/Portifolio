@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "../../hooks/useReducedMotion";
 import styles from "./Projects.module.css";
 
@@ -26,7 +26,10 @@ const SWIPE_PX = 40;
  */
 export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
   const n = shots.length;
-  const [index, setIndex] = useState(0);
+  // `turn` counts whole steps and never wraps, so the ring only ever keeps
+  // turning the same way round; `index` is the screen now at the front.
+  const [turn, setTurn] = useState(0);
+  const index = ((turn % n) + n) % n;
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
   const [inView, setInView] = useState(false);
@@ -51,11 +54,18 @@ export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
 
   useEffect(() => {
     if (!turning) return;
-    const t = window.setInterval(() => setIndex((i) => (i + 1) % n), TURN_MS);
+    const t = window.setInterval(() => setTurn((t) => t + 1), TURN_MS);
     return () => window.clearInterval(t);
   }, [turning, n]);
 
-  const go = (i: number) => setIndex(((i % n) + n) % n);
+  /** Turn the shortest way round until screen i is at the front. */
+  const go = (i: number) => {
+    const target = ((i % n) + n) % n;
+    let d = target - index;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    setTurn((t) => t + d);
+  };
 
   /** -1 left, 0 front, 1 right; with two screens the other one waits on the right. */
   const position = (i: number) => {
@@ -106,6 +116,7 @@ export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
           swipe.current = null;
         }}
       >
+        <div className={styles.ring} style={{ "--turn": turn, "--n": n } as CSSProperties}>
         {shots.map((s, i) => {
           const d = position(i);
           const front = d === 0;
@@ -113,6 +124,7 @@ export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
             <div
               key={s.src}
               className={styles.slide}
+              style={{ "--i": i } as CSSProperties}
               data-pos={d}
               role="group"
               aria-roledescription="slide"
@@ -158,6 +170,7 @@ export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
             </div>
           );
         })}
+        </div>
       </div>
 
       <div className={styles.controls}>
