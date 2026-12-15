@@ -10,8 +10,9 @@ export const profile = {
   experience: "nearly 3 years",
   bio: "Banking and Finance graduate, now a data science fellow at General Assembly, with nearly 3 years across research, reporting and finance roles in Bahrain and Saudi Arabia.",
   /** The hero's summary: the bio plus where the roles were. */
+  heroLead: "I turn data and research into reports, proposals and budgets.",
   heroBio:
-    "I'm a Banking and Finance graduate and a data science fellow at General Assembly. For nearly 3 years I've done research, reporting and finance work in Bahrain and Saudi Arabia, at Bahrain FinTech Bay, Nadher Media and INJAZ Bahrain.",
+    "Banking and Finance graduate, data science fellow at General Assembly. Nearly 3 years of research, reporting and finance work in Bahrain and Saudi Arabia, at Bahrain FinTech Bay, Nadher Media and INJAZ.",
   target:
     "Looking for research, data or business analyst roles in Bahrain and the GCC.",
   lookingFor: "Roles in finance, banking, research and data analysis across Bahrain and the GCC",

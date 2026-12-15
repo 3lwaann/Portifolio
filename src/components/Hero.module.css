@@ -23,7 +23,7 @@
 
 .copy {
   display: grid;
-  gap: var(--s-4);
+  gap: var(--s-3);
 }
 
 /* Two condensed lines sized to the left column; the title sits in the
@@ -41,7 +41,7 @@
 
 .l1,
 .l2 {
-  font-size: min(14.4vw, 17rem);
+  font-size: min(13.2vw, 17rem);
   white-space: nowrap;
 }
 
@@ -65,6 +65,10 @@
 }
 
 .word {
+  display: inline-block;
+}
+
+.ch {
   display: inline-block;
   transform: translateY(108%);
   animation: rise 800ms var(--ease) forwards;
@@ -114,12 +118,20 @@
 @media (prefers-reduced-motion: reduce) {
   .copy,
   .card li,
-  .word,
+  .ch,
   .card {
     animation: none;
     opacity: 1;
     transform: none;
   }
+}
+
+.lead {
+  max-width: 30ch;
+  font-size: var(--t-xl);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
 .bio {

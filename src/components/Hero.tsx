@@ -18,11 +18,20 @@ const ledger = [
 
 const [first, second, third] = profile.name.split(" ") as [string, string, string];
 
+/** A word whose letters rise out of a mask one after another, once, on load. */
 function Word({ children, delay }: { children: string; delay: number }) {
   return (
     <span className={styles.mask} aria-hidden="true">
-      <span className={styles.word} style={{ animationDelay: `${delay}ms` }}>
-        {children}
+      <span className={styles.word}>
+        {[...children].map((ch, i) => (
+          <span
+            key={i}
+            className={styles.ch}
+            style={{ animationDelay: `${delay + i * 32}ms` }}
+          >
+            {ch}
+          </span>
+        ))}
       </span>
     </span>
   );
@@ -59,6 +68,7 @@ export function Hero() {
             </div>
 
             <div className={styles.copy}>
+            <p className={styles.lead}>{profile.heroLead}</p>
             <p className={styles.bio}>{profile.heroBio}</p>
             <div className={styles.actions}>
               <a className="btn btn-primary" href={profile.cvRequestHref}>

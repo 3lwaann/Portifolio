@@ -311,3 +311,21 @@
   }
 }
 
+
+/* Bars draw out from their start month as the ledger scrolls in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      transform-origin: left;
+      animation: bar-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+
+    @keyframes bar-draw {
+      from {
+        transform: scaleX(0);
+      }
+    }
+  }
+}

@@ -52,6 +52,16 @@
   line-height: 0.95;
 }
 
+.tabName {
+  transition: transform var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .tab[aria-selected="false"]:hover .tabName {
+    transform: translateX(10px);
+  }
+}
+
 .tabKind {
   font-size: var(--t-sm);
   color: var(--muted);
@@ -219,7 +229,7 @@
   aspect-ratio: 16 / 10;
   transform: translateX(-50%)
     translate3d(calc(sin(var(--a)) * 118%), 0, calc((cos(var(--a)) - 1) * 300px))
-    rotateY(calc(sin(var(--a)) * -34deg));
+    rotateY(calc(sin(var(--a)) * 34deg));
   opacity: calc(0.45 + 0.55 * (cos(var(--a)) + 1) / 2);
 }
 
