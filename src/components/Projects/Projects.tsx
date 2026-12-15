@@ -23,7 +23,6 @@ function Row({ p, open, onToggle }: { p: Project; open: boolean; onToggle: () =>
           <span className={styles.who}>
             <span className={styles.name}>{p.name}</span>
             <span className={styles.kind}>{p.kind}</span>
-            <span className={styles.teaser}>{p.outcome}</span>
           </span>
           <span className={`mono ${styles.tags}`}>{p.tags.join(" / ")}</span>
           <ChevronDown className={`icon ${styles.chev}`} aria-hidden="true" />
@@ -45,14 +44,6 @@ function Row({ p, open, onToggle }: { p: Project; open: boolean; onToggle: () =>
               <dt className="mono">Outcome</dt>
               <dd>{p.outcome}</dd>
             </div>
-          </dl>
-          <dl className={styles.facts}>
-            {p.facts.map((f) => (
-              <div key={f.label}>
-                <dt className="mono">{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
           </dl>
           <div className={styles.links}>
             {p.links.map((l) => (

@@ -1,22 +1,29 @@
 .hero {
-  padding-top: var(--s-6);
-  padding-bottom: var(--s-7);
+  padding-top: var(--s-5);
+  padding-bottom: var(--s-6);
   background: var(--bg);
   color: var(--ink);
 }
 
 .top {
+  align-items: stretch;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--grid-gap);
-  row-gap: var(--s-6);
+  row-gap: var(--s-5);
 }
 
 .left {
   grid-column: 1 / span 8;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: var(--s-5);
+}
+
+.copy {
+  display: grid;
+  gap: var(--s-4);
 }
 
 /* Two condensed lines sized to the left column; the title sits in the
@@ -96,8 +103,8 @@
 /* The card: six deliverables, each a link that opens its role on the map. */
 .card {
   grid-column: 9 / -1;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--ink);
   transform-origin: left;
@@ -115,6 +122,22 @@
   }
 }
 
+.card ul {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card li {
+  flex: 1;
+  display: flex;
+}
+
+.card li > a {
+  flex: 1;
+  align-content: center;
+}
+
 .cardHead {
   display: flex;
   justify-content: space-between;
@@ -128,8 +151,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "word date"
-    "org  org";
+    "word word"
+    "org  date";
   align-items: baseline;
   padding: var(--s-3) var(--s-5);
   border-bottom: 1px solid var(--rule);
@@ -182,7 +205,7 @@ li:last-child > .tile {
 .ledger {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: var(--s-6);
+  margin-top: var(--s-5);
   border-top: 1px solid var(--rule);
 }
 
@@ -239,6 +262,10 @@ li:last-child > .tile {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .card li {
+    display: block;
+  }
+
   .card li:nth-child(odd) > .tile {
     border-right: 1px solid var(--rule);
   }
@@ -277,18 +304,20 @@ li:last-child > .tile {
     padding-top: var(--s-3);
   }
 
-  .card ul {
-    grid-template-columns: 1fr;
+  .word2 {
+    font-size: var(--t-lg);
   }
 
-  .card li > .tile,
-  .card li:nth-child(odd) > .tile {
-    border-right: 0;
-    border-bottom: 1px solid var(--rule);
+  .tile {
+    grid-template-areas:
+      "word"
+      "org"
+      "date";
+    padding: var(--s-3);
   }
 
-  .card li:last-child > .tile {
-    border-bottom: 0;
+  .cardHead {
+    padding: var(--s-3);
   }
 
   .ledger {

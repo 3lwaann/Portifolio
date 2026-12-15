@@ -58,6 +58,7 @@ export function Hero() {
               <p className={styles.title}>{profile.title}</p>
             </div>
 
+            <div className={styles.copy}>
             <p className={styles.bio}>{profile.heroBio}</p>
             <div className={styles.actions}>
               <a className="btn btn-primary" href={profile.cvRequestHref}>
@@ -74,6 +75,7 @@ export function Hero() {
                 LinkedIn
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
+            </div>
             </div>
           </div>
 

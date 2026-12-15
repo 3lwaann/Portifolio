@@ -151,8 +151,8 @@ html {
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--s-5);
-  margin-bottom: var(--s-7);
-  padding-bottom: var(--s-4);
+  margin-bottom: var(--s-5);
+  padding-bottom: var(--s-3);
   border-bottom: 1px solid var(--ink);
 }
 

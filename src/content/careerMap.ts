@@ -140,10 +140,10 @@ export const otherSkills: readonly string[] = skillDomains.flatMap((d) =>
 
 /** The hero card: one named deliverable per role, each opening that role on the map. */
 export const heroTiles: readonly { roleId: string; word: string }[] = [
-  { roleId: "ga", word: "Python" },
-  { roleId: "injaz-events", word: "Pitches" },
+  { roleId: "ga", word: "Data Science" },
+  { roleId: "injaz-events", word: "Programs" },
   { roleId: "bfb", word: "Report" },
-  { roleId: "nm", word: "Budgets" },
+  { roleId: "nm", word: "Business Dev Analysis" },
   { roleId: "poly", word: "Events" },
   { roleId: "afs", word: "Onboarding" },
 ];
