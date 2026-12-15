@@ -4,7 +4,7 @@
   z-index: 100;
   height: var(--header-h);
   background: var(--bg);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
 /* Scroll progress: a 2px tangelo line that scales with the page. */
@@ -93,17 +93,15 @@
   align-items: center;
   min-height: 36px;
   padding: 0 var(--s-4);
-  border: 1px solid var(--ink);
   background: var(--tangelo);
   color: #1e2a38;
-  font-weight: 600;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 @media (hover: hover) {
   .desktopNav .cv:hover {
-    background: var(--ink);
-    color: var(--aluminium);
+    background: #ff8240;
   }
 }
 
@@ -123,7 +121,6 @@
     gap: var(--s-2);
     min-height: 36px;
     padding: 0 var(--s-3);
-    border: 1px solid var(--ink);
     background: var(--tangelo);
     color: #1e2a38;
     font-size: var(--t-sm);

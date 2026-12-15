@@ -1,16 +1,6 @@
 /* Career map: roles, outcomes and skills in three ruled columns. Only the
    selection's paths are drawn. Motion is opacity and transform only. */
 
-.title {
-  grid-column: 1 / -1;
-  position: static;
-}
-
-.body {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
 .stage {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -38,8 +28,8 @@
 
 .paths path {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 1;
+  stroke: var(--ink);
+  stroke-width: 1.5;
   animation: fade-in 220ms var(--ease) both;
 }
 
@@ -54,7 +44,7 @@
 
 .col {
   min-width: 0;
-  border-top: 1px solid var(--ink);
+  border-top: 2px solid var(--ink);
 }
 
 .colHead {
@@ -92,11 +82,11 @@
 }
 
 .row[data-state="selected"] {
-  color: var(--aluminium);
+  color: #1e2a38;
 }
 
 .row[data-state="selected"]::before {
-  background: var(--ink);
+  background: var(--tangelo);
   opacity: 1;
 }
 
@@ -105,7 +95,7 @@
 }
 
 .rowName {
-  font-size: var(--t-sm);
+  font-size: var(--t-base);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -135,20 +125,47 @@
   font-weight: 500;
 }
 
-/* Detail panel */
+/* Career line: where each role sits between the first and the latest month. */
+.track {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin-top: var(--s-2);
+  background: var(--rule-soft);
+}
+
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--ink);
+}
+
+/* Detail panel: a slate block, the one dark object on the light band. */
 .panel {
   grid-column: 9 / -1;
   position: sticky;
   top: calc(var(--header-h) + var(--s-5));
   max-height: calc(100vh - var(--header-h) - var(--s-6));
   overflow: auto;
-  padding: var(--s-5);
-  background: var(--raised);
-  border: 1px solid var(--rule);
+  padding: var(--s-6);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .swap {
-  animation: fade-in 180ms var(--ease) both;
+  animation: swap-in 260ms var(--ease) both;
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .detail {
@@ -168,8 +185,12 @@
 }
 
 .detailTitle {
-  font-size: var(--t-lg);
-  line-height: 1.08;
+  font-size: var(--t-xl);
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
 }
 
 .detailMeta {
@@ -247,7 +268,9 @@
 
 @media (hover: hover) {
   .chips li > button:hover {
-    border-color: var(--ink);
+    background: var(--tangelo);
+    border-color: var(--tangelo);
+    color: #1e2a38;
   }
 }
 

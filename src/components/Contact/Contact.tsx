@@ -66,11 +66,11 @@ function Details() {
 /** Contact: the one dark band. The request on the left, three ruled contact rows on the right. */
 export function Contact() {
   return (
-    <section id="contact" className={`band-dark section ${styles.band}`} aria-labelledby="contact-title">
+    <section id="contact" className={`band-tangelo section ${styles.band}`} aria-labelledby="contact-title">
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.ask}>
-            <h2 id="contact-title" className={styles.statement}>
+            <h2 id="contact-title" className={`display ${styles.statement}`}>
               Hiring for research or data analysis? Email me and I'll send my CV.
             </h2>
             <a className="btn btn-primary" href={profile.cvRequestHref}>

@@ -7,7 +7,7 @@ import styles from "./TabBar.module.css";
  */
 export function TabBar({ current }: { current: string | null }) {
   return (
-    <nav className={styles.bar} aria-label="Sections">
+    <nav className={`band-dark ${styles.bar}`} aria-label="Sections">
       <ul>
         {sections.map(({ id, label, Icon }) => (
           <li key={id}>

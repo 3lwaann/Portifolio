@@ -51,7 +51,7 @@ export function Header() {
 
   return (
     <>
-      <header className={styles.header} data-scrolled={scrolled || undefined}>
+      <header className={`band-dark ${styles.header}`} data-scrolled={scrolled || undefined}>
         <span className={styles.progress} aria-hidden="true" />
         <div className={`container ${styles.bar}`}>
           <a href="#top" className={styles.name}>

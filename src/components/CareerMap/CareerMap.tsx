@@ -6,6 +6,8 @@ import {
   experienceRoles,
   formatDates,
   formatDuration,
+  monthIndex,
+  parseMonth,
   type Role,
 } from "../../content/experience";
 import { useMediaQuery } from "../../hooks/useReducedMotion";
@@ -25,6 +27,21 @@ const roleById = (id: string): Role => {
   return r;
 };
 const skillDomain = (name: string) => mappedSkills.find((s) => s.name === name)?.domain ?? "";
+
+const FIRST = Math.min(...experienceRoles.map((r) => monthIndex(r.startAt)));
+const LAST = Math.max(...experienceRoles.map((r) => monthIndex(parseMonth(r.end))));
+const SPAN = LAST - FIRST + 1;
+
+/** A role's months placed on the whole career line (Jul 2023 to now). */
+function Track({ role }: { role: Role }) {
+  const left = ((monthIndex(role.startAt) - FIRST) / SPAN) * 100;
+  const width = (durationMonths(role) / SPAN) * 100;
+  return (
+    <span className={styles.track} aria-hidden="true">
+      <span className={styles.bar} style={{ left: `${left}%`, width: `${Math.max(width, 1.5)}%` }} />
+    </span>
+  );
+}
 
 interface Links {
   roles: Set<string>;
@@ -216,6 +233,7 @@ function Map3() {
                   <span className={styles.rowName}>{r.org}</span>
                   <span className={styles.rowSub}>{r.title}</span>
                   <span className={`mono ${styles.rowDate}`}>{formatDates(r)}</span>
+                  <Track role={r} />
                 </button>
               </li>
             ))}
@@ -255,7 +273,7 @@ function Map3() {
         </div>
       </div>
 
-      <aside className={styles.panel} aria-label="Selection details" aria-live="polite">
+      <aside className={`band-dark ${styles.panel}`} aria-label="Selection details" aria-live="polite">
         <div key={k(selected.kind, selected.id)} className={styles.swap}>
           <Detail sel={selected} onSelect={setSelected} />
         </div>
@@ -287,6 +305,7 @@ function MapCompact() {
                   <span className={styles.rowName}>{r.org}</span>
                   <span className={styles.rowSub}>{r.title}</span>
                   <span className={`mono ${styles.rowDate}`}>{formatDates(r)}</span>
+                  <Track role={r} />
                 </span>
                 <ChevronDown className={`icon ${styles.chev}`} aria-hidden="true" />
               </button>
@@ -326,12 +345,15 @@ export function CareerMap() {
   return (
     <section id="career" className="section" aria-labelledby="career-title">
       <div className="container">
-        <div className="section-grid">
-          <h2 id="career-title" className={`section-title ${styles.title}`}>
+        <div className="sec-head">
+          <h2 id="career-title" className="display sec-title">
             Career
           </h2>
-          <div className={styles.body}>{compact ? <MapCompact /> : <Map3 />}</div>
+          <p className="mono sec-meta">
+            {experienceRoles.length} roles / {outcomes.length} outcomes / {mappedSkills.length} skills
+          </p>
         </div>
+        {compact ? <MapCompact /> : <Map3 />}
         <p className={styles.more}>
           <span className="mono">Also on the CV</span> {otherSkills.join(", ")}.
         </p>

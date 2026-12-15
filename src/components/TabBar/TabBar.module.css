@@ -12,7 +12,7 @@
     display: block;
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--bg);
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
   }
 
   .bar ul {

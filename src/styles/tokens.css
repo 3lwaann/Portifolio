@@ -34,7 +34,10 @@
   --t-lg: 1.5rem; /* 24 */
   --t-xl: clamp(1.75rem, 1.3rem + 1.4vw, 2rem); /* 28-32 */
   --t-2xl: clamp(2.25rem, 1.6rem + 2.2vw, 2.75rem); /* 36-44 */
-  --t-display: clamp(3rem, 0.8rem + 7.4vw, 6rem); /* the name: one line from 900px */
+  --t-display: clamp(3rem, 0.8rem + 7.4vw, 6rem);
+  /* Poster scale: section titles and the closing statement (condensed caps). */
+  --t-poster: clamp(3.5rem, 1.2rem + 11vw, 11rem);
+  --t-statement: clamp(2.5rem, 0.8rem + 7.2vw, 8.5rem);
 
   /* Spacing: 4 8 12 16 24 32 48 64 96 128 */
   --s-1: 0.25rem;
@@ -73,4 +76,22 @@
   --line-ui: rgba(241, 243, 247, 0.5);
   --accent: #ff8a47;
   --accent-hover: #ffa36e;
+}
+
+/* Tangelo band: the credentials slab and the closing statement. Ink on
+   tangelo is 6.0:1; there is no muted tone here, only ink. */
+.band-tangelo {
+  --bg: #ff6b1a;
+  --raised: #ff8240;
+  --ink: #1e2a38;
+  --muted: #1e2a38;
+  --rule: rgba(30, 42, 56, 0.55);
+  --rule-soft: rgba(30, 42, 56, 0.3);
+  --line-ui: #1e2a38;
+  --accent: #1e2a38;
+  --wipe: #1e2a38;
+}
+
+.band-dark {
+  --wipe: #f1f3f7;
 }

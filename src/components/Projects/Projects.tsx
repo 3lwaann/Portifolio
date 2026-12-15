@@ -75,32 +75,31 @@ function Row({ p, open, onToggle }: { p: Project; open: boolean; onToggle: () =>
 export function Projects() {
   const [open, setOpen] = useState<string | null>(projects[0]?.id ?? null);
   return (
-    <section id="projects" className="section" aria-labelledby="projects-title">
+    <section id="projects" className="band-dark section" aria-labelledby="projects-title">
       <div className="container">
-        <div className="section-grid">
-          <h2 id="projects-title" className="section-title">
+        <div className="sec-head">
+          <h2 id="projects-title" className="display sec-title">
             Projects
           </h2>
-          <div className="section-body">
-            {GROUPS.map((g) => (
-              <div key={g.id} className={styles.group}>
-                <h3 className={styles.groupTitle}>{g.label}</h3>
-                <ul>
-                  {projects
-                    .filter((p) => p.group === g.id)
-                    .map((p) => (
-                      <Row
-                        key={p.id}
-                        p={p}
-                        open={open === p.id}
-                        onToggle={() => setOpen(open === p.id ? null : p.id)}
-                      />
-                    ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <p className="mono sec-meta">{projects.length} projects / real data, live apps</p>
         </div>
+        {GROUPS.map((g) => (
+          <div key={g.id} className={styles.group}>
+            <h3 className={`mono ${styles.groupTitle}`}>{g.label}</h3>
+            <ul>
+              {projects
+                .filter((p) => p.group === g.id)
+                .map((p) => (
+                  <Row
+                    key={p.id}
+                    p={p}
+                    open={open === p.id}
+                    onToggle={() => setOpen(open === p.id ? null : p.id)}
+                  />
+                ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );
