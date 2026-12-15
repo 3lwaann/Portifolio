@@ -2,13 +2,14 @@ import { sections } from "../../content/nav";
 import styles from "./TabBar.module.css";
 
 /**
- * The phone's section bar: four flat tabs under a rule. The current tab
- * carries a 2px line that fades in; nothing floats, blurs or wobbles.
+ * The phone's section bar: a floating frosted-glass capsule. A lighter
+ * capsule slides under the current tab (transform only).
  */
 export function TabBar({ current }: { current: string | null }) {
+  const at = sections.findIndex((s) => s.id === current);
   return (
-    <nav className={`band-dark ${styles.bar}`} aria-label="Sections">
-      <ul>
+    <nav className={`band-dark ${styles.bar}`} aria-label="Sections" style={{ "--at": Math.max(at, 0) } as React.CSSProperties}>
+      <ul data-on={at >= 0 || undefined}>
         {sections.map(({ id, label, Icon }) => (
           <li key={id}>
             <a href={`#${id}`} aria-current={current === id ? "true" : undefined}>

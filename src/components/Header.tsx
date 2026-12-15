@@ -51,9 +51,12 @@ export function Header() {
 
   return (
     <>
-      <header className={`band-dark ${styles.header}`} data-scrolled={scrolled || undefined}>
-        <span className={styles.progress} aria-hidden="true" />
-        <div className={`container ${styles.bar}`}>
+      <header className={styles.header} data-scrolled={scrolled || undefined}>
+        <div className="container" style={{ height: "100%" }}>
+         <div className={styles.wrap}>
+         <div className={`band-dark ${styles.pill}`}>
+          <span className={styles.progress} aria-hidden="true" />
+          <div className={styles.bar}>
           <a href="#top" className={styles.name}>
             {profile.name}
           </a>
@@ -75,6 +78,9 @@ export function Header() {
             <Mail className="icon" aria-hidden="true" />
             Ask for my CV
           </a>
+          </div>
+         </div>
+         </div>
         </div>
       </header>
 

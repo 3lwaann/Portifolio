@@ -1,5 +1,5 @@
 .hero {
-  padding-top: var(--s-5);
+  padding-top: calc(var(--header-h) + var(--s-5));
   padding-bottom: var(--s-6);
   background: var(--bg);
   color: var(--ink);
@@ -340,14 +340,60 @@ li:last-child > .tile {
 }
 
 @media (max-width: 760px) {
+  .hero {
+    padding-top: calc(var(--header-h) + var(--s-3));
+    padding-bottom: var(--s-5);
+  }
+
+  .top {
+    row-gap: var(--s-4);
+  }
+
+  .left {
+    gap: var(--s-4);
+  }
+
   .nameBlock {
     grid-template-columns: 1fr;
+  }
+
+  .l1,
+  .l2 {
+    font-size: 18vw;
   }
 
   .title {
     grid-column: 1;
     grid-row: 3;
-    padding-top: var(--s-3);
+    padding-top: var(--s-2);
+    font-size: var(--t-md);
+  }
+
+  /* The sentence under the name does the introducing; the longer bio is for larger screens. */
+  .bio {
+    display: none;
+  }
+
+  .lead {
+    font-size: var(--t-lg);
+    max-width: none;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    gap: var(--s-2);
+  }
+
+  .actions :global(.btn) {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: var(--s-2);
+    font-size: var(--t-sm);
+    white-space: nowrap;
+  }
+
+  .card li {
+    display: flex;
   }
 
   .word2 {
@@ -359,25 +405,26 @@ li:last-child > .tile {
       "word"
       "org"
       "date";
-    padding: var(--s-3);
+    padding: var(--s-2) var(--s-3);
   }
 
   .cardHead {
-    padding: var(--s-3);
+    padding: var(--s-2) var(--s-3);
   }
 
   .ledger {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--s-4);
   }
 
   .ledger > div,
   .ledger > div + div {
-    padding: var(--s-4) 0 0;
+    padding: var(--s-3) 0 0;
     border-left: 0;
   }
 
-  .ledger > div:nth-child(n + 2) {
-    margin-top: var(--s-4);
+  .ledger > div:nth-child(n + 3) {
+    margin-top: var(--s-2);
     border-top: 1px solid var(--rule-soft);
   }
 }

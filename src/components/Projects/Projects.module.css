@@ -139,25 +139,34 @@
 }
 
 /* Phones: the list becomes a swipeable row of tabs above the detail. */
+.tabShort {
+  display: none;
+}
+
 @media (max-width: 900px) {
+  /* Phones: all five projects show at once as wrapped chips. */
   .list {
     grid-column: 1 / -1;
     display: flex;
     flex-direction: row;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
+    flex-wrap: wrap;
+    gap: var(--s-2);
     border-top: 0;
-    border-bottom: 1px solid var(--ink);
     margin-bottom: var(--s-4);
   }
 
   .tab {
     flex: none;
-    align-content: start;
+    align-content: center;
     width: auto;
-    scroll-snap-align: start;
-    border-bottom: 0;
     padding: var(--s-2) var(--s-4);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .tab[aria-selected="true"] {
+    border-color: var(--tangelo);
   }
 
   .tab::before {
@@ -169,12 +178,15 @@
     transform: scaleY(1);
   }
 
-  .tabKind {
+  .tabKind,
+  .tabName {
     display: none;
   }
 
-  .tabName {
-    font-size: var(--t-xl);
+  .tabShort {
+    display: block;
+    font-size: var(--t-lg);
+    line-height: 1.1;
   }
 
   .panels {

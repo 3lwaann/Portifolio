@@ -1,254 +1,235 @@
-/* Ledger: a header axis, then one ruled row per role. */
-.axis,
-.row {
-  display: grid;
-  grid-template-columns: 17rem minmax(0, 1fr) 11rem 1rem;
-  column-gap: var(--s-4);
-  align-items: center;
-}
-
-.axis {
-  padding: 0 var(--s-3);
-  color: var(--ink);
-}
-
-/* The ruler sits over the track column: year labels, year and quarter ticks. */
-.ruler {
-  grid-column: 2;
-  position: relative;
-  height: 2rem;
+/* Desktop: a row of panels with one fixed height, so a click never resizes the page. */
+.strip {
+  display: flex;
+  height: 40rem;
+  border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
 
-.ruler i {
-  position: absolute;
-  bottom: 0;
-  width: 1px;
-  background: var(--ink);
+.panel {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 5.75rem;
+  min-width: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--rule);
+  transition:
+    flex-basis 520ms var(--ease),
+    flex-grow 520ms var(--ease),
+    opacity var(--dur) var(--ease);
 }
 
-.qTick {
-  height: 6px;
+.panel:first-child {
+  border-left: 0;
 }
 
-.yearTick {
-  height: 16px;
+.panel[data-open] {
+  flex: 1 1 0;
 }
 
-.yearLabel {
-  position: absolute;
-  top: 0;
-  padding-left: 6px;
-  font-size: var(--t-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.panel[data-dim] {
+  opacity: 0.32;
 }
 
-.nowLabel {
-  position: absolute;
-  top: 0;
-  padding: 1px 5px;
-  background: var(--tangelo);
-  color: #1e2a38;
-  font-size: 0.6875rem;
-  font-style: normal;
-  font-weight: 700;
-  text-transform: uppercase;
-  transform: translateX(-100%);
+.h {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
-/* One overlay behind all the rows, aligned to the track column: year lines and "now". */
-.chart {
-  position: relative;
+.panel[data-open] .h {
+  flex: none;
 }
 
-.overlay {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--s-3) + 17rem + var(--s-4));
-  right: calc(var(--s-3) + 1rem + 11rem + 2 * var(--s-4));
-  pointer-events: none;
-}
-
-.yearLine {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--rule);
-}
-
-.now {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  margin-left: -2px;
-  background: var(--tangelo);
-}
-
-.ledger {
-  border-top: 1px solid var(--ink);
-}
-
-.item {
-  border-bottom: 1px solid var(--rule);
-  transition: opacity var(--dur) var(--ease);
-}
-
-.item[data-dim] {
-  opacity: 0.35;
-}
-
-.row {
+/* Collapsed strip: number on top, logo, the name set vertically, duration at the foot. */
+.head {
   position: relative;
   isolation: isolate;
-  width: 100%;
-  min-height: 4.75rem;
-  padding: var(--s-3);
-  text-align: left;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4) 0;
   color: var(--ink);
+  text-align: left;
 }
 
-/* The open row's backing wipes in from the left (transform only). */
-.row::before {
+.head::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--tangelo);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur) var(--ease);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 420ms var(--ease);
 }
 
-.item[data-open] .row::before {
-  transform: scaleX(1);
-}
-
-@media (hover: hover) {
-  .item:not([data-open]) .row:hover::before {
-    transform: scaleX(0.03);
+@media (hover: hover) and (pointer: fine) {
+  .panel:not([data-open]) .head:hover::before {
+    transform: scaleY(1);
   }
 }
 
-.who {
-  display: grid;
-  min-width: 0;
+.no {
+  font-size: var(--t-lg);
+  line-height: 1;
+  color: var(--tangelo);
+  transition: color var(--dur) var(--ease);
 }
 
-.org {
+.head:hover .no,
+.panel[data-open] .no {
+  color: #1e2a38;
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 0;
+}
+
+.names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+}
+
+.name {
   font-size: var(--t-xl);
-  line-height: 0.95;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 .job {
-  margin-top: 4px;
-  font-size: var(--t-sm);
-  color: var(--muted);
-}
-
-.item[data-open] .job {
-  color: var(--ink);
-}
-
-.track {
-  position: relative;
-  height: 22px;
-}
-
-.bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  display: flex;
-  align-items: center;
-  padding-inline: 8px;
-  background: var(--ink);
-  color: #e8eaee;
-  white-space: nowrap;
-}
-
-/* End caps mark exactly where a role starts and stops. */
-.bar::before,
-.bar::after {
-  content: "";
-  position: absolute;
-  top: -6px;
-  bottom: -6px;
-  width: 2px;
-  background: var(--ink);
-}
-
-.bar::before {
-  left: 0;
-}
-
-.bar::after {
-  right: 0;
-}
-
-.barText {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
+  display: none;
 }
 
 .dates {
   display: grid;
   gap: 2px;
   font-size: var(--t-xs);
-  letter-spacing: 0;
-  text-align: right;
-  white-space: nowrap;
+  text-align: center;
+}
+
+/* Collapsed: only the length shows, set at the foot of the strip. */
+.dates > :first-child {
+  display: none;
 }
 
 .dur {
-  opacity: 0.7;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  opacity: 0.75;
 }
 
-.plus {
-  position: relative;
-  width: 10px;
-  height: 10px;
+/* Open: the header becomes a tangelo bar across the top of a wide panel. */
+.panel[data-open] .head {
+  flex: 1 1 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  background: var(--tangelo);
 }
 
-.plus::before,
-.plus::after {
-  content: "";
-  position: absolute;
-  background: currentColor;
+.panel[data-open] .head::before {
+  display: none;
 }
 
-.plus::before {
-  inset: 4px 0;
+.panel[data-open] .no {
+  order: 3;
+  margin-left: auto;
+  font-size: var(--t-2xl);
+  color: rgba(30, 42, 56, 0.35);
 }
 
-.plus::after {
-  inset: 0 4px;
-  transition: transform var(--dur) var(--ease);
+.panel[data-open] .who {
+  order: 1;
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s-3);
 }
 
-.plus[data-open]::after {
-  transform: scaleY(0);
+.panel[data-open] .names {
+  flex: none;
+  align-items: flex-start;
+  gap: 2px;
 }
 
-/* Open row: one slate block under it, full width, sized by its content. */
+.panel[data-open] .name {
+  font-size: var(--t-2xl);
+  writing-mode: horizontal-tb;
+  transform: none;
+}
+
+.panel[data-open] .job {
+  display: block;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.panel[data-open] .dates {
+  order: 2;
+  margin-left: var(--s-5);
+  text-align: left;
+}
+
+.panel[data-open] .dates > :first-child {
+  display: block;
+}
+
+.panel[data-open] .dur {
+  writing-mode: horizontal-tb;
+  transform: none;
+}
+
+/* The body: slate, outcomes in three columns, skills along the foot. */
 .body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-width: 36rem;
+  min-height: 0;
   padding: var(--s-5);
-  background: #2f3e52;
-  color: #f1f3f7;
-  --muted: #c2c9da;
-  --rule: rgba(241, 243, 247, 0.28);
-  --ink: #f1f3f7;
-  animation: swap-in 260ms var(--ease) both;
+  background: var(--bg);
+  color: var(--ink);
 }
 
-@keyframes swap-in {
+.body[hidden] {
+  display: none;
+}
+
+.outs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+.out {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  animation: out-in 520ms var(--ease) both;
+  animation-delay: calc(120ms + var(--k, 0) * 60ms);
+}
+
+@keyframes out-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -256,91 +237,54 @@
   }
 }
 
-.detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    "head"
-    "outs"
-    "chips";
-  row-gap: var(--s-4);
-  align-items: start;
-}
-
-.dHead {
-  grid-area: head;
-  display: flex;
-  gap: var(--s-3);
-  align-items: center;
-}
-
-.dMeta {
-  color: var(--muted);
-}
-
-.outs {
-  grid-area: outs;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-4) var(--s-5);
-  border-top: 1px solid var(--rule);
-  padding-top: var(--s-4);
-}
-
-.out {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  grid-template-areas:
-    "no title"
-    ". text";
-  column-gap: var(--s-2);
-  row-gap: 4px;
-  align-content: start;
-}
-
-.outNo {
-  grid-area: no;
+.n {
   font-size: var(--t-xl);
   line-height: 0.9;
   color: var(--tangelo);
 }
 
 .outTitle {
-  grid-area: title;
   font-size: var(--t-md);
   font-weight: 700;
   line-height: 1.25;
 }
 
 .outText {
-  grid-area: text;
   font-size: var(--t-sm);
   line-height: 1.5;
   color: var(--muted);
 }
 
 .chips {
-  grid-area: chips;
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2);
-  align-content: start;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--rule);
 }
 
 .chip {
-  padding: 4px 9px;
+  padding: 4px 10px;
   border: 1px solid var(--rule);
+  border-radius: 999px;
   font-family: var(--mono);
   font-size: var(--t-xs);
   color: var(--ink);
-  transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .chip:hover {
     border-color: var(--tangelo);
     color: var(--tangelo);
   }
+}
+
+.chip:active {
+  transform: scale(0.95);
 }
 
 .chip[aria-pressed="true"] {
@@ -349,67 +293,141 @@
   color: #1e2a38;
 }
 
+@media (max-width: 1100px) {
+  .outs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet and phone: the panels stack; the open one shows its body under its bar. */
 @media (max-width: 900px) {
-  .axis,
-  .overlay {
-    display: none;
+  .strip {
+    display: block;
+    height: auto;
+    border-bottom: 0;
   }
 
-  .row {
-    grid-template-columns: minmax(0, 1fr) 1rem;
-    grid-template-areas:
-      "who plus"
-      "dates plus"
-      "track track";
-    row-gap: 4px;
+  .panel,
+  .panel[data-open] {
+    display: block;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+    overflow: visible;
   }
 
-  .who {
-    grid-area: who;
+  .h,
+  .panel[data-open] .h {
+    display: block;
   }
 
-  .dates {
-    grid-area: dates;
+  .head,
+  .panel[data-open] .head {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    width: 100%;
+    padding: var(--s-3);
+  }
+
+  .head::before {
+    transform: scaleY(0);
+  }
+
+  .no,
+  .panel[data-open] .no {
+    order: 0;
+    margin: 0;
+    min-width: 2ch;
+    font-size: var(--t-xl);
+  }
+
+  .who,
+  .panel[data-open] .who {
+    order: 1;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .names,
+  .panel[data-open] .names {
+    flex: 1;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .name,
+  .panel[data-open] .name {
+    font-size: var(--t-xl);
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .job {
+    display: block;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .panel[data-open] .job {
+    color: #1e2a38;
+  }
+
+  .dates,
+  .panel[data-open] .dates {
+    display: block;
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+    padding-left: calc(2ch + var(--s-3));
     text-align: left;
   }
 
-  .plus {
-    grid-area: plus;
+  .dates > :first-child,
+  .panel[data-open] .dates > :first-child {
+    display: inline;
   }
 
-  .track {
-    grid-area: track;
-    margin-top: var(--s-1);
+  .dur,
+  .panel[data-open] .dur {
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin-left: var(--s-2);
+  }
+
+  .body {
+    min-width: 0;
+    padding: var(--s-4) var(--s-3);
   }
 
   .outs {
     grid-template-columns: 1fr;
+    gap: var(--s-4);
   }
 
-  .org {
-    font-size: var(--t-lg);
+  .out {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    column-gap: var(--s-2);
   }
 
-  .body {
-    padding: var(--s-4);
+  .n {
+    grid-row: 1 / span 2;
+  }
+
+  .outTitle,
+  .outText {
+    grid-column: 2;
   }
 }
 
-
-/* Bars draw out from their start month as the ledger scrolls in. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .bar {
-      transform-origin: left;
-      animation: bar-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 90%;
-    }
-
-    @keyframes bar-draw {
-      from {
-        transform: scaleX(0);
-      }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .head::before,
+  .out {
+    transition: none;
+    animation: none;
   }
 }

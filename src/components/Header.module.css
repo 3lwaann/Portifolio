@@ -1,17 +1,46 @@
+/* A transparent strip that holds its place in the page; the pill floats in it. */
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
   height: var(--header-h);
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
+  margin-bottom: calc(var(--header-h) * -1); /* the hero runs underneath, so the glass has something to blur */
+  pointer-events: none;
 }
 
-/* Scroll progress: a 2px tangelo line that scales with the page. */
+.wrap {
+  position: relative;
+  height: 100%;
+}
+
+/* Frosted glass: the page shows through, blurred and tinted. */
+.pill {
+  --glass: rgba(34, 46, 62, 0.58);
+  position: absolute;
+  inset: 8px 0 auto;
+  height: 48px;
+  overflow: hidden;
+  pointer-events: auto;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 30px -12px rgba(10, 18, 30, 0.45);
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.header[data-scrolled] .pill {
+  --glass: rgba(30, 42, 56, 0.72);
+}
+
+/* Scroll progress: a thin tangelo line along the pill's lower edge. */
 .progress {
   position: absolute;
   left: 0;
-  bottom: -1px;
+  bottom: 0;
   width: 100%;
   height: 2px;
   background: var(--tangelo);
@@ -38,6 +67,7 @@
   justify-content: space-between;
   gap: var(--s-5);
   height: 100%;
+  padding: 0 6px 0 var(--s-5);
 }
 
 .name {
@@ -53,80 +83,102 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: var(--s-6);
+  gap: 2px;
 }
 
 .desktopNav a {
   position: relative;
-  padding-block: var(--s-2);
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 var(--s-4);
+  border-radius: 999px;
   font-size: var(--t-sm);
   font-weight: 500;
   text-decoration: none;
 }
 
-/* Underline slides in with transform only. */
-.desktopNav a:not(.cv)::after {
+/* The current section sits in a lighter glass capsule. */
+.desktopNav a:not(.cv)::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--tangelo);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur) var(--ease);
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transform: scale(0.88);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
-.desktopNav a[aria-current="true"]::after {
-  transform: scaleX(1);
+.desktopNav a[aria-current="true"]::before {
+  opacity: 1;
+  transform: scale(1);
 }
 
-@media (hover: hover) {
-  .desktopNav a:not(.cv):hover::after {
-    transform: scaleX(1);
+@media (hover: hover) and (pointer: fine) {
+  .desktopNav a:not(.cv):hover::before {
+    opacity: 0.7;
+    transform: scale(1);
   }
 }
 
 .desktopNav .cv {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 var(--s-4);
+  margin-left: var(--s-2);
   background: var(--tangelo);
   color: #1e2a38;
   font-weight: 700;
-  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .desktopNav .cv:hover {
     background: #ff8240;
+    transform: scale(1.04);
   }
+}
+
+.desktopNav .cv:active,
+.phoneCv:active {
+  transform: scale(0.96);
 }
 
 .phoneCv {
   display: none;
 }
 
-/* Phones: sections live in the bottom bar; the top keeps the CV request. */
+/* Phones: sections live in the floating bottom bar; the top pill keeps the CV request. */
 @media (max-width: 760px) {
+  .pill {
+    inset: 6px 0 auto;
+  }
+
   .desktopNav {
     display: none;
+  }
+
+  .bar {
+    padding-left: var(--s-4);
   }
 
   .phoneCv {
     display: inline-flex;
     align-items: center;
     gap: var(--s-2);
-    min-height: 36px;
-    padding: 0 var(--s-3);
+    height: 34px;
+    padding: 0 var(--s-4);
+    border-radius: 999px;
     background: var(--tangelo);
     color: #1e2a38;
     font-size: var(--t-sm);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
+    transition: transform var(--dur-fast) var(--ease);
   }
 
   .name {

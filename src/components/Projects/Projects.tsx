@@ -10,6 +10,15 @@ import styles from "./Projects.module.css";
  * question, build, outcome, links and screens replace the previous one in
  * place, so the page never grows. A tablist on every screen size.
  */
+/** One-word names for the phone, where all five projects show at once. */
+const SHORT: Record<string, string> = {
+  jobtrak: "JobTrak",
+  gold: "Gold",
+  bank: "Bank",
+  youtube: "YouTube",
+  medication: "Medication",
+};
+
 export function Projects() {
   const [id, setId] = useState(projects[0]?.id ?? "");
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -63,6 +72,9 @@ export function Projects() {
                 onKeyDown={(e) => onKey(e, i)}
               >
                 <span className={`display ${styles.tabName}`}>{x.name}</span>
+                <span className={`display ${styles.tabShort}`} aria-hidden="true">
+                  {SHORT[x.id] ?? x.name}
+                </span>
                 <span className={styles.tabKind}>{x.kind}</span>
               </button>
             ))}
