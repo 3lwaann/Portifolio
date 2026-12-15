@@ -1,92 +1,37 @@
-import { ChevronDown } from "lucide-react";
-import { useState } from "react";
-import { projects, type Project } from "../../content/projects";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { projects } from "../../content/projects";
 import { GithubIcon } from "../Icons";
 import styles from "./Projects.module.css";
 
-const GROUPS = [
-  { id: "apps", label: "Apps" },
-  { id: "bootcamp", label: "General Assembly bootcamp" },
-] as const;
-
-function Row({ p, open, onToggle }: { p: Project; open: boolean; onToggle: () => void }) {
-  return (
-    <li className={styles.item}>
-      <h4>
-        <button
-          type="button"
-          className={styles.head}
-          aria-expanded={open}
-          aria-controls={`project-${p.id}`}
-          onClick={onToggle}
-        >
-          <span className={styles.who}>
-            <span className={styles.name}>{p.name}</span>
-            <span className={styles.kind}>{p.kind}</span>
-          </span>
-          <span className={`mono ${styles.tags}`}>{p.tags.join(" / ")}</span>
-          <ChevronDown className={`icon ${styles.chev}`} aria-hidden="true" />
-        </button>
-      </h4>
-
-      <div id={`project-${p.id}`} className={styles.panel} hidden={!open}>
-        <div className={styles.copy}>
-          <dl className={styles.story}>
-            <div>
-              <dt className="mono">Question</dt>
-              <dd>{p.question}</dd>
-            </div>
-            <div>
-              <dt className="mono">Build</dt>
-              <dd>{p.build}</dd>
-            </div>
-            <div>
-              <dt className="mono">Outcome</dt>
-              <dd>{p.outcome}</dd>
-            </div>
-          </dl>
-          <div className={styles.links}>
-            {p.links.map((l) => (
-              <a
-                key={l.href}
-                className={l.kind === "open" ? "btn btn-secondary" : styles.code}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {l.kind === "code" && <GithubIcon />}
-                {l.label}
-                <span className="visually-hidden"> for {p.name} (opens in a new tab)</span>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <ul className={styles.shots} aria-label={`${p.name} screens`}>
-          {p.shots.map((s) => (
-            <li key={s.src}>
-              <figure>
-                <img
-                  src={s.src}
-                  width={1200}
-                  height={750}
-                  alt={`${p.name}: ${s.label}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption className="mono">{s.label}</figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </li>
-  );
-}
-
-/** Projects: a ruled index. A row opens to its details and a flat strip of real screens. */
+/**
+ * Projects: master and detail in one frame. The list picks a project; its
+ * question, build, outcome, links and screens replace the previous one in
+ * place, so the page never grows. A tablist on every screen size.
+ */
 export function Projects() {
-  const [open, setOpen] = useState<string | null>(projects[0]?.id ?? null);
+  const [id, setId] = useState(projects[0]?.id ?? "");
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const p = projects.find((x) => x.id === id) ?? projects[0];
+  if (!p) return null;
+
+  function onKey(e: KeyboardEvent, i: number) {
+    const next =
+      e.key === "ArrowDown" || e.key === "ArrowRight"
+        ? (i + 1) % projects.length
+        : e.key === "ArrowUp" || e.key === "ArrowLeft"
+          ? (i - 1 + projects.length) % projects.length
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? projects.length - 1
+              : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    const target = projects[next];
+    if (target) setId(target.id);
+    tabs.current[next]?.focus();
+  }
+
   return (
     <section id="projects" className="band-dark section" aria-labelledby="projects-title">
       <div className="container">
@@ -94,25 +39,91 @@ export function Projects() {
           <h2 id="projects-title" className="display sec-title">
             Projects
           </h2>
-          <p className="mono sec-meta">{projects.length} projects / real data, live apps</p>
+          <p className="mono sec-meta">{projects.length} projects</p>
         </div>
-        {GROUPS.map((g) => (
-          <div key={g.id} className={styles.group}>
-            <h3 className={`mono ${styles.groupTitle}`}>{g.label}</h3>
-            <ul>
-              {projects
-                .filter((p) => p.group === g.id)
-                .map((p) => (
-                  <Row
-                    key={p.id}
-                    p={p}
-                    open={open === p.id}
-                    onToggle={() => setOpen(open === p.id ? null : p.id)}
-                  />
-                ))}
-            </ul>
+
+        <div className={styles.frame}>
+          <div className={styles.list} role="tablist" aria-label="Projects" aria-orientation="vertical">
+            {projects.map((x, i) => (
+              <button
+                key={x.id}
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`tab-${x.id}`}
+                aria-selected={x.id === p.id}
+                aria-controls="project-detail"
+                tabIndex={x.id === p.id ? 0 : -1}
+                className={styles.tab}
+                onClick={() => setId(x.id)}
+                onKeyDown={(e) => onKey(e, i)}
+              >
+                <span className={`display ${styles.tabName}`}>{x.name}</span>
+                <span className={styles.tabKind}>{x.kind}</span>
+              </button>
+            ))}
           </div>
-        ))}
+
+          <div
+            key={p.id}
+            id="project-detail"
+            role="tabpanel"
+            aria-labelledby={`tab-${p.id}`}
+            className={styles.detail}
+          >
+            <p className={`mono ${styles.tags}`}>{p.tags.join(" / ")}</p>
+            <dl className={styles.story}>
+              <div>
+                <dt className="mono">Question</dt>
+                <dd>{p.question}</dd>
+              </div>
+              <div>
+                <dt className="mono">Build</dt>
+                <dd>{p.build}</dd>
+              </div>
+              <div>
+                <dt className="mono">Outcome</dt>
+                <dd>{p.outcome}</dd>
+              </div>
+            </dl>
+
+            <ul className={styles.shots} aria-label={`${p.name} screens`}>
+              {p.shots.map((s) => (
+                <li key={s.src}>
+                  <figure>
+                    <img
+                      src={s.src}
+                      width={1200}
+                      height={750}
+                      alt={`${p.name}: ${s.label}`}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption className="mono">{s.label}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+
+            <div className={styles.links}>
+              {p.links.map((l) => (
+                <a
+                  key={l.href}
+                  className={l.kind === "open" ? "btn btn-secondary" : styles.code}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {l.kind === "code" && <GithubIcon />}
+                  {l.label}
+                  <span className="visually-hidden"> for {p.name} (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

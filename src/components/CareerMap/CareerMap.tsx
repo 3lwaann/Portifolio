@@ -8,7 +8,6 @@ import {
   parseMonth,
   type Role,
 } from "../../content/experience";
-import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { OrgLogo } from "../OrgLogo/OrgLogo";
 import styles from "./CareerMap.module.css";
 
@@ -41,16 +40,12 @@ function Detail({
   const skills = skillsOf(role.id);
   return (
     <div className={styles.detail}>
-      <header className={styles.dHead}>
-        <OrgLogo logo={role.logo} monogram={role.monogram} size={40} />
-        <div>
-          <h3 className={`display ${styles.dTitle}`}>{role.title}</h3>
-          <p className={`mono ${styles.dMeta}`}>
-            {role.org} / {formatDates(role)}
-          </p>
-        </div>
-      </header>
-
+      <div className={styles.dHead}>
+        <OrgLogo logo={role.logo} monogram={role.monogram} size={36} />
+        <p className={`mono ${styles.dMeta}`}>
+          {role.org} / {role.place}
+        </p>
+      </div>
       <ul className={styles.outs}>
         {list.map((o) => {
           const open = openId === o.id;
@@ -63,7 +58,7 @@ function Detail({
                 onClick={() => setOpenId(open ? null : o.id)}
               >
                 <span>{o.title}</span>
-                <span className={styles.plus} aria-hidden="true" data-open={open || undefined} />
+                <span className={styles.outPlus} aria-hidden="true" data-open={open || undefined} />
               </button>
               {open && <p className={styles.outText}>{o.detail}</p>}
             </li>
@@ -87,15 +82,14 @@ function Detail({
 }
 
 /**
- * Career: one screen. A time chart of the six roles (newest first) with the
- * selected role's detail beside it. Pick a skill and every role that used it
- * stays lit on the chart. On phones the detail opens under its own row.
+ * Career: an expandable ledger. Six rows, newest first, each with its place
+ * on the 2023 to now line. One row is open at a time; its outcomes and skills
+ * fill the full width beneath it, so every block hugs its content. Pick a
+ * skill and every role that used it stays lit.
  */
 export function CareerMap() {
-  const compact = useMediaQuery("(max-width: 900px)");
-  const [id, setId] = useState(experienceRoles[0]?.id ?? "");
+  const [open, setOpen] = useState<string | null>(experienceRoles[0]?.id ?? null);
   const [skill, setSkill] = useState<string | null>(null);
-  const role = experienceRoles.find((r) => r.id === id) ?? experienceRoles[0];
 
   const lit = useMemo(
     () =>
@@ -108,7 +102,7 @@ export function CareerMap() {
     const onOpen = (e: Event) => {
       const rid = (e as CustomEvent<{ roleId: string }>).detail?.roleId;
       if (!rid) return;
-      setId(rid);
+      setOpen(rid);
       setSkill(null);
       document.getElementById("career")?.scrollIntoView({ behavior: "smooth" });
     };
@@ -116,7 +110,6 @@ export function CareerMap() {
     return () => window.removeEventListener(CAREER_SELECT, onOpen);
   }, []);
 
-  if (!role) return null;
   const toggleSkill = (s: string) => setSkill((cur) => (cur === s ? null : s));
 
   return (
@@ -133,67 +126,59 @@ export function CareerMap() {
           </p>
         </div>
 
-        <div className={styles.grid}>
-          <div className={styles.chart}>
-            <div className={`mono ${styles.axis}`} aria-hidden="true">
-              <span className={styles.ticks}>
-                {years.map((y) => (
-                  <span key={y} style={{ left: `${Math.max(0, pct(y * 12))}%` }}>
-                    {y}
-                  </span>
-                ))}
+        <div className={`mono ${styles.axis}`} aria-hidden="true">
+          <span className={styles.ticks}>
+            {years.map((y) => (
+              <span key={y} style={{ left: `${Math.max(0, pct(y * 12))}%` }}>
+                {y}
               </span>
-            </div>
-            <ul>
-              {experienceRoles.map((r) => {
-                const selected = r.id === role.id;
-                const dim = lit ? !lit.has(r.id) : false;
-                return (
-                  <li key={r.id}>
-                    <button
-                      type="button"
-                      className={styles.row}
-                      data-selected={selected || undefined}
-                      data-dim={dim || undefined}
-                      aria-expanded={compact ? selected : undefined}
-                      aria-pressed={compact ? undefined : selected}
-                      onClick={() => setId(r.id)}
-                    >
-                      <span className={styles.who}>
-                        <span className={styles.org}>{r.short}</span>
-                        <span className={styles.job}>{r.title}</span>
-                        <span className={`mono ${styles.dates}`}>{formatDates(r)}</span>
-                      </span>
-                      <span className={styles.track} aria-hidden="true">
-                        {years.map((y) => (
-                          <span key={y} className={styles.gridline} style={{ left: `${Math.max(0, pct(y * 12))}%` }} />
-                        ))}
-                        <span
-                          className={styles.bar}
-                          style={{
-                            left: `${pct(monthIndex(r.startAt))}%`,
-                            width: `${Math.max((durationMonths(r) / SPAN) * 100, 2)}%`,
-                          }}
-                        />
-                      </span>
-                    </button>
-                    {compact && selected && (
-                      <div className={`band-dark ${styles.inline}`}>
-                        <Detail key={r.id} role={r} skill={skill} onSkill={toggleSkill} />
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {!compact && (
-            <aside className={`band-dark ${styles.panel}`} aria-label="Role details" aria-live="polite">
-              <Detail key={role.id} role={role} skill={skill} onSkill={toggleSkill} />
-            </aside>
-          )}
+            ))}
+          </span>
         </div>
+
+        <ul className={styles.ledger}>
+          {experienceRoles.map((r) => {
+            const isOpen = open === r.id;
+            const dim = lit ? !lit.has(r.id) : false;
+            return (
+              <li key={r.id} className={styles.item} data-open={isOpen || undefined} data-dim={dim || undefined}>
+                <h3>
+                  <button
+                    type="button"
+                    className={styles.row}
+                    aria-expanded={isOpen}
+                    aria-controls={`career-${r.id}`}
+                    onClick={() => setOpen(isOpen ? null : r.id)}
+                  >
+                    <span className={styles.who}>
+                      <span className={styles.org}>{r.short}</span>
+                      <span className={styles.job}>{r.title}</span>
+                    </span>
+                    <span className={styles.track} aria-hidden="true">
+                      {years.map((y) => (
+                        <span key={y} className={styles.gridline} style={{ left: `${Math.max(0, pct(y * 12))}%` }} />
+                      ))}
+                      <span
+                        className={styles.bar}
+                        style={{
+                          left: `${pct(monthIndex(r.startAt))}%`,
+                          width: `${Math.max((durationMonths(r) / SPAN) * 100, 2)}%`,
+                        }}
+                      />
+                    </span>
+                    <span className={`mono ${styles.dates}`}>{formatDates(r)}</span>
+                    <span className={styles.plus} aria-hidden="true" data-open={isOpen || undefined} />
+                  </button>
+                </h3>
+                {isOpen && (
+                  <div id={`career-${r.id}`} className={styles.body}>
+                    <Detail key={r.id} role={r} skill={skill} onSkill={toggleSkill} />
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

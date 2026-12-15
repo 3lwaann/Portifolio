@@ -33,7 +33,7 @@ function ContactCard() {
     <div className={`band-dark ${styles.card}`}>
       <div className={styles.cardTop}>
         <p className={`display ${styles.cardName}`}>{profile.name}</p>
-        <p className="mono">{profile.title}</p>
+        <p className="mono">Finance, research, data and strategy</p>
       </div>
       <ul>
         <li className={styles.item}>
@@ -76,7 +76,7 @@ export function Contact() {
         <div className={styles.grid}>
           <div className={styles.ask}>
             <h2 id="contact-title" className={`display ${styles.statement}`}>
-              Hiring for research or data analysis? Email me and I'll send my CV.
+              Open to conversations across finance, research, data and strategy. Let's connect.
             </h2>
             <a className="btn btn-primary" href={profile.cvRequestHref}>
               <Mail className="icon" aria-hidden="true" />

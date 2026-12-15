@@ -160,6 +160,7 @@ html {
   font-size: var(--t-poster);
   /* Caps sit on the rule: trim the line box's descender room. */
   margin-bottom: -0.04em;
+  margin-left: -0.03em; /* the first glyph's side bearing, so it sits on the rule's left edge */
 }
 
 .sec-meta {

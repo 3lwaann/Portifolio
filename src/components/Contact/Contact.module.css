@@ -19,9 +19,10 @@
 }
 
 .statement {
-  max-width: 14ch;
-  font-size: var(--t-statement);
+  font-size: clamp(2rem, 0.8rem + 3.6vw, 4.5rem);
+  text-wrap: balance;
   line-height: 0.86;
+  margin-left: -0.03em;
 }
 
 /* The card: one slate block; every row inside is a link. */
