@@ -95,6 +95,7 @@ export function Projects() {
                   className={styles.detail}
                 >
                   <p className={`mono ${styles.tags}`}>{x.tags.join(" / ")}</p>
+                  <h3 className={`display ${styles.pname}`}>{x.name}</h3>
                   <ProjectCarousel
                     name={x.name}
                     shots={x.shots}

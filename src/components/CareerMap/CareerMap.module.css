@@ -1,7 +1,7 @@
 /* Desktop: a row of panels with one fixed height, so a click never resizes the page. */
 .strip {
   display: flex;
-  min-height: 31rem;
+  min-height: 44rem;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
@@ -215,17 +215,8 @@
   display: none;
 }
 
-/* The opened panel's content slides in (transform and opacity) in place of a width tween. */
-.body {
-  animation: body-in 380ms var(--ease) both;
-}
-
-@keyframes body-in {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-}
+/* The panel itself appears at once (no fade, so no flash of the page behind it);
+   only the outcomes inside rise in. */
 
 .outs {
   display: grid;
