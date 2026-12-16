@@ -435,3 +435,32 @@
     transition: none;
   }
 }
+
+/* Phones: Question, Build and Outcome are three swipeable cards, not three stacked blocks. */
+@media (max-width: 760px) {
+  .story {
+    display: flex;
+    gap: var(--s-2);
+    margin-right: calc(-1 * var(--gutter));
+    padding: var(--s-3) var(--gutter) 0 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .story::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story > div {
+    flex: 0 0 78%;
+    padding: var(--s-3);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    scroll-snap-align: start;
+  }
+
+  .stage {
+    height: 11rem;
+  }
+}

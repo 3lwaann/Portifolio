@@ -460,3 +460,94 @@
     animation: none;
   }
 }
+
+/* Phones: swipe sideways instead of scrolling down. Outcomes become snap cards,
+   skills one swipeable line, and the closed roles stay slim. */
+@media (max-width: 760px) {
+  .head,
+  .panel[data-open] .head {
+    gap: var(--s-2) var(--s-3);
+    padding: var(--s-2) var(--s-3);
+  }
+
+  .dates,
+  .panel[data-open] .dates {
+    font-size: var(--t-xs);
+    white-space: nowrap;
+  }
+
+  .name,
+  .panel[data-open] .name {
+    font-size: var(--t-lg);
+  }
+
+  .body,
+  .body[data-few] {
+    padding: var(--s-3) 0 var(--s-3) var(--s-3);
+    gap: var(--s-3);
+  }
+
+  .body .outs,
+  .body[data-few] .outs {
+    display: flex;
+    gap: var(--s-2);
+    margin-right: 0;
+    padding-right: var(--s-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .outs::-webkit-scrollbar,
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .body .out,
+  .body[data-few] .out {
+    flex: 0 0 80%;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 4px;
+    padding: var(--s-3);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    scroll-snap-align: start;
+  }
+
+  .body .n,
+  .body[data-few] .n {
+    grid-row: auto;
+    font-size: var(--t-lg);
+  }
+
+  .body .outTitle,
+  .body[data-few] .outTitle {
+    grid-column: 1;
+    font-size: var(--t-md);
+  }
+
+  .body .outText,
+  .body[data-few] .outText {
+    grid-column: 1;
+    font-size: var(--t-sm);
+  }
+
+  .body .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: var(--s-2) var(--s-3) 0 0;
+    scrollbar-width: none;
+  }
+
+  .body .chips li {
+    flex: none;
+  }
+
+  .body .chip,
+  .body[data-few] .chip {
+    padding: 4px 10px;
+    font-size: var(--t-xs);
+  }
+}
