@@ -428,3 +428,32 @@ li:last-child > .tile {
     border-top: 1px solid var(--rule-soft);
   }
 }
+
+/* Phones: a rounded role card and the facts as a spec sheet (label left, value right). */
+@media (max-width: 760px) {
+  .card {
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .ledger {
+    grid-template-columns: 1fr;
+    margin-top: var(--s-4);
+  }
+
+  .ledger > div,
+  .ledger > div + div,
+  .ledger > div:nth-child(n + 3) {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--s-3);
+    margin: 0;
+    padding: var(--s-3) 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .ledger > div:first-child {
+    border-top: 0;
+  }
+}

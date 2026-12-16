@@ -464,3 +464,25 @@
     height: 11rem;
   }
 }
+
+/* Phones: Question, Build and Outcome as a spec sheet (label left, text right), no swiping. */
+@media (max-width: 760px) {
+  .story {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-right: 0;
+    padding: var(--s-2) 0 0;
+    overflow: visible;
+  }
+
+  .story > div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--s-3);
+    flex: none;
+    padding: var(--s-3) 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    border-radius: 0;
+  }
+}

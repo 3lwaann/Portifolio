@@ -475,123 +475,236 @@
   }
 }
 
-/* Phones: every role is a card in one swipeable row, all open, so nothing needs a tap.
-   A card shows the header, the outcome titles and the skills on one line. */
+/* Phones: a vertical timeline. A rail runs down the left, one dot per role; the open
+   role drops a slate card of its outcomes underneath. Tap a role to open it. */
 @media (max-width: 760px) {
   .strip {
-    display: flex;
-    gap: var(--s-2);
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-    align-items: flex-start;
+    position: relative;
+    display: block;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: var(--s-2) 0 0 var(--s-6);
     border: 0;
   }
 
-  .strip::-webkit-scrollbar {
-    display: none;
+  .strip::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: 7px;
+    width: 2px;
+    background: var(--ink);
+    transform-origin: top;
   }
 
-  .panel,
-  .panel[data-open] {
-    display: flex;
-    flex: 0 0 84%;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: 16px;
-    scroll-snap-align: start;
+  .strip .panel,
+  .strip .panel[data-open] {
+    position: relative;
+    display: block;
+    flex: none;
+    padding-bottom: var(--s-5);
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
   }
 
-  .h,
-  .panel[data-open] .h {
+  /* The dot on the rail. */
+  .strip .panel::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: calc(-1 * var(--s-6) + 1px);
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--bg);
+    transition:
+      transform var(--dur) var(--ease),
+      background var(--dur-fast) var(--ease);
+  }
+
+  .strip .panel[data-open]::before {
+    background: var(--tangelo);
+    transform: scale(1.35);
+  }
+
+  .strip .h,
+  .strip .panel[data-open] .h {
     display: block;
     flex: none;
   }
 
-  .head,
-  .panel[data-open] .head {
-    flex: none;
+  .strip .head,
+  .strip .panel[data-open] .head {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "who plus"
+      "dates dates";
     gap: var(--s-1) var(--s-3);
-    padding: var(--s-3);
-    background: var(--tangelo);
-    color: #1e2a38;
+    width: 100%;
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    text-align: left;
   }
 
-  .no,
-  .panel[data-open] .no {
-    color: rgba(30, 42, 56, 0.4);
+  .strip .head::before {
+    display: none;
   }
 
-  .job,
-  .panel[data-open] .job {
-    color: #1e2a38;
+  .strip .no,
+  .strip .panel[data-open] .no {
+    display: none;
   }
 
-  .name,
-  .panel[data-open] .name {
-    font-size: var(--t-lg);
-  }
-
-  .dates,
-  .panel[data-open] .dates {
-    font-size: var(--t-xs);
-    white-space: nowrap;
-  }
-
-  .panel .body,
-  .panel .body[hidden],
-  .body[data-few] {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    padding: var(--s-3);
+  .strip .who,
+  .strip .panel[data-open] .who {
+    grid-area: who;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
     gap: var(--s-3);
-    animation: none;
+    padding: 0;
+  }
+
+  .strip .who > :first-child {
+    --size: 44px !important;
+  }
+
+  .strip .names,
+  .strip .panel[data-open] .names {
+    display: grid;
+    gap: 2px;
+    align-items: start;
+  }
+
+  .strip .name,
+  .strip .panel[data-open] .name {
+    font-size: var(--t-xl);
+    line-height: 0.95;
+    white-space: normal;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .strip .job,
+  .strip .panel[data-open] .job {
+    display: block;
+    color: var(--muted);
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+
+  .strip .dates,
+  .strip .panel[data-open] .dates {
+    grid-area: dates;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+    margin: var(--s-1) 0 0;
+    padding: 0;
+    font-size: var(--t-xs);
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .strip .dates > :first-child,
+  .strip .panel[data-open] .dates > :first-child {
+    display: inline;
+  }
+
+  .strip .dur,
+  .strip .panel[data-open] .dur {
+    writing-mode: horizontal-tb;
+    transform: none;
+    padding: 0 8px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    opacity: 1;
+  }
+
+  /* Open and close mark. */
+  .strip .head::after {
+    content: "+";
+    grid-area: plus;
+    align-self: start;
+    font-family: var(--mono);
+    font-size: var(--t-xl);
+    line-height: 1;
+  }
+
+  .strip .head[aria-expanded="true"]::after {
+    content: "\2212";
+    color: var(--tangelo);
+  }
+
+  .strip .panel .body,
+  .strip .panel .body[data-few] {
+    display: flex;
+    flex: none;
+    min-width: 0;
+    margin-top: var(--s-3);
+    padding: var(--s-4);
+    gap: var(--s-4);
+    border-radius: 16px;
+    animation: body-drop 360ms var(--ease) both;
+  }
+
+  .strip .panel .body[hidden] {
+    display: none;
+  }
+
+  @keyframes body-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
   }
 
   .body .outs,
   .body[data-few] .outs {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: var(--s-4);
   }
 
   .body .out,
   .body[data-few] .out {
     display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr);
-    align-items: baseline;
-    padding: var(--s-2) 0;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    column-gap: var(--s-2);
     animation: none;
   }
 
   .body .n,
   .body[data-few] .n {
-    grid-row: auto;
-    font-size: var(--t-md);
+    grid-row: 1 / span 2;
+    font-size: var(--t-lg);
   }
 
   .body .outTitle,
   .body[data-few] .outTitle {
     grid-column: 2;
-    font-size: var(--t-base);
+    font-size: var(--t-md);
     line-height: 1.25;
   }
 
-  /* Titles carry the facts; the longer descriptions stay on desktop. */
-  .body .outText {
-    display: none;
+  .body .outText,
+  .body[data-few] .outText {
+    display: block;
+    grid-column: 2;
+    font-size: var(--t-sm);
   }
 
   .body .chips {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-top: var(--s-2);
+    padding-top: var(--s-3);
     scrollbar-width: none;
   }
 
@@ -607,5 +720,21 @@
   .body[data-few] .chip {
     padding: 4px 10px;
     font-size: var(--t-xs);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .strip::before {
+      animation: rail linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 70%;
+    }
+
+    @keyframes rail {
+      from {
+        transform: scaleY(0);
+      }
+    }
   }
 }
