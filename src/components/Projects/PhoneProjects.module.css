@@ -1,0 +1,198 @@
+.list {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .list {
+    display: block;
+  }
+
+  .item {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-3);
+    width: 100%;
+    padding: var(--s-3) 0;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  .no {
+    color: var(--tangelo);
+    font-size: var(--t-xs);
+  }
+
+  .thumb {
+    display: block;
+    width: 72px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--raised);
+  }
+
+  .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .names {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .name {
+    font-size: var(--t-lg);
+    line-height: 1;
+  }
+
+  .item[data-open] .name {
+    color: var(--tangelo);
+  }
+
+  .kind {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: var(--t-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Plus that turns into a minus, drawn with two bars (transform only). */
+  .mark {
+    position: relative;
+    width: 18px;
+    height: 18px;
+  }
+
+  .mark::before,
+  .mark::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .mark::after {
+    transform: rotate(90deg);
+  }
+
+  .item[data-open] .mark::after {
+    transform: rotate(0deg);
+  }
+
+  .body {
+    display: grid;
+    gap: var(--s-3);
+    padding: 0 0 var(--s-5);
+    animation: pp-in 360ms var(--ease) both;
+  }
+
+  @keyframes pp-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .tags {
+    color: var(--muted);
+    font-size: var(--t-xs);
+  }
+
+  /* The screens: a native swipe strip, each screen rounded with its caption under it. */
+  .shots {
+    display: flex;
+    gap: var(--s-2);
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .shots::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shots li {
+    display: grid;
+    flex: 0 0 86%;
+    gap: 6px;
+    scroll-snap-align: start;
+  }
+
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+
+  .cap {
+    color: var(--tangelo);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+  }
+
+  .story {
+    display: grid;
+  }
+
+  .story > div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--s-3);
+    padding: var(--s-3) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .story dt {
+    color: var(--tangelo);
+  }
+
+  .story dd {
+    font-size: var(--t-sm);
+    line-height: 1.45;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .code {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    height: 44px;
+    padding: 0 var(--s-4);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: var(--t-sm);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body {
+    animation: none;
+  }
+}

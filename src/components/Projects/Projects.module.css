@@ -545,3 +545,10 @@
     grid-template-rows: auto;
   }
 }
+
+/* Phones use the compact list (PhoneProjects) instead of this frame. */
+@media (max-width: 760px) {
+  .frame {
+    display: none;
+  }
+}

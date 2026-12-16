@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { projects } from "../../content/projects";
 import { Split } from "../Split";
 import { GithubIcon } from "../Icons";
+import { PhoneProjects } from "./PhoneProjects";
 import { ProjectCarousel } from "./ProjectCarousel";
 import styles from "./Projects.module.css";
 
@@ -138,6 +139,8 @@ export function Projects() {
             })}
           </div>
         </div>
+
+        <PhoneProjects />
       </div>
     </section>
   );

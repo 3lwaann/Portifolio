@@ -1,7 +1,7 @@
 /* Desktop: a row of panels with one fixed height, so a click never resizes the page. */
 .strip {
   display: flex;
-  min-height: 44rem;
+  height: 36rem;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
@@ -13,7 +13,10 @@
   min-width: 0;
   overflow: hidden;
   border-left: 1px solid var(--rule);
-  transition: opacity var(--dur) var(--ease);
+  transition:
+    flex-basis 480ms var(--ease),
+    flex-grow 480ms var(--ease),
+    opacity var(--dur) var(--ease);
 }
 
 .panel:first-child {
@@ -299,32 +302,32 @@
   color: #1e2a38;
 }
 
-/* A role with few outcomes gets larger type, so the panel is full, not empty. */
-.body[data-few] {
-  padding: var(--s-6) var(--s-6) var(--s-5);
+.more {
+  align-self: center;
+  padding-left: var(--s-2);
+  font-size: var(--t-xs);
+  color: var(--muted);
 }
 
-.body[data-few] .outs {
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: var(--s-6);
+@media (min-width: 761px) {
+  .extra {
+    display: none;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .chips li {
+    flex: none;
+  }
 }
 
-.body[data-few] .n {
-  font-size: var(--t-2xl);
-}
-
-.body[data-few] .outTitle {
-  font-size: var(--t-xl);
-  line-height: 1.12;
-}
-
-.body[data-few] .outText {
-  font-size: var(--t-md);
-}
-
-.body[data-few] .chip {
-  padding: 6px 14px;
-  font-size: var(--t-sm);
+@media (max-width: 760px) {
+  .more {
+    display: none;
+  }
 }
 
 @media (max-width: 1100px) {

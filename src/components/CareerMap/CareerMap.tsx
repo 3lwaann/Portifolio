@@ -5,6 +5,9 @@ import { OrgLogo } from "../OrgLogo/OrgLogo";
 import { Split } from "../Split";
 import styles from "./CareerMap.module.css";
 
+/** Desktop shows this many skills per role on one line; phones show them all. */
+const SHOWN = 5;
+
 const skillsOf = (roleId: string): string[] => [
   ...new Set(outcomes.filter((o) => o.roleId === roleId).flatMap((o) => o.skills)),
 ];
@@ -102,8 +105,8 @@ export function CareerMap() {
                   </ol>
                   {skills.length > 0 && (
                     <ul className={styles.chips} aria-label="Skills used. Pick one to see every role that used it.">
-                      {skills.map((s) => (
-                        <li key={s}>
+                      {skills.map((s, k) => (
+                        <li key={s} className={k >= SHOWN ? styles.extra : undefined}>
                           <button
                             type="button"
                             className={styles.chip}
@@ -114,6 +117,9 @@ export function CareerMap() {
                           </button>
                         </li>
                       ))}
+                      {skills.length > SHOWN && (
+                        <li className={`mono ${styles.more}`}>+{skills.length - SHOWN} more</li>
+                      )}
                     </ul>
                   )}
                 </div>
