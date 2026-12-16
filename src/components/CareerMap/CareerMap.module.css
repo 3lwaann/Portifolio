@@ -13,10 +13,7 @@
   min-width: 0;
   overflow: hidden;
   border-left: 1px solid var(--rule);
-  transition:
-    flex-basis 520ms var(--ease),
-    flex-grow 520ms var(--ease),
-    opacity var(--dur) var(--ease);
+  transition: opacity var(--dur) var(--ease);
 }
 
 .panel:first-child {
@@ -79,7 +76,12 @@
   transition: color var(--dur) var(--ease);
 }
 
-.head:hover .no,
+@media (hover: hover) and (pointer: fine) {
+  .head:hover .no {
+    color: #1e2a38;
+  }
+}
+
 .panel[data-open] .no {
   color: #1e2a38;
 }
@@ -211,6 +213,18 @@
 
 .body[hidden] {
   display: none;
+}
+
+/* The opened panel's content slides in (transform and opacity) in place of a width tween. */
+.body {
+  animation: body-in 380ms var(--ease) both;
+}
+
+@keyframes body-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
 }
 
 .outs {
