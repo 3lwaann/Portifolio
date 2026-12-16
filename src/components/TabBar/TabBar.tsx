@@ -1,4 +1,5 @@
 import { sections } from "../../content/nav";
+import { isDeck, setDeck } from "../../deck";
 import styles from "./TabBar.module.css";
 
 /**
@@ -12,7 +13,11 @@ export function TabBar({ current }: { current: string | null }) {
       <ul data-on={at >= 0 || undefined}>
         {sections.map(({ id, label, Icon }) => (
           <li key={id}>
-            <a href={`#${id}`} aria-current={current === id ? "true" : undefined}>
+            <a
+              href={`#${id}`}
+              aria-current={current === id ? "true" : undefined}
+              onClick={() => isDeck(id) && setDeck(id)}
+            >
               <Icon className="icon" aria-hidden="true" />
               <span>{label}</span>
             </a>

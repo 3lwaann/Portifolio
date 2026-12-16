@@ -1,5 +1,6 @@
 import { CareerMap } from "./components/CareerMap/CareerMap";
 import { Contact } from "./components/Contact/Contact";
+import { DeckTabs } from "./components/DeckTabs";
 import { Credentials } from "./components/Credentials";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -15,6 +16,7 @@ export function App() {
       <Header />
       <main id="main">
         <Hero />
+        <DeckTabs />
         <CareerMap />
         <Credentials />
         <Projects />

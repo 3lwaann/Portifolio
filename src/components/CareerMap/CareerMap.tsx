@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CAREER_SELECT, outcomes } from "../../content/careerMap";
 import { durationMonths, experienceRoles, formatDates, formatDuration } from "../../content/experience";
+import { setDeck } from "../../deck";
 import { OrgLogo } from "../OrgLogo/OrgLogo";
 import { Split } from "../Split";
 import styles from "./CareerMap.module.css";
@@ -31,6 +32,7 @@ export function CareerMap() {
     const onOpen = (e: Event) => {
       const rid = (e as CustomEvent<{ roleId: string }>).detail?.roleId;
       if (!rid) return;
+      setDeck("career");
       setOpen(rid);
       setSkill(null);
       document.getElementById("career")?.scrollIntoView({ behavior: "smooth" });

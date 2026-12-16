@@ -344,3 +344,40 @@ html {
     margin-bottom: var(--s-3);
   }
 }
+
+/* Phones: one of Career, Credentials or Projects at a time, chosen from the
+   pills under the hero or the tab bar. Desktop shows all three. */
+@media (max-width: 760px) {
+  html[data-deck="career"] #credentials,
+  html[data-deck="career"] #projects,
+  html[data-deck="credentials"] #career,
+  html[data-deck="credentials"] #projects,
+  html[data-deck="projects"] #career,
+  html[data-deck="projects"] #credentials {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html[data-deck] #career,
+  html[data-deck] #credentials,
+  html[data-deck] #projects {
+    animation: deck-in 420ms var(--ease) both;
+  }
+
+  @keyframes deck-in {
+    from {
+      opacity: 0;
+      transform: translateX(28px);
+    }
+  }
+}
+
+/* Phones: room for the pills that float above the visible section. */
+@media (max-width: 760px) {
+  #career,
+  #credentials,
+  #projects {
+    padding-top: calc(var(--section-y) + 48px);
+  }
+}
