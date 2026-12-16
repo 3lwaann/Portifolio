@@ -9,7 +9,7 @@ import styles from "./PhoneProjects.module.css";
  * links underneath; one is open at a time. Desktop keeps the tabbed frame.
  */
 export function PhoneProjects() {
-  const [open, setOpen] = useState(projects[0]?.id ?? "");
+  const [open, setOpen] = useState("");
 
   return (
     <ol className={styles.list}>

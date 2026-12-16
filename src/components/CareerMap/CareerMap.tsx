@@ -92,7 +92,7 @@ export function CareerMap() {
                 </h3>
 
                 <div id={`career-${r.id}`} className={`band-dark ${styles.body}`} data-few={list.length <= 3 || undefined} hidden={!isOpen}>
-                  <ol className={styles.outs}>
+                  <ol className={styles.outs} style={{ "--cols": Math.min(list.length, 3) } as React.CSSProperties}>
                     {list.map((o, k) => (
                       <li key={o.id} className={styles.out} style={{ "--k": k } as React.CSSProperties}>
                         <span className={`display ${styles.n}`} aria-hidden="true">
