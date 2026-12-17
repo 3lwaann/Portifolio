@@ -681,7 +681,6 @@
 
   .body .chips li {
     display: inline;
-    white-space: nowrap;
   }
 
   .body .chips .tag {
@@ -690,8 +689,9 @@
   }
 
   .body .chips li + li::before {
-    content: "\00b7";
-    margin: 0 0.45em;
+    content: "\00b7  ";
+    white-space: pre-wrap;
+    margin: 0 0.1em 0 0.45em;
     color: var(--tangelo);
     font-weight: 700;
   }
@@ -735,6 +735,7 @@
     border-radius: 0;
     font-family: inherit;
     font-size: var(--t-sm);
+    white-space: nowrap;
   }
 }
 
