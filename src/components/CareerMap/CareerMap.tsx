@@ -113,17 +113,6 @@ export function CareerMap() {
                 </h3>
 
                 <div id={`career-${r.id}`} className={`band-dark ${styles.body}`} data-few={list.length <= 3 || undefined} hidden={!isOpen && !isClosing}>
-                  <ol className={styles.outs} style={{ "--cols": Math.min(list.length, 3) } as React.CSSProperties}>
-                    {list.map((o, k) => (
-                      <li key={o.id} className={styles.out} style={{ "--k": k } as React.CSSProperties}>
-                        <span className={`display ${styles.n}`} aria-hidden="true">
-                          {String(k + 1).padStart(2, "0")}
-                        </span>
-                        <span className={styles.outTitle}>{o.title}</span>
-                        <span className={styles.outText}>{o.detail}</span>
-                      </li>
-                    ))}
-                  </ol>
                   {skills.length > 0 && (
                     <ul className={styles.chips} aria-label="Skills used. Pick one to see every role that used it.">
                       <li className={`mono ${styles.tag}`} aria-hidden="true">
@@ -146,6 +135,17 @@ export function CareerMap() {
                       )}
                     </ul>
                   )}
+                  <ol className={styles.outs} style={{ "--cols": Math.min(list.length, 3) } as React.CSSProperties}>
+                    {list.map((o, k) => (
+                      <li key={o.id} className={styles.out} style={{ "--k": k } as React.CSSProperties}>
+                        <span className={`display ${styles.n}`} aria-hidden="true">
+                          {String(k + 1).padStart(2, "0")}
+                        </span>
+                        <span className={styles.outTitle}>{o.title}</span>
+                        <span className={styles.outText}>{o.detail}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </li>
             );
