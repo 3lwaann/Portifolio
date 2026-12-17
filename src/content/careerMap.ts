@@ -65,7 +65,7 @@ export const outcomes: readonly Outcome[] = [
     roleId: "nm",
     title: "12-month Saudi market budget",
     detail: "From analyzed expenses, forecast deals and target accounts.",
-    skills: ["Business development", "Business analysis", "Budgeting and forecasting", "Microsoft Excel"],
+    skills: ["Business development", "Business analysis", "Project coordination", "Budgeting and forecasting", "Microsoft Excel"],
   },
   {
     id: "nm-reports",
