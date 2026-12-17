@@ -1,7 +1,7 @@
 /* Desktop: a row of panels with one fixed height, so a click never resizes the page. */
 .strip {
   display: flex;
-  min-height: 25.25rem;
+  height: 25.25rem;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
@@ -14,8 +14,8 @@
   overflow: hidden;
   border-left: 1px solid var(--rule);
   transition:
-    flex-basis 480ms var(--ease),
-    flex-grow 480ms var(--ease),
+    flex-basis 520ms var(--ease),
+    flex-grow 520ms var(--ease),
     opacity var(--dur) var(--ease);
 }
 
@@ -222,6 +222,7 @@
   gap: var(--s-4);
   min-width: 36rem;
   min-height: 0;
+  overflow: hidden;
   padding: var(--s-4) var(--s-5);
   background: var(--bg);
   color: var(--ink);
@@ -762,5 +763,37 @@
 
   .body:not([data-few]) .outText {
     line-height: 1.4;
+  }
+}
+
+/* Fixed height: long copy is clamped, never allowed to push the block taller. */
+@media (min-width: 901px) {
+  .body:not([data-few]) .outTitle,
+  .body:not([data-few]) .outText {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .body:not([data-few]) .outText {
+    -webkit-line-clamp: 1;
+  }
+}
+
+/* The panel that is closing empties its contents first, then narrows to a bare strip. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .panel[data-closing] .head > *,
+  .panel[data-closing] .body > * {
+    animation: leave 260ms var(--ease) forwards;
+  }
+
+  @keyframes leave {
+    to {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
   }
 }

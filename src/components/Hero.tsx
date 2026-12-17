@@ -122,7 +122,7 @@ export function Hero() {
                       <span className={`display ${styles.word2}`}>{t.word}</span>
                       <span className={styles.tileOrg}>{role.org}</span>
                       <span className={`mono ${styles.tileDate}`}>
-                        {role.end === "Present" ? "Now" : formatDates(role)}
+                        {formatDates(role)}
                       </span>
                     </a>
                   </li>
