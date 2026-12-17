@@ -672,9 +672,52 @@
     font-size: var(--t-sm);
   }
 
+  /* Skills read as one dotted line of text, not a wall of pills. */
   .body .chips {
-    flex-wrap: wrap;
+    display: block;
     padding: 0 0 var(--s-3);
+    line-height: 1.75;
+  }
+
+  .body .chips li {
+    display: inline;
+    white-space: nowrap;
+  }
+
+  .body .chips .tag {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .body .chips li + li::before {
+    content: "\00b7";
+    margin: 0 0.45em;
+    color: var(--tangelo);
+    font-weight: 700;
+  }
+
+  .body .chips .tag + li::before,
+  .body .chips .toggle::before {
+    content: none;
+  }
+
+  .body .chips:not([data-all]) .fold {
+    display: none;
+  }
+
+  .body .chips .toggle {
+    display: block;
+    margin-top: var(--s-1);
+  }
+
+  .toggle button {
+    padding: 4px 0;
+    color: var(--tangelo);
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .body .chips::-webkit-scrollbar {
@@ -687,8 +730,11 @@
 
   .body .chip,
   .body[data-few] .chip {
-    padding: 4px 10px;
-    font-size: var(--t-xs);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: var(--t-sm);
   }
 }
 
@@ -768,4 +814,8 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.toggle {
+  display: none;
 }

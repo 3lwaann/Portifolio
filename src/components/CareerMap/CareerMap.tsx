@@ -8,6 +8,8 @@ import styles from "./CareerMap.module.css";
 
 /** Desktop shows this many skills per role on ten, on up to two lines; phones show them all. */
 const SHOWN = 10;
+/** Phones fold the list after this many until "Show all" is tapped. */
+const FOLD = 8;
 
 const skillsOf = (roleId: string): string[] => [
   ...new Set(outcomes.filter((o) => o.roleId === roleId).flatMap((o) => o.skills)),
@@ -25,6 +27,7 @@ export function CareerMap() {
   const [open, setOpen] = useState<string>(experienceRoles[0]?.id ?? "");
   // The panel that just closed keeps its open look while it narrows, so no light gap shows.
   const [closing, setClosing] = useState<string | null>(null);
+  const [allSkills, setAllSkills] = useState<string | null>(null);
   const timer = useRef<number>(0);
   const wide = useMediaQuery("(min-width: 901px)");
   const reduce = usePrefersReducedMotion();
@@ -102,15 +105,22 @@ export function CareerMap() {
 
                 <div id={`career-${r.id}`} className={`band-dark ${styles.body}`} data-few={list.length <= 3 || undefined} hidden={!isOpen && !isClosing}>
                   {skills.length > 0 && (
-                    <ul className={styles.chips} aria-label="Skills used in this role">
+                    <ul className={styles.chips} aria-label="Skills used in this role" data-all={allSkills === r.id || undefined}>
                       <li className={`mono ${styles.tag}`} aria-hidden="true">
                         Skills
                       </li>
                       {skills.map((s, k) => (
-                        <li key={s} className={k >= SHOWN ? styles.extra : undefined}>
+                        <li key={s} className={[k >= SHOWN ? styles.extra : "", k >= FOLD ? styles.fold : ""].join(" ").trim() || undefined}>
                           <span className={styles.chip}>{s}</span>
                         </li>
                       ))}
+                      {skills.length > FOLD && (
+                        <li className={styles.toggle}>
+                          <button type="button" onClick={() => setAllSkills(allSkills === r.id ? null : r.id)}>
+                            {allSkills === r.id ? "Show fewer" : `Show all ${skills.length}`}
+                          </button>
+                        </li>
+                      )}
                     </ul>
                   )}
                   <ol className={styles.outs} style={{ "--cols": Math.min(list.length, 3) } as React.CSSProperties}>
