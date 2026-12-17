@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useMediaQuery, usePrefersReducedMotion } from "../../hooks/useReducedMotion";
 import { CAREER_SELECT, outcomes } from "../../content/careerMap";
 import { durationMonths, experienceRoles, formatDates, formatDuration } from "../../content/experience";
@@ -6,7 +6,7 @@ import { OrgLogo } from "../OrgLogo/OrgLogo";
 import { Split } from "../Split";
 import styles from "./CareerMap.module.css";
 
-/** Desktop shows this many skills per role on one line; phones show them all. */
+/** Desktop shows this many skills per role on five; phones show them all. */
 const SHOWN = 5;
 
 const skillsOf = (roleId: string): string[] => [
@@ -23,7 +23,6 @@ const skillsOf = (roleId: string): string[] => [
  */
 export function CareerMap() {
   const [open, setOpen] = useState<string>(experienceRoles[0]?.id ?? "");
-  const [skill, setSkill] = useState<string | null>(null);
   // The panel that just closed keeps its open look while it narrows, so no light gap shows.
   const [closing, setClosing] = useState<string | null>(null);
   const timer = useRef<number>(0);
@@ -44,25 +43,17 @@ export function CareerMap() {
     [open, slides],
   );
 
-  const lit = useMemo(
-    () => (skill ? new Set(outcomes.filter((o) => o.skills.includes(skill)).map((o) => o.roleId)) : null),
-    [skill],
-  );
-
   // The hero card opens a role here.
   useEffect(() => {
     const onOpen = (e: Event) => {
       const rid = (e as CustomEvent<{ roleId: string }>).detail?.roleId;
       if (!rid) return;
       choose(rid);
-      setSkill(null);
       document.getElementById("career")?.scrollIntoView({ behavior: "smooth" });
     };
     window.addEventListener(CAREER_SELECT, onOpen);
     return () => window.removeEventListener(CAREER_SELECT, onOpen);
   }, [choose]);
-
-  const toggleSkill = (s: string) => setSkill((cur) => (cur === s ? null : s));
 
   return (
     <section id="career" className="section" aria-labelledby="career-title">
@@ -72,9 +63,7 @@ export function CareerMap() {
             <Split text="Career & Skills" />
           </h2>
           <p className="mono sec-meta">
-            {skill && lit
-              ? `${skill}: ${lit.size} ${lit.size === 1 ? "role" : "roles"}`
-              : `${experienceRoles.length} roles and the skills behind them`}
+            {`${experienceRoles.length} roles and the skills behind them`}
           </p>
         </div>
 
@@ -82,11 +71,10 @@ export function CareerMap() {
           {experienceRoles.map((r, i) => {
             const isOpen = open === r.id;
             const isClosing = closing === r.id && !isOpen;
-            const dim = lit ? !lit.has(r.id) : false;
             const list = outcomes.filter((o) => o.roleId === r.id);
             const skills = skillsOf(r.id);
             return (
-              <li key={r.id} className={styles.panel} data-open={isOpen || undefined} data-closing={isClosing || undefined} data-dim={dim || undefined}>
+              <li key={r.id} className={styles.panel} data-open={isOpen || undefined} data-closing={isClosing || undefined}>
                 <h3 className={styles.h}>
                   <button
                     type="button"
@@ -114,25 +102,15 @@ export function CareerMap() {
 
                 <div id={`career-${r.id}`} className={`band-dark ${styles.body}`} data-few={list.length <= 3 || undefined} hidden={!isOpen && !isClosing}>
                   {skills.length > 0 && (
-                    <ul className={styles.chips} aria-label="Skills used. Pick one to see every role that used it.">
+                    <ul className={styles.chips} aria-label="Skills used in this role">
                       <li className={`mono ${styles.tag}`} aria-hidden="true">
                         Skills
                       </li>
                       {skills.map((s, k) => (
                         <li key={s} className={k >= SHOWN ? styles.extra : undefined}>
-                          <button
-                            type="button"
-                            className={styles.chip}
-                            aria-pressed={skill === s}
-                            onClick={() => toggleSkill(s)}
-                          >
-                            {s}
-                          </button>
+                          <span className={styles.chip}>{s}</span>
                         </li>
                       ))}
-                      {skills.length > SHOWN && (
-                        <li className={`mono ${styles.more}`}>+{skills.length - SHOWN} more</li>
-                      )}
                     </ul>
                   )}
                   <ol className={styles.outs} style={{ "--cols": Math.min(list.length, 3) } as React.CSSProperties}>

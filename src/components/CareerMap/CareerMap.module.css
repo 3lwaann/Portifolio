@@ -299,29 +299,6 @@
     transform var(--dur-fast) var(--ease);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .chip:hover {
-    border-color: var(--tangelo);
-    color: var(--tangelo);
-  }
-}
-
-.chip:active {
-  transform: scale(0.95);
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--tangelo);
-  border-color: var(--tangelo);
-  color: #1e2a38;
-}
-
-.more {
-  align-self: center;
-  padding-left: var(--s-2);
-  font-size: var(--t-xs);
-  color: var(--muted);
-}
 
 @media (min-width: 761px) {
   .extra {
@@ -335,12 +312,6 @@
 
   .chips li {
     flex: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .more {
-    display: none;
   }
 }
 
