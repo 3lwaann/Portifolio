@@ -1,7 +1,7 @@
 /* Desktop: a row of panels with one fixed height, so a click never resizes the page. */
 .strip {
   display: flex;
-  min-height: 20rem;
+  min-height: 25.25rem;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
@@ -37,8 +37,21 @@
   min-height: 0;
 }
 
-.panel[data-open] .h {
+.panel:is([data-open], [data-closing]) .h {
   flex: none;
+}
+
+/* Header and body keep their full width while the panel slides, so the panel clips
+   them instead of squeezing them. */
+@media (min-width: 901px) {
+  .panel:is([data-open], [data-closing]) .h {
+    min-width: 36rem;
+  }
+}
+
+/* Closed again: the bar fades out instead of snapping to the page colour. */
+.panel:not([data-open]) .head {
+  transition: background-color var(--dur) var(--ease);
 }
 
 /* Collapsed strip: number on top, logo, the name set vertically, duration at the foot. */
@@ -85,7 +98,7 @@
   }
 }
 
-.panel[data-open] .no {
+.panel:is([data-open], [data-closing]) .no {
   color: #1e2a38;
 }
 
@@ -138,7 +151,7 @@
 }
 
 /* Open: the header becomes a tangelo bar across the top of a wide panel. */
-.panel[data-open] .head {
+.panel:is([data-open], [data-closing]) .head {
   flex: 1 1 auto;
   flex-direction: row;
   align-items: center;
@@ -147,18 +160,18 @@
   background: var(--tangelo);
 }
 
-.panel[data-open] .head::before {
+.panel:is([data-open], [data-closing]) .head::before {
   display: none;
 }
 
-.panel[data-open] .no {
+.panel:is([data-open], [data-closing]) .no {
   order: 3;
   margin-left: auto;
   font-size: var(--t-2xl);
   color: rgba(30, 42, 56, 0.35);
 }
 
-.panel[data-open] .who {
+.panel:is([data-open], [data-closing]) .who {
   order: 1;
   flex: none;
   flex-direction: row;
@@ -166,36 +179,36 @@
   gap: var(--s-3);
 }
 
-.panel[data-open] .names {
+.panel:is([data-open], [data-closing]) .names {
   flex: none;
   align-items: flex-start;
   gap: 2px;
 }
 
-.panel[data-open] .name {
+.panel:is([data-open], [data-closing]) .name {
   font-size: var(--t-2xl);
   writing-mode: horizontal-tb;
   transform: none;
 }
 
-.panel[data-open] .job {
+.panel:is([data-open], [data-closing]) .job {
   display: block;
   font-size: var(--t-sm);
   font-weight: 600;
 }
 
-.panel[data-open] .dates {
+.panel:is([data-open], [data-closing]) .dates {
   order: 2;
   margin-left: var(--s-5);
   text-align: left;
   font-size: var(--t-base);
 }
 
-.panel[data-open] .dates > :first-child {
+.panel:is([data-open], [data-closing]) .dates > :first-child {
   display: block;
 }
 
-.panel[data-open] .dur {
+.panel:is([data-open], [data-closing]) .dur {
   writing-mode: horizontal-tb;
   transform: none;
 }
@@ -730,5 +743,24 @@
         transform: scaleY(0);
       }
     }
+  }
+}
+
+/* Roles with more than three outcomes: tighter rows so they stay as short as the rest. */
+@media (min-width: 901px) {
+  .body:not([data-few]) .outs {
+    gap: var(--s-3) var(--s-5);
+  }
+
+  .body:not([data-few]) .n {
+    font-size: var(--t-lg);
+  }
+
+  .body:not([data-few]) .outTitle {
+    font-size: var(--t-base);
+  }
+
+  .body:not([data-few]) .outText {
+    line-height: 1.4;
   }
 }

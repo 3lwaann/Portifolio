@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMediaQuery, usePrefersReducedMotion } from "../../hooks/useReducedMotion";
 import { CAREER_SELECT, outcomes } from "../../content/careerMap";
 import { durationMonths, experienceRoles, formatDates, formatDuration } from "../../content/experience";
 import { OrgLogo } from "../OrgLogo/OrgLogo";
@@ -23,6 +24,25 @@ const skillsOf = (roleId: string): string[] => [
 export function CareerMap() {
   const [open, setOpen] = useState<string>(experienceRoles[0]?.id ?? "");
   const [skill, setSkill] = useState<string | null>(null);
+  // The panel that just closed keeps its open look while it narrows, so no light gap shows.
+  const [closing, setClosing] = useState<string | null>(null);
+  const timer = useRef<number>(0);
+  const wide = useMediaQuery("(min-width: 901px)");
+  const reduce = usePrefersReducedMotion();
+  const slides = wide && !reduce;
+
+  const choose = useCallback(
+    (id: string) => {
+      if (id === open) return;
+      if (slides) {
+        setClosing(open);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => setClosing(null), 500);
+      }
+      setOpen(id);
+    },
+    [open, slides],
+  );
 
   const lit = useMemo(
     () => (skill ? new Set(outcomes.filter((o) => o.skills.includes(skill)).map((o) => o.roleId)) : null),
@@ -34,13 +54,13 @@ export function CareerMap() {
     const onOpen = (e: Event) => {
       const rid = (e as CustomEvent<{ roleId: string }>).detail?.roleId;
       if (!rid) return;
-      setOpen(rid);
+      choose(rid);
       setSkill(null);
       document.getElementById("career")?.scrollIntoView({ behavior: "smooth" });
     };
     window.addEventListener(CAREER_SELECT, onOpen);
     return () => window.removeEventListener(CAREER_SELECT, onOpen);
-  }, []);
+  }, [choose]);
 
   const toggleSkill = (s: string) => setSkill((cur) => (cur === s ? null : s));
 
@@ -61,24 +81,25 @@ export function CareerMap() {
         <ul className={styles.strip}>
           {experienceRoles.map((r, i) => {
             const isOpen = open === r.id;
+            const isClosing = closing === r.id && !isOpen;
             const dim = lit ? !lit.has(r.id) : false;
             const list = outcomes.filter((o) => o.roleId === r.id);
             const skills = skillsOf(r.id);
             return (
-              <li key={r.id} className={styles.panel} data-open={isOpen || undefined} data-dim={dim || undefined}>
+              <li key={r.id} className={styles.panel} data-open={isOpen || undefined} data-closing={isClosing || undefined} data-dim={dim || undefined}>
                 <h3 className={styles.h}>
                   <button
                     type="button"
                     className={styles.head}
                     aria-expanded={isOpen}
                     aria-controls={`career-${r.id}`}
-                    onClick={() => setOpen(r.id)}
+                    onClick={() => choose(r.id)}
                   >
                     <span className={`display ${styles.no}`} aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className={styles.who}>
-                      <OrgLogo logo={r.logo} monogram={r.monogram} size={isOpen ? 44 : 34} />
+                      <OrgLogo logo={r.logo} monogram={r.monogram} size={isOpen || isClosing ? 44 : 34} />
                       <span className={styles.names}>
                         <span className={`display ${styles.name}`}>{r.short}</span>
                         <span className={styles.job}>{r.title}</span>
@@ -91,7 +112,7 @@ export function CareerMap() {
                   </button>
                 </h3>
 
-                <div id={`career-${r.id}`} className={`band-dark ${styles.body}`} data-few={list.length <= 3 || undefined} hidden={!isOpen}>
+                <div id={`career-${r.id}`} className={`band-dark ${styles.body}`} data-few={list.length <= 3 || undefined} hidden={!isOpen && !isClosing}>
                   <ol className={styles.outs} style={{ "--cols": Math.min(list.length, 3) } as React.CSSProperties}>
                     {list.map((o, k) => (
                       <li key={o.id} className={styles.out} style={{ "--k": k } as React.CSSProperties}>
