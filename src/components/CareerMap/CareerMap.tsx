@@ -69,12 +69,12 @@ export function CareerMap() {
       <div className="container">
         <div className="sec-head">
           <h2 id="career-title" className="display sec-title">
-            <Split text="Career" />
+            <Split text="Career & Skills" />
           </h2>
           <p className="mono sec-meta">
             {skill && lit
               ? `${skill}: ${lit.size} ${lit.size === 1 ? "role" : "roles"}`
-              : `${experienceRoles.length} roles, newest first`}
+              : `${experienceRoles.length} roles and the skills behind them`}
           </p>
         </div>
 
@@ -126,6 +126,9 @@ export function CareerMap() {
                   </ol>
                   {skills.length > 0 && (
                     <ul className={styles.chips} aria-label="Skills used. Pick one to see every role that used it.">
+                      <li className={`mono ${styles.tag}`} aria-hidden="true">
+                        Skills
+                      </li>
                       {skills.map((s, k) => (
                         <li key={s} className={k >= SHOWN ? styles.extra : undefined}>
                           <button
