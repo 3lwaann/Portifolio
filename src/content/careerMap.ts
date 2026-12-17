@@ -21,14 +21,14 @@ export const outcomes: readonly Outcome[] = [
     title: "YouTube Trending Videos Analysis",
     detail:
       "Tested whether upload day and time relate to video performance. Cleaned corrupted text fields and presented the findings in a deck.",
-    skills: ["Python", "Data cleaning", "EDA", "Data analysis", "Presentations"],
+    skills: ["Python", "Data science", "Data cleaning", "EDA", "Big Data", "Data analysis", "Data interpretation", "Data visualization", "Presentations"],
   },
   {
     id: "ga-meds",
     roleId: "ga",
     title: "Digital Medication Tracker",
     detail: "Built an app to track personal medication intake and inventory.",
-    skills: ["Python", "Streamlit"],
+    skills: ["Streamlit", "Problem solving"],
   },
   {
     id: "injaz-pitches",
@@ -36,14 +36,14 @@ export const outcomes: readonly Outcome[] = [
     title: "Pitch proposals for partner-funded events",
     detail:
       "Wrote the proposals with a costing spreadsheet, an execution plan and a presentation deck for each pitch.",
-    skills: ["Proposals", "Presentations"],
+    skills: ["Proposals", "Budgeting", "Presentations", "Communication", "Relationship building"],
   },
   {
     id: "injaz-programs",
     roleId: "injaz-events",
     title: "Programs and events built from scratch",
     detail: "Built programs and events from scratch as part of the youth team.",
-    skills: ["Project coordination"],
+    skills: ["Program management", "Program planning", "Event management", "Event planning", "Project coordination", "Teamwork"],
   },
   {
     id: "bfb-report",
@@ -51,21 +51,21 @@ export const outcomes: readonly Outcome[] = [
     title: "Bahrain Fintech Ecosystem Report 2027",
     detail:
       "Contributed research, analysis and drafting, from company case studies to interviews with fintech and economic development leaders.",
-    skills: ["Report writing", "Case study writing", "Interviews"],
+    skills: ["Report writing", "Business research", "Case study writing", "Interviews", "Research support", "Research projects"],
   },
   {
     id: "bfb-data",
     roleId: "bfb",
     title: "Sector data on 100+ fintech companies",
     detail: "Analyzed data on 100+ fintech companies across 15 verticals to show sector share and growth.",
-    skills: ["Data analysis", "Market research"],
+    skills: ["Data analysis", "Quantitative research", "Market research", "Data interpretation", "Business insights", "Analytical skills", "Research skills"],
   },
   {
     id: "nm-budget",
     roleId: "nm",
     title: "12-month Saudi market budget",
     detail: "From analyzed expenses, forecast deals and target accounts.",
-    skills: ["Budgeting and forecasting", "Business analysis"],
+    skills: ["Business development", "Business analysis", "Budgeting and forecasting", "Microsoft Excel"],
   },
   {
     id: "nm-reports",
@@ -79,35 +79,35 @@ export const outcomes: readonly Outcome[] = [
     roleId: "nm",
     title: "Wafeq to Zoho Books migration",
     detail: "Moved financial data behind invoices, expenses and quotations.",
-    skills: ["Wafeq", "Zoho Books", "Data accuracy"],
+    skills: ["Zoho Books", "Wafeq", "Bookkeeping", "Financial accounting", "Data accuracy"],
   },
   {
     id: "nm-outreach",
     roleId: "nm",
     title: "200+ prospects researched",
     detail: "Designed outreach plans for Bahrain and KSA.",
-    skills: ["Client research", "Market research"],
+    skills: ["Client research", "Market research", "Identifying new opportunities", "New business opportunities", "Business development support"],
   },
   {
     id: "nm-projects",
     roleId: "nm",
     title: "40+ projects coordinated",
     detail: "Through proposals, planning and partner communication.",
-    skills: ["Project coordination", "Stakeholder management"],
+    skills: ["Project coordination", "Stakeholder management", "Communication", "Client relations"],
   },
   {
     id: "nm-crm",
     roleId: "nm",
     title: "CRM records and Codot testing",
     detail: "Kept two CRMs, trained new hires and tested the Codot CMS in UAT.",
-    skills: ["Monday.com CRM", "Zoho Books", "Codot (UAT)"],
+    skills: ["Customer relationship management (CRM)", "Monday.com CRM", "Codot (UAT)", "Relationship building"],
   },
   {
     id: "poly-events",
     roleId: "poly",
     title: "Campus orientation and alumni engagement",
     detail: "Supported orientation event planning and helped develop alumni engagement initiatives.",
-    skills: ["Project coordination"],
+    skills: ["Student support", "Student affairs", "Alumni affairs", "Orientation programs", "Event planning", "Project coordination", "Communication", "Teamwork"],
   },
   {
     id: "afs-onboarding",
@@ -115,7 +115,7 @@ export const outcomes: readonly Outcome[] = [
     title: "1,000+ client records, 20+ merchants onboarded",
     detail:
       "Kept 1,000+ client records accurate, supported 20+ merchant clients from start to finish and helped set up 100+ POS terminals.",
-    skills: ["Data accuracy"],
+    skills: ["Data accuracy", "Data entry", "Point of sale (POS) systems", "Customer service", "Service delivery", "Operations", "Client relations", "Teamwork", "Problem solving"],
   },
 ];
 

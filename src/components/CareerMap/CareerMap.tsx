@@ -6,8 +6,8 @@ import { OrgLogo } from "../OrgLogo/OrgLogo";
 import { Split } from "../Split";
 import styles from "./CareerMap.module.css";
 
-/** Desktop shows this many skills per role on five; phones show them all. */
-const SHOWN = 5;
+/** Desktop shows this many skills per role on ten, on up to two lines; phones show them all. */
+const SHOWN = 10;
 
 const skillsOf = (roleId: string): string[] => [
   ...new Set(outcomes.filter((o) => o.roleId === roleId).flatMap((o) => o.skills)),
