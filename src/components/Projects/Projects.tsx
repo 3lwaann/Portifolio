@@ -15,7 +15,7 @@ import styles from "./Projects.module.css";
 const SHORT: Record<string, string> = {
   jobtrak: "JobTrak",
   gold: "Gold",
-  bank: "Bank",
+  bank: "Drip",
   youtube: "YouTube",
   medication: "Medication",
 };
