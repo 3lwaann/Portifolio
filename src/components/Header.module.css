@@ -33,7 +33,7 @@
 }
 
 .header[data-scrolled] .pill {
-  --glass: rgba(30, 42, 56, 0.72);
+  --glass: rgba(29, 42, 34, 0.72);
 }
 
 /* Scroll progress: a thin tangelo line along the pill's lower edge. */
@@ -130,14 +130,14 @@
 .desktopNav .cv {
   margin-left: var(--s-2);
   background: var(--tangelo);
-  color: #1e2a38;
+  color: #1d2a22;
   font-weight: 700;
   transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .desktopNav .cv:hover {
-    background: #ff8240;
+    background: #f4b455;
     transform: scale(1.04);
   }
 }
@@ -173,7 +173,7 @@
     padding: 0 var(--s-4);
     border-radius: 999px;
     background: var(--tangelo);
-    color: #1e2a38;
+    color: #1d2a22;
     font-size: var(--t-sm);
     font-weight: 700;
     text-decoration: none;

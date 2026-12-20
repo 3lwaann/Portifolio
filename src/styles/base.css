@@ -246,14 +246,14 @@ html {
 
 .btn-primary {
   background: var(--tangelo);
-  color: #1e2a38;
-  border-color: #1e2a38;
+  color: #1d2a22;
+  border-color: #1d2a22;
 }
 
 .band-tangelo .btn-primary {
   background: var(--ink);
-  color: #f6f7f9;
-  --wipe: #f6f7f9;
+  color: #f8f5ec;
+  --wipe: #f8f5ec;
 }
 
 .btn-secondary {
@@ -271,7 +271,7 @@ html {
   }
 
   .band-tangelo .btn-primary:hover {
-    color: #1e2a38;
+    color: #1d2a22;
   }
 }
 

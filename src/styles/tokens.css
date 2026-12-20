@@ -1,26 +1,26 @@
-/* Editorial system (2026-12-15). Aluminium ground, ink type, one slate band
+/* Editorial system, sand and forest palette (2026-12-20). Aluminium ground, ink type, one slate band
    at the foot, tangelo only for the active state and the one primary button.
-   Structure comes from 1px rules, not cards. Contrast on #e8eaee: ink 13.9,
-   muted 5.6, accent #b8400b 5.0. On #2f3e52: ink 12.0, muted 7.6,
-   accent #ff8a47 5.4. Ink on tangelo 6.0. */
+   Structure comes from 1px rules, not cards. Contrast on #eee9dd: ink 13.9,
+   muted 5.6, accent #9a5b00 5.0. On #24402f: ink 12.0, muted 7.6,
+   accent #f2a93b. Ink on tangelo 6.0. */
 :root {
   color-scheme: light;
 
-  --bg: #e8eaee;
-  --raised: #f6f7f9;
-  --ink: #1e2a38;
-  --muted: #4f5a70;
-  --rule: rgba(30, 42, 56, 0.24);
-  --rule-soft: rgba(30, 42, 56, 0.12);
-  --line-ui: #6f7a8d; /* control borders, 3:1+ */
+  --bg: #eee9dd;
+  --raised: #f8f5ec;
+  --ink: #1d2a22;
+  --muted: #4d5a50;
+  --rule: rgba(29, 42, 34, 0.24);
+  --rule-soft: rgba(29, 42, 34, 0.12);
+  --line-ui: #7a8070; /* control borders, 3:1+ */
 
-  --accent: #b8400b;
-  --accent-hover: #943307;
-  --accent-soft: #fbe2d2;
+  --accent: #9a5b00;
+  --accent-hover: #7a4800;
+  --accent-soft: #f7e3bf;
 
-  --aluminium: #e8eaee;
-  --slate: #2f3e52;
-  --tangelo: #ff6b1a;
+  --aluminium: #eee9dd;
+  --slate: #24402f;
+  --tangelo: #f2a93b;
 
   --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Bricolage Grotesque Variable", var(--font);
@@ -67,31 +67,31 @@
 /* The one dark band, at the foot of the page. */
 .band-dark {
   color-scheme: dark;
-  --bg: #2f3e52;
-  --raised: #3a4b61;
-  --ink: #f1f3f7;
-  --muted: #c2c9da;
-  --rule: rgba(241, 243, 247, 0.28);
-  --rule-soft: rgba(241, 243, 247, 0.14);
-  --line-ui: rgba(241, 243, 247, 0.5);
-  --accent: #ff8a47;
-  --accent-hover: #ffa36e;
+  --bg: #24402f;
+  --raised: #2f5139;
+  --ink: #f4f1e8;
+  --muted: #cfd3c2;
+  --rule: rgba(244, 241, 232, 0.28);
+  --rule-soft: rgba(244, 241, 232, 0.14);
+  --line-ui: rgba(244, 241, 232, 0.5);
+  --accent: #f2a93b;
+  --accent-hover: #f6bd62;
 }
 
 /* Tangelo band: the credentials slab and the closing statement. Ink on
    tangelo is 6.0:1; there is no muted tone here, only ink. */
 .band-tangelo {
-  --bg: #ff6b1a;
-  --raised: #ff8240;
-  --ink: #1e2a38;
-  --muted: #1e2a38;
-  --rule: rgba(30, 42, 56, 0.55);
-  --rule-soft: rgba(30, 42, 56, 0.3);
-  --line-ui: #1e2a38;
-  --accent: #1e2a38;
-  --wipe: #1e2a38;
+  --bg: #f2a93b;
+  --raised: #f4b455;
+  --ink: #1d2a22;
+  --muted: #1d2a22;
+  --rule: rgba(29, 42, 34, 0.55);
+  --rule-soft: rgba(29, 42, 34, 0.3);
+  --line-ui: #1d2a22;
+  --accent: #1d2a22;
+  --wipe: #1d2a22;
 }
 
 .band-dark {
-  --wipe: #f1f3f7;
+  --wipe: #f4f1e8;
 }

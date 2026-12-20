@@ -94,12 +94,12 @@
 
 @media (hover: hover) and (pointer: fine) {
   .head:hover .no {
-    color: #1e2a38;
+    color: #1d2a22;
   }
 }
 
 .panel:is([data-open], [data-closing]) .no {
-  color: #1e2a38;
+  color: #1d2a22;
 }
 
 .who {
@@ -168,7 +168,7 @@
   order: 3;
   margin-left: auto;
   font-size: var(--t-2xl);
-  color: rgba(30, 42, 56, 0.35);
+  color: rgba(29, 42, 34, 0.35);
 }
 
 .panel:is([data-open], [data-closing]) .who {
@@ -387,7 +387,7 @@
   }
 
   .panel[data-open] .job {
-    color: #1e2a38;
+    color: #1d2a22;
   }
 
   .dates,
