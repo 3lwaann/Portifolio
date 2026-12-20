@@ -7,6 +7,7 @@
 }
 
 .panel {
+  --drawer: cubic-bezier(0.32, 0.72, 0, 1);
   display: flex;
   flex-direction: column;
   flex: 0 0 5.75rem;
@@ -14,8 +15,8 @@
   overflow: hidden;
   border-left: 1px solid var(--rule);
   transition:
-    flex-basis 520ms var(--ease),
-    flex-grow 520ms var(--ease),
+    flex-basis 560ms var(--drawer),
+    flex-grow 560ms var(--drawer),
     opacity var(--dur) var(--ease);
 }
 
@@ -819,4 +820,54 @@
 
 .toggle {
   display: none;
+}
+
+/* Opening: the panel's colour slides open first; its content arrives once there is room,
+   so no text is ever shown cut off mid-slide. Only transform and opacity animate. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .panel[data-open] .head > * {
+    animation: arrive 460ms var(--ease) both;
+  }
+
+  .panel[data-open] .head > .who {
+    animation-delay: 150ms;
+  }
+
+  .panel[data-open] .head > .dates {
+    animation-delay: 210ms;
+  }
+
+  .panel[data-open] .head > .no {
+    animation-delay: 270ms;
+  }
+
+  .panel[data-open] .body > .chips {
+    animation: arrive 460ms var(--ease) 190ms both;
+  }
+
+  .out {
+    animation-delay: calc(240ms + var(--k, 0) * 70ms);
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateX(22px);
+    }
+  }
+
+  /* Closed strips answer the pointer: the fill rises, the logo lifts, a press dips. */
+  .panel:not([data-open]) .head:active {
+    transform: scale(0.985);
+  }
+
+  .who > :first-child {
+    transition: transform 360ms var(--ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .panel:not([data-open]) .head:hover .who > :first-child {
+    transform: translateY(-3px) scale(1.1);
+  }
 }
