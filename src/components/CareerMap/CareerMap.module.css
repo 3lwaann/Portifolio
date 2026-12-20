@@ -438,7 +438,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel,
   .head::before,
   .out {
     transition: none;
@@ -868,5 +867,35 @@
 @media (hover: hover) and (pointer: fine) and (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .panel:not([data-open]) .head:hover .who > :first-child {
     transform: translateY(-3px) scale(1.1);
+  }
+}
+
+/* Reduced motion: the panels still slide (a gentle, shorter one), but content only fades. */
+@media (min-width: 901px) and (prefers-reduced-motion: reduce) {
+  /* The page-wide reduced-motion reset uses !important, so these must too. */
+  .panel {
+    transition: flex-grow 420ms var(--slide) !important;
+  }
+
+  .panel[data-closing] .head > *,
+  .panel[data-closing] .body > * {
+    animation: fade-out 200ms linear forwards !important;
+  }
+
+  .panel[data-open] .head > *,
+  .panel[data-open] .body > * {
+    animation: fade-in 260ms linear 220ms both !important;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
   }
 }

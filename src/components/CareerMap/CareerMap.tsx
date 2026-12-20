@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useMediaQuery, usePrefersReducedMotion } from "../../hooks/useReducedMotion";
+import { useMediaQuery } from "../../hooks/useReducedMotion";
 import { CAREER_SELECT, outcomes } from "../../content/careerMap";
 import { durationMonths, experienceRoles, formatDates, formatDuration } from "../../content/experience";
 import { OrgLogo } from "../OrgLogo/OrgLogo";
@@ -30,8 +30,7 @@ export function CareerMap() {
   const [allSkills, setAllSkills] = useState<string | null>(null);
   const timer = useRef<number>(0);
   const wide = useMediaQuery("(min-width: 901px)");
-  const reduce = usePrefersReducedMotion();
-  const slides = wide && !reduce;
+  const slides = wide;
 
   const choose = useCallback(
     (id: string) => {
