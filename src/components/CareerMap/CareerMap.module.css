@@ -7,7 +7,7 @@
 }
 
 .panel {
-  --drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --slide: cubic-bezier(0.65, 0, 0.35, 1);
   display: flex;
   flex-direction: column;
   flex: 0 0 5.75rem;
@@ -15,8 +15,7 @@
   overflow: hidden;
   border-left: 1px solid var(--rule);
   transition:
-    flex-basis 560ms var(--drawer),
-    flex-grow 560ms var(--drawer),
+    flex-grow 720ms var(--slide),
     opacity var(--dur) var(--ease);
 }
 
@@ -25,7 +24,7 @@
 }
 
 .panel[data-open] {
-  flex: 1 1 0;
+  flex-grow: 1;
 }
 
 .panel[data-dim] {
@@ -830,23 +829,23 @@
   }
 
   .panel[data-open] .head > .who {
-    animation-delay: 150ms;
+    animation-delay: 300ms;
   }
 
   .panel[data-open] .head > .dates {
-    animation-delay: 210ms;
+    animation-delay: 360ms;
   }
 
   .panel[data-open] .head > .no {
-    animation-delay: 270ms;
+    animation-delay: 420ms;
   }
 
   .panel[data-open] .body > .chips {
-    animation: arrive 460ms var(--ease) 190ms both;
+    animation: arrive 460ms var(--ease) 340ms both;
   }
 
   .out {
-    animation-delay: calc(240ms + var(--k, 0) * 70ms);
+    animation-delay: calc(380ms + var(--k, 0) * 70ms);
   }
 
   @keyframes arrive {
