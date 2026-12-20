@@ -51,23 +51,23 @@ export const projects: readonly Project[] = [
   {
     id: "gold",
     question: "What is gold worth today in USD or BHD, and how does it move with U.S. macro indicators?",
-    build: "Five tabs: live price with 24K to 18K prices and history, a My gold tracker, FRED macro indicators with a correlation chart, and gold news. Built in Next.js and TypeScript with Recharts.",
+    build: "Five tabs: live price with 24K to 18K prices and history, a My gold tracker, FRED macro indicators with a correlation chart, buy, sell and zakat tools, and gold news. Built in Next.js and TypeScript with Recharts.",
     outcome: "Profit or loss on each purchase at a glance, and every panel names its data source.",
     facts: [{ label: "Tabs", value: "5" }, { label: "Currencies", value: "USD, BHD" }, { label: "Macro data", value: "FRED" }],
     group: "apps",
     name: "Gold Research Observatory",
     kind: "Gold market dashboard",
     summary:
-      "A live dashboard in five tabs: today's gold price in USD or BHD with 24K to 18K prices and history, a My gold tracker that shows the profit or loss on each purchase, U.S. macro indicators from FRED with a correlation chart, and gold news. Every panel names its data source.",
+      "A live dashboard in five tabs: today's gold price in USD or BHD with 24K to 18K prices and history, a My gold tracker that shows the profit or loss on each purchase, U.S. macro indicators from FRED with a correlation chart, Tools for buy, sell and zakat sums, and gold news. Every panel names its data source.",
     tags: ["Next.js", "TypeScript", "FRED data", "Recharts"],
     links: [
       { label: "Open the app", href: "https://gold-ashen-ten.vercel.app/", kind: "open" },
       { label: "Code", href: "https://github.com/3lwaann/Gold", kind: "code" },
     ],
     shots: [
-      { src: "/images/projects/gold-overview.webp", label: "Price today and history" },
-      { src: "/images/projects/gold-markets.webp", label: "Macro indicators and correlation" },
-      { src: "/images/projects/gold-news.webp", label: "Gold news by topic" },
+      { src: "/images/projects/gold-overview-2.webp", label: "Price today and history" },
+      { src: "/images/projects/gold-markets-2.webp", label: "Macro indicators and correlation" },
+      { src: "/images/projects/gold-tools-2.webp", label: "Buy, sell and zakat sums" },
     ],
   },
   {
@@ -84,9 +84,9 @@ export const projects: readonly Project[] = [
     tags: ["JavaScript", "Expense tracking", "Budgeting"],
     links: [{ label: "Open the app", href: "https://bank-phi-sooty.vercel.app/", kind: "open" }],
     shots: [
-      { src: "/images/projects/drip-today.webp", label: "Today: spend, forecast and safe to spend" },
-      { src: "/images/projects/drip-plan.webp", label: "Plan: budgets and where the salary goes" },
-      { src: "/images/projects/drip-report.webp", label: "Report: the month against the last" },
+      { src: "/images/projects/drip-today-2.webp", label: "Today: spend, forecast and safe to spend" },
+      { src: "/images/projects/drip-plan-2.webp", label: "Plan: budgets and where the salary goes" },
+      { src: "/images/projects/drip-report-2.webp", label: "Report: the month against the last" },
     ],
   },
   {
