@@ -457,3 +457,15 @@ li:last-child > .tile {
     border-top: 0;
   }
 }
+
+/* Every tile title on one line at one size: the longest ("Onboarding & Operations") is 10.5em wide. */
+@media (min-width: 761px) {
+  .card li {
+    container-type: inline-size;
+  }
+
+  .word2 {
+    font-size: min(var(--t-2xl), (100cqi - 2 * var(--s-5)) / 10.6);
+    white-space: nowrap;
+  }
+}
