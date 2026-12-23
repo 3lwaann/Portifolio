@@ -140,10 +140,10 @@ export const otherSkills: readonly string[] = skillDomains.flatMap((d) =>
 export const heroTiles: readonly { roleId: string; word: string }[] = [
   { roleId: "ga", word: "Data Science" },
   { roleId: "injaz-events", word: "Programs" },
-  { roleId: "bfb", word: "Report" },
+  { roleId: "bfb", word: "Research & Publications" },
   { roleId: "nm", word: "Business Dev Analysis" },
   { roleId: "poly", word: "Events" },
-  { roleId: "afs", word: "Onboarding" },
+  { roleId: "afs", word: "Onboarding & Operations" },
 ];
 
 /** Event the hero card sends to open a role on the career map. */
