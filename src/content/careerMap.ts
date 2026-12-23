@@ -142,7 +142,7 @@ export const heroTiles: readonly { roleId: string; word: string }[] = [
   { roleId: "injaz-events", word: "Programs" },
   { roleId: "bfb", word: "Research & Publications" },
   { roleId: "nm", word: "Business Dev Analysis" },
-  { roleId: "poly", word: "Events" },
+  { roleId: "poly", word: "Coordination" },
   { roleId: "afs", word: "Onboarding & Operations" },
 ];
 
