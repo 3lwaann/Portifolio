@@ -11,11 +11,12 @@ import styles from "./Projects.module.css";
  * question, build, outcome, links and screens replace the previous one in
  * place, so the page never grows. A tablist on every screen size.
  */
-/** One-word names for the phone, where all five projects show at once. */
+/** One-word names for the phone, where all six projects show at once. */
 const SHORT: Record<string, string> = {
   jobtrak: "JobTrak",
   gold: "Gold",
   bank: "Drip",
+  claudia: "Claudia",
   youtube: "YouTube",
   medication: "Medication",
 };

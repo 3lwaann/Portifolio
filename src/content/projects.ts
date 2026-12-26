@@ -90,6 +90,25 @@ export const projects: readonly Project[] = [
     ],
   },
   {
+    id: "claudia",
+    question: "Can screen reading, copy history and code clean up sit one key away, without spending AI tokens?",
+    build: "A Windows app built with Tauri, Rust and TypeScript that lives in a notch at the top of the screen. It reads text from the screen and images, keeps your copies, cleans up code and chats with Claude through your own login.",
+    outcome: "Most of it works offline and costs no tokens, and anything that does spend them is marked AI.",
+    facts: [{ label: "Platform", value: "Windows" }, { label: "API key", value: "Not needed" }, { label: "Core tools", value: "Work offline" }],
+    group: "apps",
+    name: "Claudia",
+    kind: "Windows desktop helper",
+    summary:
+      "A small Windows helper that lives in a notch at the top of the screen. It reads text from your screen and images, keeps your recent copies, cleans up copied code and chats with Claude using your own login. Most of it works offline.",
+    tags: ["Tauri", "Rust", "TypeScript", "Windows"],
+    links: [{ label: "Code", href: "https://github.com/3lwaann/Claudia", kind: "code" }],
+    shots: [
+      { src: "/images/projects/claudia-clean.webp", label: "Clean code copied from slides or notebooks" },
+      { src: "/images/projects/claudia-scan.webp", label: "Read text from the screen or a picture" },
+      { src: "/images/projects/claudia-settings.webp", label: "Settings and shortcuts" },
+    ],
+  },
+  {
     id: "youtube",
     question: "Do upload day and hour relate to views and engagement for U.S. Education and Entertainment videos?",
     build: "Cleaned 161,000+ rows of YouTube trending data and tested the relationship in Python with pandas and seaborn, as a pair project with Mohamed Adel.",

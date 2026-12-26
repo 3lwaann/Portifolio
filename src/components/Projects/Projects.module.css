@@ -145,7 +145,7 @@
 }
 
 @media (max-width: 900px) {
-  /* Phones: all five projects show at once as wrapped chips. */
+  /* Phones: all the projects show at once as wrapped chips. */
   .list {
     grid-column: 1 / -1;
     display: flex;

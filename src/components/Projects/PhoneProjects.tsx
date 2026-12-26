@@ -4,7 +4,7 @@ import { GithubIcon } from "../Icons";
 import styles from "./PhoneProjects.module.css";
 
 /**
- * Phones only: five slim rows, each a thumbnail, the name and one line. Tap a
+ * Phones only: slim rows, each a thumbnail, the name and one line. Tap a
  * row to open its screens (a native swipe strip), question, build, outcome and
  * links underneath; one is open at a time. Desktop keeps the tabbed frame.
  */
