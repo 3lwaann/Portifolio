@@ -43,9 +43,9 @@ export const projects: readonly Project[] = [
     tags: ["Next.js", "Application tracking", "Resume matching"],
     links: [{ label: "Open the app", href: "https://jobtrak.space/", kind: "open" }],
     shots: [
-      { src: "/images/projects/jobtrak-home-2.webp", label: "The search at a glance" },
-      { src: "/images/projects/jobtrak-tracker-2.webp", label: "Every application in one list" },
-      { src: "/images/projects/jobtrak-analyze-2.webp", label: "Fit check and tailored resume" },
+      { src: "/images/projects/jobtrak-home-3.webp", label: "The search at a glance" },
+      { src: "/images/projects/jobtrak-tracker-3.webp", label: "Every application in one list" },
+      { src: "/images/projects/jobtrak-analyze-3.webp", label: "Fit check and tailored resume" },
     ],
   },
   {
