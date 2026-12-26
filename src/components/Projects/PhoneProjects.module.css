@@ -136,6 +136,13 @@
     scroll-snap-align: start;
   }
 
+  .shots button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+
   .shots img {
     display: block;
     width: 100%;

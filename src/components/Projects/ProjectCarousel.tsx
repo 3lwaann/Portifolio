@@ -2,12 +2,11 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "../../hooks/useReducedMotion";
 import styles from "./Projects.module.css";
+import { Zoom } from "./Zoom";
 
 interface Props {
   name: string;
   shots: readonly { src: string; label: string }[];
-  /** Where the front screen leads (the project's main link). */
-  href: string;
   /** Only the visible project's carousel turns. */
   live: boolean;
   /** Buttons for the left end of the controls row (the project's links). */
@@ -22,9 +21,9 @@ const SWIPE_PX = 40;
  * its neighbours turn away on either side. It turns on its own while it is
  * on screen, stops while you point at it, focus it or press Pause, and never
  * turns for people who ask for reduced motion. Arrows, dots, a click on a
- * side screen or a swipe move it by hand.
+ * side screen or a swipe move it by hand. A click on the front screen enlarges it.
  */
-export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
+export function ProjectCarousel({ name, shots, live, actions }: Props) {
   const n = shots.length;
   // `turn` counts whole steps and never wraps, so the ring only ever keeps
   // turning the same way round; `index` is the screen now at the front.
@@ -36,11 +35,12 @@ export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
   // Screens load the first time their project is opened, not before.
   const [seen, setSeen] = useState(live);
   if (live && !seen) setSeen(true);
+  const [zoom, setZoom] = useState<{ src: string; alt: string } | null>(null);
   const reduceMotion = usePrefersReducedMotion();
   const root = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
 
-  const turning = live && inView && !paused && !held && !reduceMotion && n > 1;
+  const turning = live && inView && !paused && !held && !zoom && !reduceMotion && n > 1;
 
   useEffect(() => {
     const el = root.current;
@@ -108,7 +108,7 @@ export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
         onPointerUp={onPointerUp}
         onPointerCancel={() => (swipe.current = null)}
         onClickCapture={(e) => {
-          // A swipe ends in a click; don't let it open the app.
+          // A swipe ends in a click; don't let it zoom.
           if (swipe.current?.moved) {
             e.preventDefault();
             e.stopPropagation();
@@ -146,17 +146,13 @@ export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
                 <span className={styles.caption}>{s.label}</span>
               </div>
               <span className={styles.corners} aria-hidden="true" />
-              {/* The front screen opens the app (the same link as the main
-                  button, so it stays out of the tab order); a side screen
-                  turns to the front. */}
+              {/* The front screen zooms; a side screen turns to the front. */}
               {front ? (
-                <a
-                  className={styles.hit}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabIndex={-1}
-                  aria-hidden="true"
+                <button
+                  type="button"
+                  className={`${styles.hit} ${styles.hitZoom}`}
+                  aria-label={`Enlarge ${name}: ${s.label}`}
+                  onClick={() => setZoom({ src: s.src, alt: `${name}: ${s.label}` })}
                 />
               ) : (
                 <button
@@ -224,6 +220,8 @@ export function ProjectCarousel({ name, shots, href, live, actions }: Props) {
         </div>
         )}
       </div>
+
+      {zoom && <Zoom shot={zoom} onClose={() => setZoom(null)} />}
 
       <p className="visually-hidden" aria-live={turning ? "off" : "polite"}>
         {`Screen ${index + 1} of ${n}: ${shots[index]?.label ?? ""}`}

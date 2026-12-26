@@ -552,3 +552,7 @@
     display: none;
   }
 }
+
+.hitZoom {
+  cursor: zoom-in;
+}

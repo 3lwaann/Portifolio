@@ -101,7 +101,6 @@ export function Projects() {
                   <ProjectCarousel
                     name={x.name}
                     shots={x.shots}
-                    href={x.links[0]?.href ?? "#"}
                     live={active}
                     actions={
                       <>

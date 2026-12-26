@@ -2,6 +2,7 @@ import { useState } from "react";
 import { projects } from "../../content/projects";
 import { GithubIcon } from "../Icons";
 import styles from "./PhoneProjects.module.css";
+import { Zoom } from "./Zoom";
 
 /**
  * Phones only: slim rows, each a thumbnail, the name and one line. Tap a
@@ -11,7 +12,10 @@ import styles from "./PhoneProjects.module.css";
 export function PhoneProjects() {
   const [open, setOpen] = useState("");
 
+  const [zoom, setZoom] = useState<{ src: string; alt: string } | null>(null);
+
   return (
+    <>
     <ol className={styles.list}>
       {projects.map((p, i) => {
         const on = open === p.id;
@@ -46,7 +50,9 @@ export function PhoneProjects() {
                 <ul className={styles.shots} aria-label={`${p.name} screens, swipe sideways`}>
                   {p.shots.map((s) => (
                     <li key={s.src}>
-                      <img src={s.src} width={1200} height={750} alt={`${p.name}: ${s.label}`} loading="lazy" decoding="async" />
+                      <button type="button" aria-label={`Enlarge ${p.name}: ${s.label}`} onClick={() => setZoom({ src: s.src, alt: `${p.name}: ${s.label}` })}>
+                        <img src={s.src} width={1200} height={750} alt={`${p.name}: ${s.label}`} loading="lazy" decoding="async" />
+                      </button>
                       <span className={`mono ${styles.cap}`}>{s.label}</span>
                     </li>
                   ))}
@@ -86,5 +92,7 @@ export function PhoneProjects() {
         );
       })}
     </ol>
+    {zoom && <Zoom shot={zoom} onClose={() => setZoom(null)} />}
+    </>
   );
 }

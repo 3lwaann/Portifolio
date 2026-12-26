@@ -1,0 +1,54 @@
+.zoom {
+  width: min(96vw, 150svh);
+  max-width: none;
+  max-height: 96svh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.zoom::backdrop {
+  background: rgb(10 16 12 / 0.88);
+}
+
+.zoom img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.close {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* A phone held upright: taller than fit-to-width, so swipe sideways to read it. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .zoom {
+    width: 100vw;
+  }
+
+  .zoom img {
+    width: auto;
+    max-width: none;
+    height: 68svh;
+  }
+}
